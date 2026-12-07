@@ -1,3 +1,4 @@
+@using System.Globalization
 @using Microsoft.AspNetCore.Components.Sections
 @using ShadcnBlazor.Interop
 @using ShadcnBlazor.Portals
@@ -53,7 +54,9 @@ else
     private string? Classes;
     private double TriggerWidth;
 
-    private string Style => UseAutoWidth ? $"{PositionStyle};width: {TriggerWidth}px" : PositionStyle;
+    private string Style => UseAutoWidth
+        ? $"{PositionStyle};width: {TriggerWidth.ToString(CultureInfo.InvariantCulture)}px"
+        : PositionStyle;
 
     protected override void OnParametersSet()
     {
