@@ -1,0 +1,2 @@
+*.razor   linguist-language=C# linguist-detectable=true
+*.cshtml  linguist-language=C# linguist-detectable=true
