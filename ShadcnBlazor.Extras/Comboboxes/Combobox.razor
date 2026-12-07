@@ -9,14 +9,14 @@
 
 @inherits ShadcnBase
 
-<Popover @ref="Popover" OnOpenChange="OnPopoverClosed">
+<Popover @ref="_popover" OnOpenChange="OnPopoverClosed">
     <PopoverTrigger>
         <Slot>
             <Button
                 Variant="ButtonVariant.Outline"
                 role="combobox"
-                aria-expanded="@Popover.IsOpen.ToString().ToLowerInvariant()"
-                ClassName="@Classes"
+                aria-expanded="@_popover.IsOpen.ToString().ToLowerInvariant()"
+                ClassName="@_classes"
                 @attributes="@(Props == null ? context : context.Concat(Props))">
                 @if (Value?.Equals(default(TItem)) ?? true)
                 {
@@ -34,14 +34,14 @@
     </PopoverTrigger>
     <PopoverContent Align="Alignment" Side="Side" ClassName="w-[200px] p-0" UseAutoWidth="AutoWidth">
         <ComboboxInput placeholder="@SearchPlaceholder" ClassName="h-9" @oninput="OnSearchTermChanged"/>
-        <LazyLoader @ref="LazyLoader" Load="LoadAsync" ClassName="size-8">
+        <LazyLoader @ref="_lazyLoader" Load="LoadAsync" ClassName="size-8">
             <Command OnItemClicked="OnItemClickedAsync">
                 <CommandList>
                     <CommandEmpty>
                         @Translations.Comboboxes_Combobox_NoItemsFound
                     </CommandEmpty>
                     <CommandGroup>
-                        @foreach (var item in Items)
+                        @foreach (var item in _items)
                         {
                             <CommandItem @key="item" OnClicked="() => OnItemClicked(item)">
                                 @ValueSelector.Invoke(item)
@@ -61,50 +61,104 @@
 
 @code
 {
+    /// <summary>
+    /// The currently selected item. Rendered inside the trigger button through
+    /// <see cref="ValueSelector"/>, or replaced by <see cref="FieldPlaceholder"/> while no item is selected.
+    /// </summary>
     [Parameter] public TItem? Value { get; set; }
+
+    /// <summary>
+    /// Invoked after an item is clicked. The component updates <see cref="Value"/> before raising this
+    /// callback, so the handler receives the new value. Clicking the already selected item clears the
+    /// selection and invokes the callback with <c>default(TItem)</c>.
+    /// </summary>
     [Parameter] public EventCallback<TItem?> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Initial value applied to <see cref="Value"/> when the component is initialized. Ignored when
+    /// <c>null</c>, so an explicitly bound <see cref="Value"/> is never overwritten.
+    /// </summary>
     [Parameter] public TItem? DefaultValue { get; set; }
 
+    /// <summary>
+    /// Horizontal alignment of the popover content relative to the trigger button.
+    /// </summary>
     [Parameter] public PositionAlignment Alignment { get; set; } = PositionAlignment.Center;
+
+    /// <summary>
+    /// Side of the trigger button the popover content opens on.
+    /// </summary>
     [Parameter] public PositionSide Side { get; set; } = PositionSide.Bottom;
 
+    /// <summary>
+    /// Stretches the popover content to the measured width of the trigger button. Set to <c>false</c>
+    /// to keep the width configured through <c>ClassName</c>.
+    /// </summary>
     [Parameter] public bool AutoWidth { get; set; } = true;
 
+    /// <summary>
+    /// Asynchronous item source loaded on the first render and reloaded whenever the debounced search
+    /// term changes. The search term is <c>null</c> until the user types something.
+    /// </summary>
     [Parameter, EditorRequired] public ItemLoader Source { get; set; }
+
+    /// <summary>
+    /// Maps an item to the text displayed in the trigger button and in every command item.
+    /// Defaults to <c>item.ToString()</c>.
+    /// </summary>
     [Parameter] public Func<TItem, string> ValueSelector { get; set; } = item => item.ToString();
+
+    /// <summary>
+    /// Debounce delay in milliseconds applied to search term changes before <see cref="Source"/> is
+    /// invoked again. Defaults to <c>250</c>.
+    /// </summary>
     [Parameter] public int DebounceMs { get; set; } = 250;
 
+    /// <summary>
+    /// Placeholder of the search input rendered inside the popover content.
+    /// </summary>
     [Parameter] public string SearchPlaceholder { get; set; } = Translations.Comboboxes_Combobox_SearchPlaceholder;
+
+    /// <summary>
+    /// Placeholder displayed in the trigger button while no item is selected.
+    /// </summary>
     [Parameter] public string FieldPlaceholder { get; set; } = Translations.Comboboxes_Combobox_FieldPlaceholder;
 
+    /// <summary>
+    /// Loads the items matching the given search term.
+    /// </summary>
+    /// <param name="searchTerm">
+    /// The debounced search term, or <c>null</c> when the popover is opened for the first time.
+    /// </param>
+    /// <returns>The items to list in the command menu.</returns>
     public delegate Task<IReadOnlyList<TItem>> ItemLoader(string? searchTerm);
 
-    private Popover Popover;
-    private LazyLoader LazyLoader;
+    private Popover _popover;
+    private LazyLoader _lazyLoader;
 
-    private string? SearchTerm;
-    private Debouncer Debouncer;
-    private IReadOnlyList<TItem> Items = [];
+    private string? _searchTerm;
+    private Debouncer _debouncer;
+    private IReadOnlyList<TItem> _items = [];
 
-    private string? Classes;
+    private string? _classes;
 
     protected override void OnInitialized()
     {
         if (DefaultValue is not null)
             Value = DefaultValue;
-        
-        Debouncer = new(DebounceMs);
+
+        _debouncer = new(DebounceMs);
     }
 
     protected override void OnParametersSet()
     {
-        Classes = Cn(ClassName);
+        _classes = Cn(ClassName);
     }
 
     private void OnSearchTermChanged(ChangeEventArgs changeEventArgs)
     {
-        SearchTerm = changeEventArgs.Value?.ToString() ?? null;
-        Debouncer.Debounce(LazyLoader.ReloadAsync);
+        _searchTerm = changeEventArgs.Value?.ToString() ?? null;
+        _debouncer.Debounce(_lazyLoader.ReloadAsync);
     }
 
     private async Task OnItemClicked(TItem item)
@@ -118,10 +172,10 @@
     }
 
     private async Task LoadAsync(LazyLoader _)
-        => Items = await Source.Invoke(SearchTerm);
+        => _items = await Source.Invoke(_searchTerm);
 
     private async Task OnItemClickedAsync()
-        => await Popover.CloseAsync();
+        => await _popover.CloseAsync();
 
     private void OnPopoverClosed(bool isOpen)
     {
@@ -129,7 +183,7 @@
             return;
 
         // Reset state
-        SearchTerm = null;
-        Items = [];
+        _searchTerm = null;
+        _items = [];
     }
 }
