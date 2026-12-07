@@ -32,7 +32,7 @@
             </Button>
         </Slot>
     </PopoverTrigger>
-    <PopoverContent Align="Alignment" Side="Side" ClassName="w-[200px] p-0">
+    <PopoverContent Align="Alignment" Side="Side" ClassName="w-[200px] p-0" UseAutoWidth="AutoWidth">
         <ComboboxInput placeholder="@SearchPlaceholder" ClassName="h-9" @oninput="OnSearchTermChanged"/>
         <LazyLoader @ref="LazyLoader" Load="LoadAsync" ClassName="size-8">
             <Command OnItemClicked="OnItemClickedAsync">
@@ -68,6 +68,8 @@
     [Parameter] public PositionAlignment Alignment { get; set; } = PositionAlignment.Center;
     [Parameter] public PositionSide Side { get; set; } = PositionSide.Bottom;
 
+    [Parameter] public bool AutoWidth { get; set; } = true;
+
     [Parameter, EditorRequired] public ItemLoader Source { get; set; }
     [Parameter] public Func<TItem, string> ValueSelector { get; set; } = item => item.ToString();
     [Parameter] public int DebounceMs { get; set; } = 250;
@@ -75,14 +77,14 @@
     [Parameter] public string SearchPlaceholder { get; set; } = Translations.Comboboxes_Combobox_SearchPlaceholder;
     [Parameter] public string FieldPlaceholder { get; set; } = Translations.Comboboxes_Combobox_FieldPlaceholder;
 
-    public delegate Task<TItem[]> ItemLoader(string? searchTerm);
+    public delegate Task<IReadOnlyList<TItem>> ItemLoader(string? searchTerm);
 
     private Popover Popover;
     private LazyLoader LazyLoader;
 
     private string? SearchTerm;
     private Debouncer Debouncer;
-    private TItem[] Items = [];
+    private IReadOnlyList<TItem> Items = [];
 
     private string? Classes;
 

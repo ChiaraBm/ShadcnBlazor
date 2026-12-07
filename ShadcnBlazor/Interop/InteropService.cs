@@ -17,6 +17,11 @@ public class InteropService
         return await JsRuntime.InvokeAsync<DomRect>("shadcnBlazor.getBoundingBox", element);
     }
 
+    public async Task<DomSize> GetLayoutSizeAsync(ElementReference element)
+    {
+        return await JsRuntime.InvokeAsync<DomSize>("shadcnBlazor.getLayoutSize", element);
+    }
+
     public async Task<ViewportSize> GetViewportSizeAsync()
     {
         return await JsRuntime.InvokeAsync<ViewportSize>("shadcnBlazor.getViewport");

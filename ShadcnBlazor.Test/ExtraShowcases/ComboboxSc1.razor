@@ -41,14 +41,14 @@
     
     record Fruit(string Name);
 
-    private async Task<Fruit[]> LoadAsync(string? searchTerm)
+    private async Task<IReadOnlyList<Fruit>> LoadAsync(string? searchTerm)
     {
         var result = string.IsNullOrWhiteSpace(searchTerm)
             ? Fruits.Take(15)
             : Fruits.Where(x => x.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)).Take(15);
 
         await Task.Delay(500);
-        
+
         return result.ToArray();
     }
 }
