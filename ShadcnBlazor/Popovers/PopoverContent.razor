@@ -6,6 +6,7 @@
 @inherits ShadcnBase
 
 @inject PositionService PositionService
+@inject InteropService InteropService
 
 @if (Popover.ShouldRenderContent)
 {
@@ -19,7 +20,7 @@
              data-side="@(Side.ToString().ToLowerInvariant())"
              role="dialog"
              class="@Classes"
-             style="@PositionStyle"
+             style="@Style"
              @attributes="Props">
             @ChildContent
         </div>
@@ -34,10 +35,23 @@
     [Parameter] public PositionAlignment Align { get; set; } = PositionAlignment.Center;
     [Parameter] public PositionSide Side { get; set; } = PositionSide.Bottom;
 
+    /// <summary>
+    /// Stretches the content to the width of the trigger or anchor element it is positioned around.
+    /// </summary>
+    [Parameter] public bool UseAutoWidth { get; set; }
+
     private string? Classes;
     private ElementReference PositionElement;
-    private string PositionStyle;
+    private string PositionStyle = PositionService.Position.OffCanvasCss;
+    private double TriggerWidth;
+    private bool IsWidthMeasured;
     private bool IsPositioned;
+
+    // Only stretches the content when the trigger reported a usable width, otherwise the
+    // popover keeps its own width.
+    private string Style => TriggerWidth > 0
+        ? $"{PositionStyle};width: {TriggerWidth.ToString(CultureInfo.InvariantCulture)}px"
+        : PositionStyle;
 
     protected override void OnParametersSet()
     {
@@ -50,18 +64,35 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (Popover.ShouldRenderContent && !IsPositioned)
+        if (!Popover.ShouldRenderContent)
         {
-            var aroundElement = Popover.Anchor?.AnchorReference ?? Popover.Trigger.TriggerElement;
-
-            var position = await PositionService.PositionAroundAsync(aroundElement, PositionElement, Side, Align, SideOffset);
-            PositionStyle = $"left: {position.X.ToString(CultureInfo.InvariantCulture)}px; top: {position.Y.ToString(CultureInfo.InvariantCulture)}px";
-
-            IsPositioned = true;
-            await InvokeAsync(StateHasChanged);
-        }
-        else
             IsPositioned = false;
+            IsWidthMeasured = false;
+            TriggerWidth = 0;
+            return;
+        }
+
+        if (IsPositioned)
+            return;
+
+        var aroundElement = Popover.Anchor?.AnchorReference ?? Popover.Trigger.TriggerElement;
+
+        if (UseAutoWidth && !IsWidthMeasured)
+        {
+            IsWidthMeasured = true;
+
+            var triggerBox = await InteropService.GetBoundingBoxAsync(aroundElement);
+            TriggerWidth = triggerBox.Width;
+
+            await InvokeAsync(StateHasChanged);
+            return;
+        }
+
+        var position = await PositionService.PositionAroundAsync(aroundElement, PositionElement, Side, Align, SideOffset);
+        PositionStyle = position.ToCssStyle();
+
+        IsPositioned = true;
+        await InvokeAsync(StateHasChanged);
     }
 
     private async Task OnBackdropClickAsync()

@@ -59,7 +59,9 @@ public class PositionService
     )
     {
         var triggerRect = await InteropService.GetBoundingBoxAsync(aroundElement);
-        var submenuRect = await InteropService.GetBoundingBoxAsync(elementToPosition);
+        
+        var layoutSize = await InteropService.GetLayoutSizeAsync(elementToPosition);
+        var submenuRect = new DomRect { Width = layoutSize.Width, Height = layoutSize.Height };
 
         const double margin = 8; // distance from viewport edges
         const double tolerance = 2;
