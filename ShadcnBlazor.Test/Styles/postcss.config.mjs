@@ -6,7 +6,7 @@ const config = {
     plugins: [
         tailwindcss(),
         cssnano({
-            preset: "default"
+            preset: ["default", { calc: false }]
         }),
     ],
 };
