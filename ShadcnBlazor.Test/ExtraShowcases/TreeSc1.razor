@@ -1,0 +1,49 @@
+@using ShadcnBlazor.Extras.Trees
+
+<div class="w-full max-w-md rounded-md border">
+    <Tree DefaultValue="@(["MyApp", "MyApp/Services"])">
+        @RenderNodes(_items)
+    </Tree>
+</div>
+
+@code
+{
+    private record TreeItem(string Name, TreeItem[]? Children = null);
+
+    private readonly TreeItem[] _items =
+    [
+        new("MyApp",
+        [
+            new("Services",
+            [
+                new("IUserService.cs"),
+                new("UserService.cs")
+            ]),
+            new("Program.cs"),
+            new("MyApp.csproj")
+        ])
+    ];
+
+    private RenderFragment RenderNodes(TreeItem[] items, string? parentPath = null, int level = 0) => __builder =>
+    {
+        for (var i = 0; i < items.Length; i++)
+        {
+            var item = items[i];
+            var path = parentPath == null ? item.Name : $"{parentPath}/{item.Name}";
+
+            <TreeNode @key="path" NodeId="@path" Level="level" IsLast="@(i == items.Length - 1)">
+                <TreeNodeTrigger>
+                    <TreeExpander/>
+                    <TreeIcon/>
+                    <TreeLabel>@item.Name</TreeLabel>
+                </TreeNodeTrigger>
+                @if (item.Children is { Length: > 0 })
+                {
+                    <TreeNodeContent>
+                        @RenderNodes(item.Children, path, level + 1)
+                    </TreeNodeContent>
+                }
+            </TreeNode>
+        }
+    };
+}

@@ -1,0 +1,20 @@
+@inherits ShadcnBase
+
+<span data-slot="tree-label" class="@_classes" @attributes="Props">
+    @ChildContent
+</span>
+
+@code
+{
+    /// <summary>
+    /// The label text of the node.
+    /// </summary>
+    [Parameter] public RenderFragment ChildContent { get; set; }
+
+    private string? _classes;
+
+    protected override void OnParametersSet()
+    {
+        _classes = Cn("flex-1 truncate text-sm", ClassName);
+    }
+}

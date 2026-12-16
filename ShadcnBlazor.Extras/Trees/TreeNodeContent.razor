@@ -1,0 +1,62 @@
+@implements IDisposable
+@inherits ShadcnBase
+
+<div role="group"
+     data-slot="tree-node-content"
+     data-state="@(IsExpanded ? "open" : "closed")"
+     inert="@(!IsExpanded)"
+     class="@_wrapperClasses">
+    <div class="min-h-0 overflow-hidden">
+        <div class="@_classes" @attributes="Props">
+            @ChildContent
+        </div>
+    </div>
+</div>
+
+@code
+{
+    /// <summary>
+    /// The owning <see cref="Tree"/>, supplied through the cascading parameter chain.
+    /// </summary>
+    [CascadingParameter] public Tree Tree { get; set; }
+
+    /// <summary>
+    /// The <see cref="TreeNode"/> whose children this content holds. Its presence marks the node as having children.
+    /// </summary>
+    [CascadingParameter] public TreeNode Node { get; set; }
+
+    /// <summary>
+    /// The child <see cref="TreeNode"/>s, shown while the node is expanded.
+    /// </summary>
+    [Parameter] public RenderFragment ChildContent { get; set; }
+
+    private bool IsExpanded => Tree.IsExpanded(Node.Id);
+    private string? _wrapperClasses;
+    private string? _classes;
+
+    protected override void OnInitialized()
+    {
+        Node.SetHasChildren(true);
+    }
+
+    protected override void OnParametersSet()
+    {
+        _wrapperClasses = Cn(
+            "grid transition-[grid-template-rows,opacity] ease-in-out",
+            Tree.AnimateExpand ? "duration-300" : "duration-0",
+            IsExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        );
+
+        _classes = Cn(
+            "transition-transform ease-out",
+            Tree.AnimateExpand ? "duration-200 delay-100" : "duration-0",
+            IsExpanded ? "translate-y-0" : "-translate-y-2.5",
+            ClassName
+        );
+    }
+
+    public void Dispose()
+    {
+        Node.SetHasChildren(false);
+    }
+}

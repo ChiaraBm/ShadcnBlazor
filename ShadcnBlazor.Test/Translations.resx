@@ -1362,4 +1362,13 @@
     <data name="Views.Components.NavigationMenuDemo.Description" xml:space="preserve">
         <value>A collection of links for navigating websites.</value>
     </data>
+    <data name="Views.Extras.TreeDemo.Category" xml:space="preserve">
+        <value>Extras</value>
+    </data>
+    <data name="Views.Extras.TreeDemo.Title" xml:space="preserve">
+        <value>Tree</value>
+    </data>
+    <data name="Views.Extras.TreeDemo.Description" xml:space="preserve">
+        <value>A hierarchical list of expandable nodes with connector lines, icons and selection.</value>
+    </data>
 </root>

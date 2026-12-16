@@ -1,0 +1,46 @@
+@inherits ShadcnBase
+
+@if (Tree.ShowLines && Node.Level > 0)
+{
+    <div data-slot="tree-lines" class="@_classes" aria-hidden="true">
+        @for (var i = 0; i < Node.Level; i++)
+        {
+            var hide = Node.Path[i];
+
+            if (hide && i == Node.Level - 1)
+                continue;
+
+            <div class="absolute top-0 bottom-0 border-border/40 border-l"
+                 style="left: @(i * Tree.Indent + 12)px; display: @(hide ? "none" : "block")"></div>
+        }
+
+        <div class="absolute top-1/2 border-border/40 border-t"
+             style="left: @((Node.Level - 1) * Tree.Indent + 12)px; width: @(Tree.Indent - 4)px; transform: translateY(-1px)"></div>
+
+        @if (Node.IsLast)
+        {
+            <div class="absolute top-0 border-border/40 border-l"
+                 style="left: @((Node.Level - 1) * Tree.Indent + 12)px; height: 50%"></div>
+        }
+    </div>
+}
+
+@code
+{
+    /// <summary>
+    /// The owning <see cref="Tree"/>, supplied through the cascading parameter chain.
+    /// </summary>
+    [CascadingParameter] public Tree Tree { get; set; }
+
+    /// <summary>
+    /// The <see cref="TreeNode"/> whose connector lines are drawn.
+    /// </summary>
+    [CascadingParameter] public TreeNode Node { get; set; }
+
+    private string? _classes;
+
+    protected override void OnParametersSet()
+    {
+        _classes = Cn("pointer-events-none absolute top-0 bottom-0 left-0", ClassName);
+    }
+}

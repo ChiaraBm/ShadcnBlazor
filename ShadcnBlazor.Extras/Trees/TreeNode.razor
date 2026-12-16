@@ -1,0 +1,78 @@
+@inherits ShadcnBase
+
+<div role="none" data-slot="tree-node" class="@_classes" @attributes="Props">
+    <CascadingValue TValue="TreeNode" Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>
+
+@code
+{
+    /// <summary>
+    /// The id that identifies this node for expansion and selection. A unique id is generated when omitted.
+    /// </summary>
+    [Parameter] public string? NodeId { get; set; }
+
+    /// <summary>
+    /// The depth of the node, starting at 0 for root nodes. Controls indentation and connector lines.
+    /// </summary>
+    [Parameter] public int Level { get; set; }
+
+    /// <summary>
+    /// Whether this node is the last child of its parent. The connector line then stops at the node's midpoint.
+    /// </summary>
+    [Parameter] public bool IsLast { get; set; }
+
+    /// <summary>
+    /// For every ancestor level, whether that ancestor was the last child. Used to hide connector lines.
+    /// </summary>
+    [Parameter] public bool[]? ParentPath { get; set; }
+
+    /// <summary>
+    /// The node content, typically a <see cref="TreeNodeTrigger"/> and an optional <see cref="TreeNodeContent"/>.
+    /// </summary>
+    [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The resolved id of the node.
+    /// </summary>
+    public string Id => NodeId ?? _generatedId;
+
+    /// <summary>
+    /// Whether the node contains a <see cref="TreeNodeContent"/>, i.e. has child nodes.
+    /// </summary>
+    public bool HasChildren { get; private set; }
+
+    /// <summary>
+    /// The computed ancestor path, with this node's own <see cref="IsLast"/> stored at index <c>Level - 1</c>.
+    /// </summary>
+    public bool[] Path { get; private set; } = [];
+
+    private readonly string _generatedId = $"tree-node-{Guid.NewGuid():N}";
+    private string? _classes;
+
+    protected override void OnParametersSet()
+    {
+        _classes = Cn("select-none", ClassName);
+
+        if (Level == 0)
+        {
+            Path = [];
+            return;
+        }
+
+        var path = new bool[Level];
+        ParentPath?.AsSpan(0, Math.Min(ParentPath.Length, Level)).CopyTo(path);
+        path[Level - 1] = IsLast;
+        Path = path;
+    }
+
+    internal void SetHasChildren(bool hasChildren)
+    {
+        if (HasChildren == hasChildren)
+            return;
+
+        HasChildren = hasChildren;
+        StateHasChanged();
+    }
+}

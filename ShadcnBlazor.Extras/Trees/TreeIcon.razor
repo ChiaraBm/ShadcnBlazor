@@ -1,0 +1,54 @@
+@using LucideBlazor
+@inherits ShadcnBase
+
+@if (Tree.ShowIcons)
+{
+    <div data-slot="tree-icon" class="@_classes" @attributes="Props">
+        @if (Icon != null)
+        {
+            @Icon
+        }
+        else if (Node.HasChildren && IsExpanded)
+        {
+            <FolderOpenIcon ClassName="h-4 w-4"/>
+        }
+        else if (Node.HasChildren)
+        {
+            <FolderIcon ClassName="h-4 w-4"/>
+        }
+        else
+        {
+            <FileIcon ClassName="h-4 w-4"/>
+        }
+    </div>
+}
+
+@code
+{
+    /// <summary>
+    /// The owning <see cref="Tree"/>, supplied through the cascading parameter chain.
+    /// </summary>
+    [CascadingParameter] public Tree Tree { get; set; }
+
+    /// <summary>
+    /// The <see cref="TreeNode"/> this icon belongs to.
+    /// </summary>
+    [CascadingParameter] public TreeNode Node { get; set; }
+
+    /// <summary>
+    /// A custom icon. When omitted, a folder (open or closed) or file icon is chosen from whether the node
+    /// has children and is expanded.
+    /// </summary>
+    [Parameter] public RenderFragment? Icon { get; set; }
+
+    private bool IsExpanded => Tree.IsExpanded(Node.Id);
+    private string? _classes;
+
+    protected override void OnParametersSet()
+    {
+        _classes = Cn(
+            "mr-2 flex h-4 w-4 items-center justify-center text-muted-foreground transition-transform duration-150 hover:scale-110",
+            ClassName
+        );
+    }
+}
