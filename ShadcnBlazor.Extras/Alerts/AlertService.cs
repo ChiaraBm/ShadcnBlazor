@@ -21,8 +21,8 @@ public class AlertService
     {
         return await Launcher.LaunchAsync<SuccessAlert>(attributes =>
         {
-            attributes[nameof(InfoAlert.Title)] = title;
-            attributes[nameof(InfoAlert.Description)] = description;
+            attributes[nameof(SuccessAlert.Title)] = title;
+            attributes[nameof(SuccessAlert.Description)] = description;
         }, hideDelay);
     }
     
@@ -30,8 +30,8 @@ public class AlertService
     {
         return await Launcher.LaunchAsync<WarningAlert>(attributes =>
         {
-            attributes[nameof(InfoAlert.Title)] = title;
-            attributes[nameof(InfoAlert.Description)] = description;
+            attributes[nameof(WarningAlert.Title)] = title;
+            attributes[nameof(WarningAlert.Description)] = description;
         }, hideDelay);
     }
     
@@ -39,8 +39,8 @@ public class AlertService
     {
         return await Launcher.LaunchAsync<ErrorAlert>(attributes =>
         {
-            attributes[nameof(InfoAlert.Title)] = title;
-            attributes[nameof(InfoAlert.Description)] = description;
+            attributes[nameof(ErrorAlert.Title)] = title;
+            attributes[nameof(ErrorAlert.Description)] = description;
         }, hideDelay);
     }
     
