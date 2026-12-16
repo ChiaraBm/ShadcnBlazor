@@ -21,9 +21,23 @@ else
 
 @code
 {
+    /// <summary>
+    /// The cascaded <see cref="Tooltip"/> that this trigger opens and closes through its
+    /// <c>onmouseenter</c>/<c>onmouseleave</c> hover events.
+    /// </summary>
     [CascadingParameter] public Tooltip Context { get; set; }
-    
+
+    /// <summary>
+    /// The inner text of the default <c>button</c> trigger that captures
+    /// <c>onmouseenter</c>/<c>onmouseleave</c>. Ignored when <see cref="Slot"/> is set.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, the hover events are attached to a <c>span</c> wrapping this template instead of
+    /// the default <c>button</c>. Render your own element inside the template and apply the
+    /// template attributes with <c>@attributes="context"</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
     
     internal ElementReference TriggerElement { get; private set; }

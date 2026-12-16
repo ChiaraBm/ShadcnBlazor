@@ -10,11 +10,29 @@
 
 @code
 {
+    /// <summary>
+    /// The content of the tab set. Wrap the <c>TabsList</c> button strip and the <c>TabsContent</c>
+    /// panels inside it.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
+    /// <summary>
+    /// The panel that is active when the component first renders. Must match the <c>Value</c> of a
+    /// <c>TabsContent</c> or <c>TabsTrigger</c>.
+    /// </summary>
     [Parameter] public string DefaultValue { get; set; } = "";
+
+    /// <summary>
+    /// Fired with the newly active <see cref="Value"/> whenever a <c>TabsTrigger</c> is clicked, so
+    /// the selection can be persisted or used to drive other state.
+    /// </summary>
     [Parameter] public EventCallback<string> OnValueChanged { get; set; }
     
+    /// <summary>
+    /// The value of the currently active panel. Initialized from <see cref="DefaultValue"/> and
+    /// updated by <see cref="SwitchAsync"/> whenever a trigger is clicked. Child components read it
+    /// through the cascaded parent instance.
+    /// </summary>
     public string Value { get; private set; }
     
     private string? Classes;
@@ -32,6 +50,13 @@
         );
     }
 
+    /// <summary>
+    /// Switches the active panel to the specified value and re-renders the tab set, then fires
+    /// <see cref="OnValueChanged"/> with the new value. Called by <c>TabsTrigger</c> buttons when
+    /// they are clicked.
+    /// </summary>
+    /// <param name="value">The identifier of the panel to activate.</param>
+    /// <returns>A task that completes after the switch has been applied and the callback has fired.</returns>
     public async Task SwitchAsync(string value)
     {
         Value = value;

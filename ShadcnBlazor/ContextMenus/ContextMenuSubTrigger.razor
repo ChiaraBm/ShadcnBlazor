@@ -17,9 +17,20 @@
 
 @code
 {
+    /// <summary>
+    /// The submenu cascaded by the surrounding <see cref="ContextMenuSub"/> component. Focusing this
+    /// trigger opens the submenu through it.
+    /// </summary>
     [CascadingParameter] public ContextMenuSub Sub { get; set; }
 
+    /// <summary>
+    /// The submenu trigger's label; a chevron icon is appended automatically.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Indents the trigger with extra left padding.
+    /// </summary>
     [Parameter] public bool Inset { get; set; }
 
     internal ElementReference TriggerElement { get; set; }

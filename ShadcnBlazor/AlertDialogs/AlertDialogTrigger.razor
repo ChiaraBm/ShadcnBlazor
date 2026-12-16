@@ -13,9 +13,22 @@ else
 
 @code
 {
+    /// <summary>
+    /// The parent dialog cascaded by the surrounding <see cref="AlertDialog"/> component. Used to open
+    /// the dialog when the trigger is clicked.
+    /// </summary>
     [CascadingParameter] public AlertDialog Parent { get; set; }
 
+    /// <summary>
+    /// The trigger button content. Clicking the rendered button calls <see cref="AlertDialog.OpenAsync"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Renders a custom element instead of the default <c>button</c>; the template receives the
+    /// computed attributes (<c>aria-haspopup="dialog"</c>, <c>aria-expanded</c>, <c>data-state</c>,
+    /// <c>onclick</c>).
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
     
     private Dictionary<string, object?> Attributes;

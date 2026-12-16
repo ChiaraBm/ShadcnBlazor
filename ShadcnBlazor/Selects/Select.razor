@@ -4,10 +4,28 @@
 
 @code
 {
+    /// <summary>
+    /// The root content, normally one <c>SelectTrigger</c> and one <c>SelectContent</c>. Cascades the
+    /// select state so the trigger can open it and the items can update the value.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// The currently selected value. When it matches a <c>SelectItem</c>'s <c>Value</c>, the item
+    /// shows a check indicator and its content is displayed in the trigger.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Invoked with the new value every time an item is clicked; the dropdown closes automatically
+    /// afterwards. Supports two-way binding via <c>@bind-Value</c>.
+    /// </summary>
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Initial <see cref="Value"/> applied during initialization. Pass an empty string to start with
+    /// nothing selected, in which case the placeholder shows instead.
+    /// </summary>
     [Parameter] public string? DefaultValue { get; set; }
 
     internal bool IsOpen { get; private set; }
@@ -33,6 +51,10 @@
         await CloseAsync();
     }
 
+    /// <summary>
+    /// Opens the dropdown by making the portal-rendered content visible.
+    /// </summary>
+    /// <returns>A task that completes once the dropdown is open.</returns>
     public async Task OpenAsync()
     {
         IsOpen = true;
@@ -41,6 +63,10 @@
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Closes the dropdown. The portal content is removed from the render tree after a short delay.
+    /// </summary>
+    /// <returns>A task that completes once the dropdown is closed.</returns>
     public async Task CloseAsync()
     {
         IsOpen = false;

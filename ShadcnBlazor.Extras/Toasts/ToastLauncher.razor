@@ -20,6 +20,16 @@
         ToastService.SetLauncher(this);
     }
 
+    /// <summary>
+    /// Launches a toast using the specified design and returns its <see cref="ToastModel"/>. The design
+    /// receives the model through its <c>Model</c> parameter; the optional callback can set additional
+    /// component parameters before the toast is rendered. Unless <paramref name="hideDelay"/> is <c>-1</c>,
+    /// the toast auto-closes after the given number of milliseconds.
+    /// </summary>
+    /// <typeparam name="T">The toast design to launch; it must inherit <see cref="ToastBase"/>.</typeparam>
+    /// <param name="callback">Optional callback used to set additional component parameters on the launched toast.</param>
+    /// <param name="hideDelay">Milliseconds before the toast auto-closes; <c>-1</c> disables auto-close.</param>
+    /// <returns>The model representing the launched toast.</returns>
     public async Task<ToastModel> LaunchAsync<T>(Action<Dictionary<string, object?>>? callback = null, int hideDelay = -1) where T : ToastBase
     {
         var model = new ToastModel()
@@ -50,6 +60,12 @@
         return model;
     }
     
+    /// <summary>
+    /// Closes the specified toast: its <c>IsOpen</c> flag is set to <c>false</c> so the <c>Sonner</c>
+    /// element can play its exit animation, after which the toast is removed from the stack.
+    /// </summary>
+    /// <param name="model">The toast model returned by <c>LaunchAsync</c>.</param>
+    /// <returns>A task that completes once the toast has been marked as closed.</returns>
     public async Task CloseAsync(ToastModel model)
     {
         model.IsOpen = false;

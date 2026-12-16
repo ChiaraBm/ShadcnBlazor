@@ -23,9 +23,21 @@
 
 @code
 {
+    /// <summary>
+    /// The submenu cascaded by the surrounding <see cref="ContextMenuSub"/> component. Drives when
+    /// this content is rendered and where it is positioned.
+    /// </summary>
     [CascadingParameter] public ContextMenuSub Sub { get; set; }
+
+    /// <summary>
+    /// The root menu cascaded by the <c>ContextMenu</c> component.
+    /// </summary>
     [CascadingParameter] public ContextMenu Root { get; set; }
     
+    /// <summary>
+    /// The submenu's items, rendered in the <see cref="ContextMenuSub"/> portal to the right of the
+    /// trigger.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private ElementReference PositionElement;

@@ -2,8 +2,16 @@
 
 @code
 {
+    /// <summary>
+    /// The cascaded <c>AlertDialog</c> instance of the currently open dialog. Used internally by the
+    /// designs to call <c>CloseAsync()</c>.
+    /// </summary>
     [CascadingParameter] public AlertDialog AlertDialog { get; set; }
 
+    /// <summary>
+    /// The model for the currently open dialog. Injected into each design so it can be closed
+    /// programmatically or read for configuration.
+    /// </summary>
     [Parameter] public AlertDialogModel Model { get; set; }
 
     protected async Task CloseAsync()

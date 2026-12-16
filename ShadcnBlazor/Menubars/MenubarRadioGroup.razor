@@ -6,13 +6,35 @@
 
 @code
 {
+    /// <summary>
+    /// The dropdown containing this group, either a <see cref="MenubarMenu"/> or a <see cref="MenubarSub"/>.
+    /// Used to close the menu after a radio item is selected.
+    /// </summary>
     [CascadingParameter] public IMenubarParent Parent { get; set; }
     
+    /// <summary>
+    /// The <see cref="MenubarRadioItem"/> entries of the group.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Whether the menu closes after a radio item is selected.
+    /// </summary>
     [Parameter] public bool CloseOnClick { get; set; } = true;
     
+    /// <summary>
+    /// The value of the currently selected radio item.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Invoked with the newly selected value.
+    /// </summary>
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Initial <see cref="Value"/> applied on initialization when <see cref="Value"/> is not set.
+    /// </summary>
     [Parameter] public string? DefaultValue { get; set; }
     
     protected override void OnInitialized()

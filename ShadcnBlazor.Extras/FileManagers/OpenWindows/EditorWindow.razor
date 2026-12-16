@@ -44,9 +44,25 @@
 
 @code
 {
+    /// <summary>
+    /// The storage backend. The file is read via <c>ReadAsync</c> and saved via <c>WriteAsync</c>.
+    /// </summary>
     [Parameter] public IFsAccess FsAccess { get; set; }
+
+    /// <summary>
+    /// The owning file manager. <c>CloseOpenWindowAsync()</c> on it returns to the file table,
+    /// after a confirmation of unsaved changes.
+    /// </summary>
     [Parameter] public IFileManager FileManager { get; set; }
+
+    /// <summary>
+    /// The folder the file lives in.
+    /// </summary>
     [Parameter] public string WorkingDirectory { get; set; }
+
+    /// <summary>
+    /// The file to open. Shown in the header card together with its formatted size.
+    /// </summary>
     [Parameter] public FsEntry FsEntry { get; set; }
 
     private string LastKnownContent;

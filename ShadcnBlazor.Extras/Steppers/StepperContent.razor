@@ -12,8 +12,21 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Stepper</c> instance, cascaded by the surrounding stepper. Determines whether
+    /// this panel is visible by matching its <c>Value</c> against the active step.
+    /// </summary>
     [CascadingParameter] public Stepper Stepper { get; set; }
+
+    /// <summary>
+    /// The panel content shown when this step is active.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The step value this panel belongs to. It renders only while that step is active
+    /// (otherwise it is <c>hidden</c>).
+    /// </summary>
     [Parameter] public string Value { get; set; } = "";
 
     private bool IsActive => Stepper.IsActive(Value);

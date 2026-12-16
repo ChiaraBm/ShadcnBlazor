@@ -51,9 +51,25 @@
 
 @code
 {
+    /// <summary>
+    /// The archive-capable storage backend. Its <c>ArchiveFormats</c> populate the format
+    /// <c>Select</c>.
+    /// </summary>
     [Parameter] public IArchiveAccess FsAccess { get; set; }
+
+    /// <summary>
+    /// The owning file manager. <c>RefreshAsync()</c> is called on it after a successful archive.
+    /// </summary>
     [Parameter] public IFileManager FileManager { get; set; }
+
+    /// <summary>
+    /// The folder the archive is created in.
+    /// </summary>
     [Parameter] public string WorkingDirectory { get; set; }
+
+    /// <summary>
+    /// The entries to be archived.
+    /// </summary>
     [Parameter] public FsEntry[] FsEntries { get; set; }
 
     private readonly InternalForm Form = new();

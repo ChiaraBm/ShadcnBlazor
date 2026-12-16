@@ -7,9 +7,20 @@
 
 @code
 {
+    /// <summary>
+    /// The parent dialog cascaded by the surrounding <c>AlertDialog</c> component. Used to close
+    /// the dialog after the confirm button is clicked.
+    /// </summary>
     [CascadingParameter] public AlertDialog AlertDialog { get; set; }
     
+    /// <summary>
+    /// The confirm button content.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Invoked when the button is clicked, before the dialog closes automatically.
+    /// </summary>
     [Parameter] public EventCallback OnClick { get; set; }
 
     private async Task OnClickAsync()

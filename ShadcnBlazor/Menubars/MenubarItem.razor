@@ -18,12 +18,36 @@
 
 @code
 {
+    /// <summary>
+    /// The dropdown containing this item, either a <see cref="MenubarMenu"/> or a <see cref="MenubarSub"/>.
+    /// Used to move focus between items and to close the menu after a click.
+    /// </summary>
     [CascadingParameter] public IMenubarParent Parent { get; set; }
     
+    /// <summary>
+    /// The item's inner content, typically a label and optionally a <see cref="MenubarShortcut"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Indents the item with extra left padding.
+    /// </summary>
     [Parameter] public bool Inset { get; set; }
+
+    /// <summary>
+    /// Makes the item unclickable and dims it.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// The visual style of the item: <see cref="MenubarItemVariant.Default"/> for a normal item,
+    /// <see cref="MenubarItemVariant.Destructive"/> for red-styled destructive actions.
+    /// </summary>
     [Parameter] public MenubarItemVariant Variant { get; set; } = MenubarItemVariant.Default;
+
+    /// <summary>
+    /// Invoked when the item is clicked. The menu is closed automatically after the callback.
+    /// </summary>
     [Parameter] public EventCallback OnClick { get; set; }
 
     private string? Classes;
@@ -47,5 +71,9 @@
         await Parent.CloseMenuAsync();
     }
     
+    /// <summary>
+    /// Called when focus moves away from this item; does nothing because plain items keep no focus state.
+    /// </summary>
+    /// <returns>A completed task.</returns>
     public Task OnUnfocusAsync() => Task.CompletedTask;
 }

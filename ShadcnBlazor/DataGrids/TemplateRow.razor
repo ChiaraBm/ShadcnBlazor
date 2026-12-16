@@ -6,8 +6,15 @@
 
 @code
 {
+    /// <summary>
+    /// The custom row content rendered above the data rows, e.g. a banner or summary row. Required.
+    /// </summary>
     [Parameter] public required RenderFragment ChildContent { get; set; }
     
+    /// <summary>
+    /// Renders the custom row content into the table body.
+    /// </summary>
+    /// <param name="__builder">The render tree builder receiving the row.</param>
     public override void RenderRow(RenderTreeBuilder __builder)
     {
         ChildContent.Invoke(__builder);

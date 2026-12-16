@@ -12,12 +12,32 @@
 
 @code
 {
+    /// <summary>
+    /// The parent accordion that owns this item. The item registers itself with it on initialization
+    /// and syncs its open state whenever the accordion's selection changes.
+    /// </summary>
     [CascadingParameter(Name = "Accordion")] public Accordion Accordion { get; set; }
     
+    /// <summary>
+    /// The content of the item, typically an <see cref="AccordionTrigger"/> followed by an
+    /// <see cref="AccordionContent"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The value that identifies this item and matches it against the accordion's open values.
+    /// </summary>
     [Parameter] public string Value { get; set; }
 
+    /// <summary>
+    /// Whether this item is currently open.
+    /// </summary>
     public bool IsOpen { get; private set; }
+
+    /// <summary>
+    /// Whether the item's content is rendered in the DOM. It becomes <c>true</c> when the item opens
+    /// and <c>false</c> once the closing animation has completed.
+    /// </summary>
     public bool ShouldRenderContent { get; private set; }
 
     private string? Classes;
@@ -32,6 +52,11 @@
         Classes = Cn("border-b last:border-b-0", ClassName);
     }
 
+    /// <summary>
+    /// Synchronizes this item's open state with the parent accordion's open values, opening or closing
+    /// the item as needed. Invoked by the accordion whenever its selection changes.
+    /// </summary>
+    /// <returns>A task that completes when the item has updated its open state.</returns>
     public async Task OnSelectionChangedAsync()
     {
         var isActive = Accordion.Values.Contains(Value);

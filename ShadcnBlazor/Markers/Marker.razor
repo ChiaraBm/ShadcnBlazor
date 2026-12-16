@@ -13,8 +13,21 @@ else
 
 @code
 {
+    /// <summary>
+    /// The inner content of the marker.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, this template is invoked with the computed attributes instead of rendering the
+    /// default <c>&lt;div&gt;</c>. Use it to wrap the marker in a different element (for example
+    /// an <c>&lt;a&gt;</c>).
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
+
+    /// <summary>
+    /// Visual style of the marker. Defaults to <see cref="MarkerVariant.Default"/>.
+    /// </summary>
     [Parameter] public MarkerVariant Variant { get; set; } = MarkerVariant.Default;
 
     private Dictionary<string, object?> Attributes;

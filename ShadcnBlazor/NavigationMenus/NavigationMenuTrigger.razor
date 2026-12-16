@@ -15,7 +15,16 @@
 
 @code
 {
+    /// <summary>
+    /// The trigger button's label. A <c>ChevronDownIcon</c> is appended automatically and rotates
+    /// while the item is open; hover and click events open and close the item.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The item this trigger controls, cascaded by the surrounding <see cref="NavigationMenuItem"/>.
+    /// The trigger registers itself with the item on initialization and opens or closes it.
+    /// </summary>
     [CascadingParameter] public NavigationMenuItem Parent { get; set; }
 
     internal bool IsInHover { get; private set; }

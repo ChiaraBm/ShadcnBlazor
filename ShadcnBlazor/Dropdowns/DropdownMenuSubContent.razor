@@ -21,9 +21,21 @@
 
 @code
 {
+    /// <summary>
+    /// The root dropdown menu this submenu belongs to.
+    /// </summary>
     [CascadingParameter] public DropdownMenu Menu { get; set; }
+
+    /// <summary>
+    /// The submenu this content belongs to. Provides the trigger element the content is positioned
+    /// next to.
+    /// </summary>
     [CascadingParameter] public DropdownMenuSub Sub { get; set; }
 
+    /// <summary>
+    /// The submenu's items, rendered in the portal managed by <see cref="DropdownMenuSub"/> to the
+    /// right of the trigger.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

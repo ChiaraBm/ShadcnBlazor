@@ -13,7 +13,14 @@ else
 
 @code
 {
+    /// <summary>
+    /// The section label content rendered in a muted box.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Renders a custom element with the computed wrapper attributes.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
 
     private Dictionary<string, object?> Attributes;

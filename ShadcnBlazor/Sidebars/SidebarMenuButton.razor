@@ -13,11 +13,35 @@ else
 
 @code
 {
+    /// <summary>
+    /// The rendered content of the component, typically an icon followed by the item's label.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// A render fragment that receives the button attributes as a <c>context</c> dictionary, so the
+    /// default button can be swapped for e.g. an <c>&lt;a href&gt;</c> element or wrapped in another
+    /// component such as a dropdown trigger.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
     
+    /// <summary>
+    /// The visual style of the button. <c>SidebarMenuButtonVariant.Default</c> is the default;
+
+    /// <c>SidebarMenuButtonVariant.Outline</c> draws a background and border shadow.
+    /// </summary>
     [Parameter] public SidebarMenuButtonVariant Variant { get; set; } = SidebarMenuButtonVariant.Default;
+
+    /// <summary>
+    /// The size of the button: <c>SidebarMenuButtonSize.Default</c>, <c>SidebarMenuButtonSize.Sm</c>
+    /// or <c>SidebarMenuButtonSize.Lg</c>.
+    /// </summary>
     [Parameter] public SidebarMenuButtonSize Size { get; set; } = SidebarMenuButtonSize.Default;
+
+    /// <summary>
+    /// Highlights the button in the active accent style, e.g. for the currently selected navigation
+    /// item. Also exposed to CSS through the <c>data-active</c> attribute.
+    /// </summary>
     [Parameter] public bool IsActive { get; set; }
 
     private readonly Dictionary<string, object?> Attributes = new();

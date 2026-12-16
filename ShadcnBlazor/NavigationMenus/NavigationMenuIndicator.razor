@@ -8,7 +8,16 @@
 
 @code
 {
+    /// <summary>
+    /// The indicator's <c>data-state</c> attribute: <c>visible</c> or <c>hidden</c>. It drives the
+    /// indicator's <c>animate-in</c> and <c>animate-out</c> fade.
+    /// </summary>
     [Parameter] public string DataState { get; set; }
+
+    /// <summary>
+    /// Optional content rendered above the indicator's arrow; the small rotated square arrow is
+    /// always rendered.
+    /// </summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     private string? _classes;

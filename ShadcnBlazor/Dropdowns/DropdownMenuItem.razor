@@ -15,14 +15,44 @@ else
 
 @code
 {
+    /// <summary>
+    /// The enclosing menu that owns this item, used to close the menu when the item is clicked and
+    /// to track focus between items.
+    /// </summary>
     [CascadingParameter] public IDropdownMenuParent Parent { get; set; }
 
+    /// <summary>
+    /// The item's inner content, typically an icon, a label and optionally a
+    /// <see cref="DropdownMenuShortcut"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, the item renders your own element inside the template with all item attributes
+    /// (<c>class</c>, <c>onclick</c>, <c>onfocusin</c>, and so on) applied via <c>@attributes</c>
+    /// instead of the default <c>div</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
 
+    /// <summary>
+    /// Makes the item unclickable and dims it.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// Indents the item with extra left padding.
+    /// </summary>
     [Parameter] public bool Inset { get; set; }
+
+    /// <summary>
+    /// Use <see cref="DropdownMenuItemVariant.Default"/> for a normal item or
+    /// <see cref="DropdownMenuItemVariant.Destructive"/> for a red-styled destructive action.
+    /// </summary>
     [Parameter] public DropdownMenuItemVariant Variant { get; set; } = DropdownMenuItemVariant.Default;
+
+    /// <summary>
+    /// Invoked when the item is clicked. The menu is closed automatically.
+    /// </summary>
     [Parameter] public EventCallback OnClick { get; set; }
 
     private Dictionary<string, object?> Attributes;
@@ -68,5 +98,9 @@ else
     private async Task OnFocusAsync()
         => await Parent.ChangeFocusAsync(this);
 
+    /// <summary>
+    /// Called when focus moves from this item to another item in the menu. Regular items have no
+    /// focus state to reset, so the returned task completes immediately.
+    /// </summary>
     public Task OnUnfocusAsync() => Task.CompletedTask;
 }

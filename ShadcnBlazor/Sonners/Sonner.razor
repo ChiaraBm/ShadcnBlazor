@@ -6,6 +6,13 @@
 
 @code
 {
+    /// <summary>
+    /// The toast content, typically a <see cref="SonnerHeader"/> containing a <see cref="SonnerTitle"/>
+    /// and an optional <see cref="SonnerDescription"/>. Rendered inside an <c>li</c> with
+    /// <c>tabindex="0"</c> so the toast is keyboard-focusable, styled with the
+    /// <c>bg-popover rounded-lg py-3.5 px-5 border flex flex-row items-center justify-between w-fit text-sm gap-x-3.5</c>
+    /// classes merged with <c>ClassName</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

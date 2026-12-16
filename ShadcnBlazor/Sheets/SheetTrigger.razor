@@ -11,9 +11,22 @@ else
 
 @code
 {
+    /// <summary>
+    /// The parent sheet cascaded by the surrounding <c>Sheet</c> component. Used to open
+    /// the sheet when the trigger is clicked.
+    /// </summary>
     [CascadingParameter] public Sheet Sheet { get; set; }
     
+    /// <summary>
+    /// The trigger content, rendered inside a <c>span</c> whose <c>onclick</c> calls
+    /// <c>Sheet.OpenAsync()</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Renders a custom element instead of the default <c>span</c>; the template receives the
+    /// computed attributes (including the <c>onclick</c> that opens the sheet).
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
 
     private Dictionary<string, object?> Attributes;

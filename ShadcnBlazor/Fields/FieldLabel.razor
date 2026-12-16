@@ -11,6 +11,11 @@
 
 @code
 {
+    /// <summary>
+    /// The label text; rendered as a <see cref="Label"/> component with
+    /// <c>data-slot="field-label"</c>. Unmatched attributes (such as <c>for</c>) are forwarded to
+    /// the label.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

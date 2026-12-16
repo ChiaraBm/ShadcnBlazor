@@ -12,7 +12,7 @@
             data-input-otp-placeholder-shown="true"
             inputmode="numeric"
             class="absolute inset-0 w-full w-full fkex text-left opacity-100 text-transparent pointer-events-auto bg-transparent caret-transparent border-0 outline-0 shadow-none leading-none tracking-[-0.5em] font-mono tabular-nums"
-            maxlength="@MaxLength"
+            maxlength="@MaxLenght"
             data-input-otp-mss="0"
             data-input-otp-mse="0"
             autocomplete="off"
@@ -30,13 +30,47 @@
 
 @code
 {
+    /// <summary>
+    /// The visible content of the widget: an <c>InputOTPGroup</c> holding the <c>InputOTPSlot</c>
+    /// boxes and optional <c>InputOPTSeparator</c> elements. Cascaded to the children through
+    /// <c>CascadingValue</c>, which is how they read <see cref="Value"/> and <see cref="IsFocused"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// Maximum number of characters accepted by the hidden input, applied as its <c>maxlength</c>.
+    /// <see cref="OnInputValid"/> is raised once <see cref="Value"/> reaches this length.
+    /// </summary>
+    [Parameter] public int MaxLenght { get; set; }
+
+    /// <summary>
+    /// Invoked with the complete <see cref="Value"/> after an edit, and only when its length matches
+    /// <see cref="MaxLenght"/>; shorter values raise nothing so the callback receives a full code.
+    /// </summary>
     [Parameter] public int MaxLength { get; set; }
+    
+    /// <summary>
+    /// Invoked with the complete <see cref="Value"/> after an edit, and only when its length matches
+    /// <see cref="MaxLenght"/>; shorter values raise nothing so the callback receives a full code.
+    /// </summary>
     [Parameter] public EventCallback<string> OnInputValid { get; set; }
+
+    /// <summary>
+    /// Disables the hidden input so the code can no longer be typed, and dims the whole widget
+    /// through the <c>has-disabled</c> Tailwind variant.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
 
+    /// <summary>
+    /// Whether the hidden input currently has focus. Read by the cascaded
+    /// <c>InputOTPSlot</c> components to show the character of the active position and its blinking caret.
+    /// </summary>
     public bool IsFocused { get; private set; }
+
+    /// <summary>
+    /// The code typed so far, bound to the hidden numeric input. Read by the cascaded
+    /// <c>InputOTPSlot</c> and <c>InputOTPGroup</c> components to render each character.
+    /// </summary>
     public string Value { get; private set; } = "";
 
     private string? Classes;

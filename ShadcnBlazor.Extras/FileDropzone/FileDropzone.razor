@@ -15,7 +15,17 @@
 
 @code
 {
+    /// <summary>
+    /// The drop-zone content, rendered inside the outer <c>label</c> element. That label doubles as the
+    /// file-picker trigger, so clicking anywhere in <c>ChildContent</c> opens the hidden <c>InputFile</c> dialog.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Invoked once per uploaded file with its path and an open read stream that must be consumed before
+    /// the method returns. Folders dropped from the desktop are walked recursively, so nested files
+    /// arrive with a full path.
+    /// </summary>
     [Parameter] public Func<string, Stream, Task> UploadCallback { get; set; }
 
     private ElementReference BoxElement;
@@ -42,6 +52,15 @@
         );
     }
 
+    /// <summary>
+    /// Reports the progress of the file currently being transferred to the open upload toast. Call it
+    /// from <see cref="UploadCallback"/> while reading the stream to drive the toast's progress bar.
+    /// Does nothing when no upload toast is open.
+    /// </summary>
+    /// <param name="path">Name of the file the progress belongs to.</param>
+    /// <param name="position">Number of bytes transferred so far.</param>
+    /// <param name="length">Total size of the file in bytes.</param>
+    /// <returns>A task that completes once the progress has been reported.</returns>
     public async Task UpdateAsync(string path, long position, long length)
     {
         if (UploadToast is null)
@@ -122,12 +141,30 @@
     }
     
     // JS Callbacks
+    /// <summary>
+    /// Invoked from JavaScript when a drag-and-drop upload starts. Launches the progress toast unless
+    /// one is already open for this drop zone.
+    /// </summary>
+    /// <returns>A task that completes once the toast launch has been requested.</returns>
     [JSInvokable]
     public async Task OnUploadStarted() => await NotifyUploadStartedAsync();
 
+    /// <summary>
+    /// Invoked from JavaScript when every dragged file has been uploaded. Closes the progress toast and
+    /// shows an info toast reporting how many files were uploaded.
+    /// </summary>
+    /// <returns>A task that completes once the completion toast has been shown.</returns>
     [JSInvokable]
     public async Task OnUploadCompleted() => await NotifyUploadCompletedAsync();
 
+    /// <summary>
+    /// Invoked from JavaScript for each file dropped on the drop zone. Opens the file's stream, reports
+    /// its initial progress to the open upload toast, and invokes <see cref="UploadCallback"/> with the
+    /// file's path and stream.
+    /// </summary>
+    /// <param name="path">Full path of the dropped file.</param>
+    /// <param name="stream">JavaScript stream reference to the file contents.</param>
+    /// <returns>A task that completes once the file has been uploaded.</returns>
     [JSInvokable]
     public async Task OnUploadFile(string path, IJSStreamReference stream)
     {

@@ -13,7 +13,7 @@ A single-date picker that wraps the `Calendar` in a `Popover`. It renders an out
 ```razor
 @using ShadcnBlazor.DatePickers
 
-<DatePickers />
+<DatePicker />
 ```
 
 Because `Value` is a non-nullable `DateOnly`, set a `DefaultValue` (or bind `Value`) so a real date is displayed. The calendar itself requires `ViewStart`/`ViewEnd`; without them the grid is not bounded.
@@ -27,10 +27,11 @@ The component inherits `ShadcnBase`, so the common `ClassName` and `Props` (unma
 | `StartDate` | `DateOnly?` | `null` | Month to show on first load. Passed through to the inner `Calendar`, which jumps to the first day of that month; when unset the calendar shows the current month. |
 | `ViewStart` | `DateOnly` | `default(DateOnly)` | Earliest selectable day, forwarded to the `Calendar`. Days before it render disabled. |
 | `ViewEnd` | `DateOnly` | `default(DateOnly)` | Latest selectable day, forwarded to the `Calendar`. Days after it render disabled. |
-| `Entries` | `CalendarEntry[]` | `null` | Dates/ranges to highlight in the calendar (single dates or start–end ranges). Built from the current `Value`; not settable as a two-way parameter. |
 | `Value` | `DateOnly` | `default(DateOnly)` | Currently selected date. Supports two-way binding via `@bind-Value`; the button renders its short date, or "Select date" when default. |
 | `ValueChanged` | `EventCallback<DateOnly>` | `EventCallback<DateOnly>` | Fired with the chosen date when a day is clicked. The popover closes after the callback. |
 | `DefaultValue` | `DateOnly` | `default(DateOnly)` | Initial value applied to `Value` on init, used when `Value` is not bound. |
+
+The component internally computes `Entries` (dates/ranges to highlight in the calendar) from the current `Value`; this is not a settable parameter.
 
 ## Examples
 

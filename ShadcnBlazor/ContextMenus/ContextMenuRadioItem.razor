@@ -26,11 +26,32 @@
 
 @code
 {
+    /// <summary>
+    /// The radio group cascaded by the surrounding <see cref="ContextMenuRadioGroup"/> component.
+    /// Provides the selected value and receives the new selection when this item is clicked.
+    /// </summary>
     [CascadingParameter] public ContextMenuRadioGroup RadioGroup { get; set; }
+
+    /// <summary>
+    /// The parent menu cascaded by the surrounding <c>ContextMenu</c> or <c>ContextMenuSub</c>
+    /// component. Used to close the menu when a radio item is selected.
+    /// </summary>
     [CascadingParameter] public IContextMenuParent Parent { get; set; }
 
+    /// <summary>
+    /// The value this radio item represents. The item is highlighted with a dot icon while it
+    /// matches the group's selected value.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Makes the item unclickable and dims it.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// The item's text.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;
@@ -43,5 +64,9 @@
         );
     }
 
+    /// <summary>
+    /// Called when focus moves to another item. Radio items keep no focus state, so nothing happens.
+    /// </summary>
+    /// <returns>A completed task.</returns>
     public Task OnUnfocusAsync() => Task.CompletedTask;
 }

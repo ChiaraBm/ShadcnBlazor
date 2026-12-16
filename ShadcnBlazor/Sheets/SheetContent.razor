@@ -26,9 +26,21 @@
 
 @code
 {
+    /// <summary>
+    /// The parent sheet cascaded by the surrounding <c>Sheet</c> component. Used to report the
+    /// open state, render the close button, and dismiss the sheet.
+    /// </summary>
     [CascadingParameter] public Sheet Sheet { get; set; }
 
+    /// <summary>
+    /// The sheet body, rendered inside a portal together with <see cref="SheetOverlay"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Which edge of the screen the sheet slides in from: <see cref="SheetSide.Top"/>,
+    /// <see cref="SheetSide.Right"/>, <see cref="SheetSide.Bottom"/> or <see cref="SheetSide.Left"/>.
+    /// </summary>
     [Parameter] public SheetSide Side { get; set; } = SheetSide.Right;
 
     private string? Classes;

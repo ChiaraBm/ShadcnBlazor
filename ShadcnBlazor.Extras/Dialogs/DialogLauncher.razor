@@ -22,6 +22,23 @@
         DialogService.SetLauncher(this);
     }
 
+    /// <summary>
+    /// Creates a <c>DialogModel</c> for <c>T</c>, invokes <c>onConfigure</c> to adjust it, passes the
+    /// model to the component as its <c>Model</c> parameter, invokes <c>parameters</c> to fill the
+    /// remaining component parameters, and renders the dialog. The model is removed from the launcher
+    /// when the dialog closes.
+    /// </summary>
+    /// <typeparam name="T">The dialog component to launch, a type inheriting from <c>DialogBase</c>.</typeparam>
+    /// <param name="parameters">
+    /// Optional callback invoked with the attribute dictionary used to configure the component, keyed
+    /// by parameter name (use <c>nameof</c>).
+    /// </param>
+    /// <param name="onConfigure">
+    /// Optional callback invoked with the model before it is rendered, to adjust the content size
+    /// (<c>ClassName</c>), the close button (<c>ShowCloseButton</c>) and backdrop-click dismissal
+    /// (<c>CloseOnBackdropClick</c>).
+    /// </param>
+    /// <returns>The created <c>DialogModel</c>, which can be closed later via <see cref="CloseAsync"/>.</returns>
     public async Task<DialogModel> LaunchAsync<T>(
         Action<Dictionary<string, object?>>? parameters = null,
         Action<DialogModel>? onConfigure = null
@@ -47,6 +64,12 @@
         return model;
     }
 
+    /// <summary>
+    /// Closes a previously launched dialog. Does nothing when the model was not launched by this
+    /// launcher; the launcher removes the model when the dialog closes.
+    /// </summary>
+    /// <param name="model">The dialog model returned when the dialog was launched.</param>
+    /// <returns>A task that completes once the dialog close has been requested.</returns>
     public async Task CloseAsync(DialogModel model)
     {
         if(!Dialogs.Contains(model))

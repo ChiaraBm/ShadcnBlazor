@@ -14,8 +14,16 @@
 
 @code
 {
+    /// <summary>
+    /// The sidebar provider cascaded from the enclosing <c>SidebarProvider</c>. Clicking the rail
+    /// invokes its <c>ToggleSidebarAsync</c> method.
+    /// </summary>
     [CascadingParameter] public SidebarProvider SidebarProvider { get; set; }
     
+    /// <summary>
+    /// The rendered content of the component. By default the rail is an empty strip along the
+    /// sidebar's edge that toggles the sidebar on hover and click.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

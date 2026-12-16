@@ -10,6 +10,10 @@
 
 @code
 {
+    /// <summary>
+    /// The rendered content of the component, e.g. a count shown on the right side of the menu item.
+    /// Hidden when the sidebar is collapsed to icons.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

@@ -34,8 +34,19 @@
 
 @code
 {
+    /// <summary>
+    /// The storage backend. <c>CreateFileAsync</c> is called on it to create the file.
+    /// </summary>
     [Parameter] public IFsAccess FsAccess { get; set; }
+
+    /// <summary>
+    /// The owning file manager. <c>RefreshAsync()</c> is called on it after creation.
+    /// </summary>
     [Parameter] public IFileManager FileManager { get; set; }
+
+    /// <summary>
+    /// The folder the new file is created in.
+    /// </summary>
     [Parameter] public string WorkingDirectory { get; set; }
     
     private readonly InternalForm Form = new();

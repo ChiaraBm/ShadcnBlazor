@@ -9,6 +9,10 @@
 
 @code
 {
+    /// <summary>
+    /// The caption text shown above the table. Renders a <c>caption</c> element, so it must sit
+    /// inside <c>Table</c> alongside the structural elements.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

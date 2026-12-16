@@ -6,13 +6,34 @@
 
 @code
 {
+    /// <summary>
+    /// The enclosing menu that owns this group, used to close the menu when a radio item is selected.
+    /// </summary>
     [CascadingParameter] public IDropdownMenuParent Parent { get; set; }
     
+    /// <summary>
+    /// The <see cref="DropdownMenuRadioItem"/> entries of the group.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Whether the menu closes after a radio item is selected. Defaults to <c>true</c>.
+    /// </summary>
     [Parameter] public bool CloseOnClick { get; set; } = true;
     
+    /// <summary>
+    /// The value of the currently selected radio item.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Invoked with the newly selected value.
+    /// </summary>
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Initial <see cref="Value"/> applied on initialization.
+    /// </summary>
     [Parameter] public string DefaultValue { get; set; }
     
     protected override void OnInitialized()

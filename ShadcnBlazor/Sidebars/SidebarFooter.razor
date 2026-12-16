@@ -10,6 +10,10 @@
 
 @code
 {
+    /// <summary>
+    /// The rendered content of the component, typically a <c>SidebarSeparator</c> followed by a
+    /// <c>SidebarMenu</c> of account actions such as signing out.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

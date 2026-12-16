@@ -32,9 +32,26 @@
 
 @code
 {
+    /// <summary>
+    /// The parent dialog cascaded by the surrounding <see cref="Dialog"/> component. Used to report
+    /// the open state, render the close button, and dismiss the dialog.
+    /// </summary>
     [CascadingParameter] public Dialog Parent { get; set; }
+
+    /// <summary>
+    /// The dialog body, rendered inside a portal together with <see cref="DialogOverlay"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When <c>true</c> (default), renders the <c>X</c> close button in the top-right corner that
+    /// calls <see cref="Dialog.CloseAsync"/>.
+    /// </summary>
     [Parameter] public bool ShowCloseButton { get; set; } = true;
+
+    /// <summary>
+    /// When <c>true</c>, clicking the overlay backdrop calls <see cref="Dialog.CloseAsync"/>.
+    /// </summary>
     [Parameter] public bool CloseOnBackdropClick { get; set; }
 
     private string? Classes;

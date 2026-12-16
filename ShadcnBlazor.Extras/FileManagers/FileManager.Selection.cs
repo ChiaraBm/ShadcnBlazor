@@ -24,6 +24,10 @@ public partial class FileManager
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Clears the entries selected through the row checkboxes and re-renders the component.
+    /// </summary>
+    /// <returns>The task that completes once the selection has been cleared.</returns>
     public async Task ClearSelectionAsync()
     {
         SelectedEntries.Clear();

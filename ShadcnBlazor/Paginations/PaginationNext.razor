@@ -14,6 +14,11 @@
 
 @code
 {
+    /// <summary>
+    /// Size of the "Next" button: <c>Sm</c>, <c>Default</c>, <c>Lg</c>, <c>IconSm</c>,
+    /// <c>Icon</c>, or <c>IconLg</c>. Defaults to <c>ButtonSize.Default</c>. The button's label
+    /// comes from the library's translations.
+    /// </summary>
     [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Default;
     
     private string? Classes;

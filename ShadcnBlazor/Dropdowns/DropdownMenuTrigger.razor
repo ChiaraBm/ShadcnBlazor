@@ -13,9 +13,21 @@ else
 
 @code
 {
+    /// <summary>
+    /// The menu this trigger opens. The trigger registers itself with the menu on initialization.
+    /// </summary>
     [CascadingParameter] public DropdownMenu DropdownMenu { get; set; }
     
+    /// <summary>
+    /// The inner content of the default <c>span</c> trigger element that opens the menu on click.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, the click handler is attached to a <c>span</c> wrapping this template instead of
+    /// the default <c>span</c> content. Render your own element inside the template and apply the
+    /// template attributes with <c>@attributes</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
     
     internal ElementReference TriggerElement { get; private set; }

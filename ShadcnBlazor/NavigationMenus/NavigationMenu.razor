@@ -8,9 +8,28 @@
 
 @code
 {
+    /// <summary>
+    /// The root content, normally a <see cref="NavigationMenuList"/>. Cascades the menu so items can
+    /// register and the triggers and content can open and close them.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Debounce in milliseconds after the pointer enters a trigger before the item's content opens.
+    /// Defaults to <c>150</c>.
+    /// </summary>
     [Parameter] public int OpenDelay { get; set; } = 150;
+
+    /// <summary>
+    /// Debounce in milliseconds after the pointer leaves both the trigger and the content before the
+    /// item closes. Defaults to <c>150</c>.
+    /// </summary>
     [Parameter] public int CloseDelay { get; set; } = 150;
+
+    /// <summary>
+    /// Time window in milliseconds after an open in which opening another item skips the
+    /// <see cref="OpenDelay"/> debounce entirely, switching between items instantly. Defaults to <c>300</c>.
+    /// </summary>
     [Parameter] public int SkipDelay { get; set; } = 300;
 
     internal NavigationMenuItem? ActiveItem { get; private set; }

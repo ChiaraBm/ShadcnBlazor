@@ -10,6 +10,10 @@
 
 @code
 {
+    /// <summary>
+    /// Content rendered inside the <c>nav</c> wrapper, normally a <see cref="PaginationContent"/>
+    /// holding the page items.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

@@ -6,6 +6,11 @@
 
 @code
 {
+    /// <summary>
+    /// The header content of the toast, usually a <see cref="SonnerTitle"/> and a
+    /// <see cref="SonnerDescription"/>. Rendered inside a <c>div</c> with the <c>flex flex-col</c>
+    /// classes merged with <c>ClassName</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

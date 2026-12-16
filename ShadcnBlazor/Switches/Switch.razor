@@ -21,10 +21,38 @@
 
 @code
 {
+    /// <summary>
+    /// The current on/off state of the switch. When <c>true</c>, the track renders
+    /// <c>data-state="checked"</c> and the thumb slides to the right; when <c>false</c> it renders
+    /// <c>data-state="unchecked"</c>.
+    /// </summary>
     [Parameter] public bool Value { get; set; }
+
+    /// <summary>
+    /// Invoked with the new state every time the switch is toggled. Pair it with
+    /// <c>@bind-Value</c> on <see cref="Value"/> or supply a <c>ValueChanged</c> handler directly.
+    /// </summary>
     [Parameter] public EventCallback<bool> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Optional one-time seed value. If a value is provided, it is copied into <see cref="Value"/>
+    /// when the component is initialized; subsequent changes are driven by interaction, not by
+    /// re-setting this parameter.
+    /// </summary>
     [Parameter] public bool? DefaultValue { get; set; }
+
+    /// <summary>
+    /// The rendered size of the switch. <see cref="SwitchSize.Default"/> renders the track
+    /// <c>18.4px</c> tall by <c>32px</c> wide; <see cref="SwitchSize.Sm"/> renders it <c>14px</c>
+    /// tall by <c>24px</c> wide.
+    /// </summary>
     [Parameter] public SwitchSize Size { get; set; } = SwitchSize.Default;
+
+    /// <summary>
+    /// When <c>true</c>, the <c>&lt;button&gt;</c> receives the <c>disabled</c> attribute and the
+    /// switch shows <c>data-disabled</c> styling (reduced opacity and a <c>not-allowed</c> cursor)
+    /// without responding to clicks.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
     
     private string? Classes;

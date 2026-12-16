@@ -13,10 +13,32 @@ else
 
 @code
 {
+    /// <summary>
+    /// The button's label or icon content.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Renders a custom element with the button's computed attributes, including
+    /// <c>data-slot="button"</c> and <c>type</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
+
+    /// <summary>
+    /// Button size: <c>Sm</c>, <c>Default</c>, <c>Lg</c>, <c>IconSm</c>, <c>Icon</c>, or
+    /// <c>IconLg</c>.
+    /// </summary>
     [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Default;
+
+    /// <summary>
+    /// Visual style: <c>Default</c>, <c>Outline</c>, <c>Destructive</c>, <c>Secondary</c>,
+    /// <c>Ghost</c>, or <c>Link</c>.
+    /// </summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
+
+    /// <summary>
+    /// The <c>type</c> attribute of the underlying button element. Defaults to <c>button</c>.
+    /// </summary>
     [Parameter] public string Type { get; set; } = "button";
     
     private Dictionary<string, object?> Attributes;

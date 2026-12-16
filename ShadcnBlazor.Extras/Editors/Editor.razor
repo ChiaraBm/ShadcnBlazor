@@ -8,7 +8,16 @@
 
 @code
 {
+    /// <summary>
+    /// Initial document content. Passed to <c>CodeMirrorAdapter.init</c> as the starting <c>doc</c>
+    /// when the CodeMirror view is created on the first render.
+    /// </summary>
     [Parameter] public string InitialValue { get; set; } = "";
+
+    /// <summary>
+    /// Syntax-highlighting language. When not <c>None</c>, the enum name is passed to the adapter
+    /// lowercased (e.g. <c>csharp</c>). The supported languages are listed in <see cref="EditorLanguage"/>.
+    /// </summary>
     [Parameter] public EditorLanguage Language { get; set; } = EditorLanguage.None;
 
     private ElementReference ContainerElement;
@@ -34,6 +43,11 @@
         );
     }
 
+    /// <summary>
+    /// Returns the current document content. Throws <c>NullReferenceException</c> if called before
+    /// the editor instance has been initialized.
+    /// </summary>
+    /// <returns>A task containing the current document content.</returns>
     public async Task<string> GetValueAsync()
     {
         if (EditorInstance is null)
@@ -42,6 +56,12 @@
         return await JsRuntime.InvokeAsync<string>("CodeMirrorAdapter.getValue", EditorInstance);
     }
 
+    /// <summary>
+    /// Replaces the entire document content with <paramref name="value"/>. Throws
+    /// <c>NullReferenceException</c> if called before the editor instance has been initialized.
+    /// </summary>
+    /// <param name="value">The content that replaces the current document content.</param>
+    /// <returns>A task that completes when the document content has been replaced.</returns>
     public async Task SetValueAsync(string value)
     {
         if (EditorInstance is null)
@@ -50,6 +70,11 @@
         await JsRuntime.InvokeVoidAsync("CodeMirrorAdapter.setValue", EditorInstance, value);
     }
 
+    /// <summary>
+    /// Disposes the <c>DotNetObjectReference</c> and the CodeMirror <c>IJSObjectReference</c>
+    /// created for this component.
+    /// </summary>
+    /// <returns>A task that completes when the asynchronous dispose operation finishes.</returns>
     public async ValueTask DisposeAsync()
     {
         SelfReference?.Dispose();

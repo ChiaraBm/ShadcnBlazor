@@ -8,7 +8,15 @@
 
 @code
 {
+    /// <summary>
+    /// An expression selecting the member to display. The member's name is used automatically as the
+    /// column's <c>Title</c>, and the member's value is rendered as its string form.
+    /// </summary>
     [Parameter] public Expression<Func<TGridItem, object>> Field { get; set; }
+
+    /// <summary>
+    /// Tailwind classes merged into the column's data cell <c>TableCell</c> element.
+    /// </summary>
     [Parameter] public string CellClassName { get; set; }
 
     private Func<TGridItem, object> InnerField;
@@ -21,6 +29,12 @@
         InnerField = Field.Compile();
     }
 
+    /// <summary>
+    /// Renders the data cell for a row, displaying the string form of the member selected by
+    /// <see cref="Field"/>.
+    /// </summary>
+    /// <param name="__builder">The render tree builder receiving the cell.</param>
+    /// <param name="item">The record rendered by the cell.</param>
     public override void RenderCell(RenderTreeBuilder __builder, TGridItem item)
     {
         <TableCell ClassName="@CellClassName">

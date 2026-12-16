@@ -26,8 +26,21 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Stepper</c> instance, cascaded by the surrounding stepper. Provides the current
+    /// state and the 1-based position rendered by the indicator.
+    /// </summary>
     [CascadingParameter] public Stepper Stepper { get; set; }
+
+    /// <summary>
+    /// The <c>StepperItem</c> this indicator belongs to, cascaded by the enclosing step.
+    /// </summary>
     [CascadingParameter] public StepperItem Item { get; set; }
+
+    /// <summary>
+    /// Custom indicator content that receives the current <c>StepperState</c>. When omitted, a
+    /// <c>CheckIcon</c> is rendered for a completed step and the 1-based step position otherwise.
+    /// </summary>
     [Parameter] public RenderFragment<StepperState>? ChildContent { get; set; }
 
     private string? Classes;

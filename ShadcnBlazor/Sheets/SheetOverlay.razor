@@ -9,6 +9,10 @@
 
 @code
 {
+    /// <summary>
+    /// The parent sheet cascaded by the surrounding <c>Sheet</c> component. Used to reflect the
+    /// open state through the overlay's <c>data-state</c> attribute.
+    /// </summary>
     [CascadingParameter] public Sheet Sheet { get; set; }
 
     private string? Classes;

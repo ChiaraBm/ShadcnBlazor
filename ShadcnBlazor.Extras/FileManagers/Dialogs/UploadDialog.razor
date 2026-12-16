@@ -47,8 +47,22 @@
 
 @code
 {
+    /// <summary>
+    /// The storage backend receiving the uploads. <c>WriteAsync</c> stores each file, and when the
+    /// backend also implements <c>ICombineAccess</c> the chunks written for a large file are
+    /// reassembled with <c>CombineAsync</c> into the final destination.
+    /// </summary>
     [Parameter] public IFsAccess FsAccess { get; set; }
+
+    /// <summary>
+    /// The owning file manager. <c>RefreshAsync()</c> is called on it once the upload finishes, and
+    /// its <c>Options.WriteLimit</c> and <c>Options.UploadLimit</c> provide the limits enforced here.
+    /// </summary>
     [Parameter] public IFileManager FileManager { get; set; }
+
+    /// <summary>
+    /// The folder the uploaded files are written into.
+    /// </summary>
     [Parameter] public string WorkingDirectory { get; set; }
 
     private FileDropzone Dropzone;

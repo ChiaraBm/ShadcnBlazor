@@ -5,9 +5,23 @@
 
 @code
 {
+    /// <summary>
+    /// The header text of the column. Also used as the label by the toolbar's filter and
+    /// column-visibility UI.
+    /// </summary>
     [Parameter] public string? Title { get; set; }
+
+    /// <summary>
+    /// Tailwind classes merged into the column's header <c>TableHead</c> element.
+    /// </summary>
     [Parameter] public string? HeadClassName { get; set; }
 
+    /// <summary>
+    /// Renders the column's header cell. The default implementation renders a <c>TableHead</c> containing
+    /// <see cref="Title"/> with <see cref="HeadClassName"/> applied; derived columns can override it to
+    /// provide a custom header.
+    /// </summary>
+    /// <param name="__builder">The render tree builder receiving the header cell.</param>
     public virtual void RenderHead(RenderTreeBuilder __builder)
     {
         <TableHead ClassName="@HeadClassName">

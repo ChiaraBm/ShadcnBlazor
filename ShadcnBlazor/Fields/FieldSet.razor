@@ -9,6 +9,11 @@
 
 @code
 {
+    /// <summary>
+    /// Grouped fields rendered inside a <c>&lt;fieldset&gt;</c> with
+    /// <c>data-slot="field-set"</c>; typically contains a <see cref="FieldLegend"/>, a
+    /// <see cref="FieldDescription"/> and a <see cref="FieldGroup"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

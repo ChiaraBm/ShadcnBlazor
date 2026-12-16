@@ -226,6 +226,12 @@
 
 @code
 {
+    /// <summary>
+    /// The inner content of the grid. Hosts the column components (<see cref="PropertyColumn{TGridItem}"/>,
+    /// <see cref="SelectColumn{TGridItem}"/> and <see cref="TemplateColumn{TGridItem}"/>) and optional custom
+    /// rows (<see cref="TemplateRow{TGridItem}"/>) that define the table structure; these register themselves
+    /// with the grid through cascading.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

@@ -41,10 +41,27 @@ else
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Select</c> component. Provides the open state, the trigger reference used to
+    /// position the content, and the item map used to render the placeholder entry.
+    /// </summary>
     [CascadingParameter] public Select Select { get; set; }
 
+    /// <summary>
+    /// When <c>true</c>, the content width is set to the trigger's measured width in pixels.
+    /// </summary>
     [Parameter] public bool UseAutoWidth { get; set; } = true;
+
+    /// <summary>
+    /// The items and structural blocks of the dropdown. Rendered in the <c>PortalNames.Select</c>
+    /// portal near the trigger, with a full-viewport backdrop that closes the dropdown on click.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// How the content is aligned to the trigger: <c>PositionAlignment.Start</c>,
+    /// <c>PositionAlignment.Center</c> or <c>PositionAlignment.End</c>.
+    /// </summary>
     [Parameter] public PositionAlignment Align { get; set; } = PositionAlignment.Start;
 
     private ElementReference PositionElement;

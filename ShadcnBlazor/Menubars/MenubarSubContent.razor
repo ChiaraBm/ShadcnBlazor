@@ -22,9 +22,19 @@
 
 @code
 {
+    /// <summary>
+    /// The top-level <c>Menubar</c> hosting this submenu.
+    /// </summary>
     [CascadingParameter] public Menubar Menubar { get; set; }
+
+    /// <summary>
+    /// The <see cref="MenubarSub"/> whose submenu this content belongs to.
+    /// </summary>
     [CascadingParameter] public MenubarSub Sub { get; set; }
     
+    /// <summary>
+    /// The submenu's items, rendered in the <c>MenubarSub</c> portal to the right of the trigger.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

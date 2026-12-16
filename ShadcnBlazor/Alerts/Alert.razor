@@ -9,7 +9,15 @@
 
 @code
 {
+    /// <summary>
+    /// Visual style of the alert. See <see cref="AlertVariant"/> for the available styles.
+    /// </summary>
     [Parameter] public AlertVariant Variant { get; set; } = AlertVariant.Default;
+
+    /// <summary>
+    /// The inner content of the alert, typically an <see cref="AlertTitle"/> and an optional
+    /// <see cref="AlertDescription"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

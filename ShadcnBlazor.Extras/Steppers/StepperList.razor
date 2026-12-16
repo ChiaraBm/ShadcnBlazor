@@ -11,7 +11,16 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Stepper</c> instance, cascaded by the surrounding stepper. Its orientation
+    /// drives the list's <c>aria-orientation</c> and layout.
+    /// </summary>
     [CascadingParameter] public Stepper Stepper { get; set; }
+
+    /// <summary>
+    /// The <c>StepperItem</c> elements. The list is rendered as a <c>role="tablist"</c> whose
+    /// <c>aria-orientation</c> follows the stepper's orientation.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

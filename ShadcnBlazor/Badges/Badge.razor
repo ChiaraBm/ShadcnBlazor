@@ -13,8 +13,20 @@ else
 
 @code
 {
+    /// <summary>
+    /// The inner content of the badge.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, this template is invoked with the computed attributes instead of rendering the default
+    /// <c>span</c> element. Use it to wrap the badge in a different element, such as an <c>a</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
+
+    /// <summary>
+    /// Visual style of the badge. Defaults to <see cref="BadgeVariant.Primary"/>.
+    /// </summary>
     [Parameter] public BadgeVariant Variant { get; set; } = BadgeVariant.Primary;
 
     private Dictionary<string, object?> Attributes;

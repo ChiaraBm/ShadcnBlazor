@@ -20,7 +20,17 @@
 
 @code
 {
+    /// <summary>
+    /// The panel content, rendered in the <see cref="NavigationMenu"/> portal and positioned below
+    /// the trigger. Set the panel width through <c>ClassName</c>, e.g. <c>w-56</c> or
+    /// <c>grid grid-cols-2 w-96</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The item this panel belongs to, cascaded by the surrounding <see cref="NavigationMenuItem"/>.
+    /// Provides the open state and the trigger element the panel is positioned near.
+    /// </summary>
     [CascadingParameter] public NavigationMenuItem Parent { get; set; }
 
     internal bool IsInHover { get; private set; }

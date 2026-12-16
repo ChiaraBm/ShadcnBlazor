@@ -115,7 +115,7 @@ Like columns, rows receive a cascading `Grid` parameter (`[CascadingParameter]`)
 | `ChildContent` | `RenderFragment` | `required` | The custom row content rendered above the data rows (e.g. a banner or summary row). |
 | *All `RowBase` parameters* | | | Inherits `Order` and the cascading `Grid`. |
 
-All components inherit from `ShadcnBase`, so the base `ClassName` and `Props` parameters are available. Column and row components additionally resolve their parent grid through the cascading `Grid` parameter rather than through `[Parameter]`.
+The `DataGrid` component inherits from `ShadcnBase`, so `ClassName` and `Props` parameters are available. Column and row components (`ColumnBase`, `RowBase` and their subclasses) do not inherit from `ShadcnBase`; instead, they resolve their parent grid through the cascading `Grid` parameter rather than through `[Parameter]`.
 
 ## Examples
 

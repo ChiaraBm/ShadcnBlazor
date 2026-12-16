@@ -6,6 +6,10 @@
 
 @code
 {
+    /// <summary>
+    /// The <c>&lt;ul&gt;</c> content, normally <see cref="NavigationMenuItem"/> elements and bare
+    /// <see cref="NavigationMenuLink"/> links.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? _classes;

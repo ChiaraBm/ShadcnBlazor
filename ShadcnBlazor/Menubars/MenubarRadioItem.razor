@@ -21,10 +21,25 @@
 
 @code
 {
+    /// <summary>
+    /// The <see cref="MenubarRadioGroup"/> this item belongs to.
+    /// </summary>
     [CascadingParameter] public MenubarRadioGroup Group { get; set; }
     
+    /// <summary>
+    /// The item's text.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The value this radio item represents. The item is highlighted with a dot icon while it matches the
+    /// selected value of the group.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Makes the item unclickable and dims it.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
     
     private string? Classes;

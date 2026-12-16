@@ -31,7 +31,17 @@
 
 @code
 {
+    /// <summary>
+    /// The parent scroll area cascaded by the <c>ScrollArea</c> component. The scrollbar attaches
+    /// its track and thumb elements to it and reads the visibility type, direction and hide delay
+    /// configured on it.
+    /// </summary>
     [CascadingParameter, EditorRequired] public ScrollArea ScrollArea { get; set; }
+
+    /// <summary>
+    /// Which axis the scrollbar drives: <see cref="ScrollBarOrientation.Vertical"/> or
+    /// <see cref="ScrollBarOrientation.Horizontal"/>.
+    /// </summary>
     [Parameter] public ScrollBarOrientation Orientation { get; set; } = ScrollBarOrientation.Vertical;
 
     internal double TransformTx = 0;

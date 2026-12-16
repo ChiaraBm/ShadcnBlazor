@@ -94,7 +94,7 @@ No `[Parameter]` properties; it reads the cascaded `Sheet` and renders a fixed, 
 | `ChildContent` | `RenderFragment` | — | The close button content, rendered inside a `<span>` whose `onclick` calls the parent's `CloseAsync()`. |
 | `Slot` | `RenderFragment<Dictionary<string, object?>>?` | `null` | Renders a custom element instead of the default `<span>`; the template receives the computed attributes (including `onclick` that closes the sheet). |
 
-All components inherit from `ShadcnBase`, so the base parameters are also available: `ClassName` (`string`) is merged into the element's classes, and `Props` (`Dictionary<string, object>?`, captured from unmatched attributes) is merged into the rendered element.
+The `Sheet`, `SheetTrigger`, `SheetContent`, and `SheetClose` components inherit from `ShadcnBase`, so `ClassName` (`string`) is merged into the element's classes, and `Props` (`Dictionary<string, object>?`, captured from unmatched attributes) is merged into the rendered element. The structural components (`SheetOverlay`, `SheetHeader`, `SheetTitle`, `SheetDescription`, `SheetFooter`) do not inherit from `ShadcnBase`.
 
 ## Examples
 

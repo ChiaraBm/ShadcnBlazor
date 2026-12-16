@@ -67,11 +67,35 @@ else
 
 @code
 {
+    /// <summary>
+    /// The sidebar provider cascaded from the enclosing <c>SidebarProvider</c>. The sidebar reads its
+    /// open state and mobile flag from it, and renders as a <c>Sheet</c> on mobile when collapsible.
+    /// </summary>
     [CascadingParameter] public SidebarProvider SidebarProvider { get; set; }
 
+    /// <summary>
+    /// The rendered content of the component: <c>SidebarHeader</c>, <c>SidebarContent</c> and
+    /// <c>SidebarFooter</c> sections.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Which edge of the viewport the sidebar is docked to: <c>SidebarSide.Left</c> (default) or
+    /// <c>SidebarSide.Right</c>.
+    /// </summary>
     [Parameter] public SidebarSide Side { get; set; } = SidebarSide.Left;
+
+    /// <summary>
+    /// The sidebar look: <c>SidebarVariant.Sidebar</c> is flush, <c>SidebarVariant.Floating</c> adds
+    /// padding, rounded corners and a shadow, <c>SidebarVariant.Inset</c> is flush with a border.
+    /// </summary>
     [Parameter] public SidebarVariant Variant { get; set; } = SidebarVariant.Sidebar;
+
+    /// <summary>
+    /// How the sidebar collapses: <c>SidebarCollapsible.OffCanvas</c> (default) slides off the edge
+    /// and becomes a <c>Sheet</c> on mobile, <c>SidebarCollapsible.Icon</c> shrinks it to icons only,
+    /// <c>SidebarCollapsible.None</c> is a fixed, always-open bar that ignores the trigger and rail.
+    /// </summary>
     [Parameter] public SidebarCollapsible Collapsible { get; set; } = SidebarCollapsible.OffCanvas;
 
     private string? MainClasses;

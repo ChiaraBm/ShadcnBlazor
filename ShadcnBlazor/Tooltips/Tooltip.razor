@@ -4,10 +4,31 @@
 
 @code
 {
+    /// <summary>
+    /// The root content of the tooltip, normally one <see cref="TooltipTrigger"/> and one
+    /// <see cref="TooltipContent"/>. The tooltip cascades itself so the trigger can open and
+    /// close it.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Whether the tooltip starts open. <see cref="Open"/> and <see cref="ShouldRenderContent"/>
+    /// are initialized from it in <c>OnInitialized</c>.
+    /// </summary>
     [Parameter] public bool DefaultOpen { get; set; }
-    
+
+    /// <summary>
+    /// Whether the tooltip is currently open. Initialized from <see cref="DefaultOpen"/> and
+    /// toggled by the trigger's hover events. Reflected on the content as its <c>data-state</c>
+    /// attribute.
+    /// </summary>
     public bool Open { get; private set; }
+
+    /// <summary>
+    /// Whether the tooltip content is rendered inside the portal. Initialized from
+    /// <see cref="DefaultOpen"/> and stays <c>true</c> briefly after <see cref="CloseAsync"/> so
+    /// the content can finish its closing animation before being removed.
+    /// </summary>
     public bool ShouldRenderContent { get; private set; }
     
     internal TooltipTrigger Trigger { get; set; }
@@ -18,6 +39,10 @@
         ShouldRenderContent = DefaultOpen;
     }
 
+    /// <summary>
+    /// Opens the tooltip and renders its content, then re-renders the tooltip. Invoked by the
+    /// trigger's <c>onmouseenter</c> event.
+    /// </summary>
     public async Task OpenAsync()
     {
         Open = true;
@@ -26,6 +51,11 @@
         await InvokeAsync(StateHasChanged);
     }
     
+    /// <summary>
+    /// Closes the tooltip and re-renders it, keeping the content rendered for a short delay so
+    /// the closing animation can play before it is removed. Invoked by the trigger's
+    /// <c>onmouseleave</c> event.
+    /// </summary>
     public async Task CloseAsync()
     {
         Open = false;

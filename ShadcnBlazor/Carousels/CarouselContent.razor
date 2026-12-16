@@ -8,8 +8,18 @@
 
 @code
 {
+    /// <summary>
+    /// The parent carousel cascaded by the <c>Carousel</c> component. Its current index drives the
+    /// horizontal translation of the slide track.
+    /// </summary>
     [CascadingParameter] public Carousel Carousel { get; set; }
     
+    /// <summary>
+    /// The content of the horizontal slide track, typically a sequence of <see cref="CarouselItem"/>
+    /// components. The track is a <c>flex</c> row with <c>transition-transform duration-500 ease-in-out</c>
+    /// whose <c>transform: translateX(-{CurrentIndex * 100}%)</c> is driven by the parent carousel's
+    /// current index.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

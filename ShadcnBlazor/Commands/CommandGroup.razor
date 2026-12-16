@@ -27,11 +27,24 @@
 
 @code
 {
+    /// <summary>
+    /// Cascaded from the parent <c>Command</c>.
+    /// </summary>
     [CascadingParameter] public Command Command { get; set; }
     
+    /// <summary>
+    /// The <see cref="CommandItem"/>s that belong to this group.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Optional heading text rendered above the group's items; omitted from the output when <c>null</c>.
+    /// </summary>
     [Parameter] public string? Heading { get; set; }
 
+    /// <summary>
+    /// Indicates whether the group has at least one visible item under the current search.
+    /// </summary>
     public bool IsVisible { get; private set; } = true;
     
     private readonly List<CommandItem> Items = new();

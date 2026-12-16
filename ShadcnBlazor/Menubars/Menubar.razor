@@ -17,8 +17,15 @@
 
 @code
 {
+    /// <summary>
+    /// The root content of the bar, normally one or more <see cref="MenubarMenu"/> elements. Cascades the
+    /// bar so each menu can open it and the outside-click backdrop can close it.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// Whether any menu in the bar is currently open.
+    /// </summary>
     public bool IsOpen { get; private set; }
     internal bool ShouldRenderContent { get; private set; }
 
@@ -30,6 +37,10 @@
         Classes = Cn("bg-background flex h-9 items-center gap-1 rounded-md border p-1 shadow-xs", ClassName);
     }
 
+    /// <summary>
+    /// Closes the bar, unmounting the backdrop and the open menu's content after a short delay.
+    /// </summary>
+    /// <returns>A task that completes when the bar has been closed.</returns>
     public async Task CloseAsync()
     {
         IsOpen = false;
@@ -42,6 +53,11 @@
         });
     }
 
+    /// <summary>
+    /// Marks the bar as open for the given menu, closing any other menu that was open.
+    /// </summary>
+    /// <param name="menu">The menu that is opening.</param>
+    /// <returns>A task that completes once the menu has been focused.</returns>
     public async Task OnOpenAsync(MenubarMenu menu)
     {
         if (!IsOpen)

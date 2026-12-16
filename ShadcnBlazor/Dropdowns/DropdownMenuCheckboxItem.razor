@@ -23,14 +23,39 @@
 
 @code
 {
+    /// <summary>
+    /// The enclosing menu that owns this item, used to close the menu when the item is toggled.
+    /// </summary>
     [CascadingParameter] public IDropdownMenuParent Parent { get; set; }
 
+    /// <summary>
+    /// Makes the item unclickable and dims it.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// Whether the menu closes after the item is toggled. Defaults to <c>true</c>.
+    /// </summary>
     [Parameter] public bool CloseOnClick { get; set; } = true;
+
+    /// <summary>
+    /// The item's text. A check icon is rendered automatically while <see cref="Value"/> is <c>true</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// The checked state of the item.
+    /// </summary>
     [Parameter] public bool Value { get; set; }
+
+    /// <summary>
+    /// Invoked with the new value every time the item is toggled.
+    /// </summary>
     [Parameter] public EventCallback<bool> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Initial <see cref="Value"/> applied on initialization.
+    /// </summary>
     [Parameter] public bool DefaultValue { get; set; }
 
     private string? Classes;

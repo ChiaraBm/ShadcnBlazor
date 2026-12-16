@@ -14,8 +14,16 @@ else
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Select</c> component. Its current value determines whether the placeholder or
+    /// the selected item's content is displayed.
+    /// </summary>
     [CascadingParameter] public Select Select { get; set; }
 
+    /// <summary>
+    /// The text shown while nothing is selected. An empty-value item with this text is also
+    /// registered so the placeholder can be picked inside the dropdown.
+    /// </summary>
     [Parameter] public string Placeholder { get; set; } = "Select item...";
 
     protected override void OnInitialized()

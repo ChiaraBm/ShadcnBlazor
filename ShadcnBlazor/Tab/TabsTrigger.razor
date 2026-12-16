@@ -14,9 +14,27 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Tabs</c> container, cascaded to every trigger. Clicking this trigger activates
+    /// the panel matching <see cref="Value"/> through the parent's <c>SwitchAsync</c>.
+    /// </summary>
     [CascadingParameter] public Tabs Tabs { get; set; }
+
+    /// <summary>
+    /// The label text (and optional icons) shown on a single tab button.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The identifier of the panel this trigger activates. Must match the <c>Value</c> of a
+    /// <c>TabsContent</c>.
+    /// </summary>
     [Parameter] public string Value { get; set; } = "";
+
+    /// <summary>
+    /// Disables the trigger button so it cannot be clicked. Sets <c>disabled</c> and
+    /// <c>data-disabled</c> on the button, which also styles it as disabled.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
 
     private string? Classes;

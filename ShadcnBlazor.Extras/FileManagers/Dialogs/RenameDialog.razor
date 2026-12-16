@@ -34,9 +34,25 @@
 
 @code
 {
+    /// <summary>
+    /// The storage backend. The entry is renamed through <c>MoveAsync</c> within the working
+    /// directory.
+    /// </summary>
     [Parameter] public IFsAccess FsAccess { get; set; }
+
+    /// <summary>
+    /// The owning file manager. <c>RefreshAsync()</c> is called on it after the rename.
+    /// </summary>
     [Parameter] public IFileManager FileManager { get; set; }
+
+    /// <summary>
+    /// The folder the entry lives in.
+    /// </summary>
     [Parameter] public string WorkingDirectory { get; set; }
+
+    /// <summary>
+    /// The entry to rename. Its <c>Name</c> pre-fills the form.
+    /// </summary>
     [Parameter] public FsEntry FsEntry { get; set; }
 
     private readonly InternalForm Form = new();

@@ -8,6 +8,11 @@
 
 @code
 {
+    /// <summary>
+    /// The card's content. Wrap the <see cref="CardHeader"/>, <see cref="CardContent"/>, and
+    /// <see cref="CardFooter"/> inside; a <see cref="CardAction"/> placed in the header is pinned
+    /// to the top-right corner.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

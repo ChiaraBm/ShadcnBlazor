@@ -4,10 +4,24 @@
 
 @code
 {
+    /// <summary>
+    /// The sheet's trigger and content, composed inside the <c>Sheet</c> so they receive the cascaded sheet.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Fired with the new open/closed state whenever the sheet opens or closes.
+    /// </summary>
     [Parameter] public EventCallback<bool> OnOpenChange { get; set; }
+
+    /// <summary>
+    /// When <c>true</c>, the sheet is opened automatically on first render.
+    /// </summary>
     [Parameter] public bool DefaultOpen { get; set; }
 
+    /// <summary>
+    /// Indicates whether the sheet is currently open.
+    /// </summary>
     public bool IsOpen { get; private set; }
     internal bool ShouldRenderContent { get; private set; }
 
@@ -17,6 +31,9 @@
         ShouldRenderContent = DefaultOpen;
     }
 
+    /// <summary>
+    /// Opens the sheet and reports the new state through <see cref="OnOpenChange"/>.
+    /// </summary>
     public async Task OpenAsync()
     {
         IsOpen = true;
@@ -27,6 +44,9 @@
         await OnOpenChange.InvokeAsync(IsOpen);
     }
 
+    /// <summary>
+    /// Closes the sheet and reports the new state through <see cref="OnOpenChange"/>.
+    /// </summary>
     public async Task CloseAsync()
     {
         IsOpen = false;

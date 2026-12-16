@@ -30,9 +30,29 @@
 @code
 {
     [CascadingParameter(Name = "Popover")] Popover Popover { get; set; }
+
+    /// <summary>
+    /// The popover's inner content. Rendered in the popover's portal next to the trigger or
+    /// <see cref="PopoverAnchor"/>, at the coordinates computed from <see cref="Side"/>, <see cref="Align"/>
+    /// and <see cref="SideOffset"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Distance in pixels between the trigger and the content.
+    /// </summary>
     [Parameter] public double SideOffset { get; set; } = 10;
+
+    /// <summary>
+    /// Alignment along the trigger's axis: <c>PositionAlignment.Start</c>, <c>PositionAlignment.Center</c> or
+    /// <c>PositionAlignment.End</c>.
+    /// </summary>
     [Parameter] public PositionAlignment Align { get; set; } = PositionAlignment.Center;
+
+    /// <summary>
+    /// Which side of the trigger or anchor the content appears on: <c>PositionSide.Right</c>,
+    /// <c>PositionSide.Left</c>, <c>PositionSide.Bottom</c> or <c>PositionSide.Top</c>.
+    /// </summary>
     [Parameter] public PositionSide Side { get; set; } = PositionSide.Bottom;
 
     /// <summary>

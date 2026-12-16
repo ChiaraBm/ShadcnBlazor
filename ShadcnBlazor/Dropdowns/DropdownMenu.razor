@@ -6,9 +6,22 @@
 
 @code
 {
+    /// <summary>
+    /// The root content of the menu, normally one <see cref="DropdownMenuTrigger"/> and one
+    /// <see cref="DropdownMenuContent"/>. Cascades the menu state so the trigger can open it and
+    /// the items can close it.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
+    /// <summary>
+    /// Whether the menu is currently open.
+    /// </summary>
     public bool IsOpen { get; private set; }
+
+    /// <summary>
+    /// Whether the menu content should be rendered in the portal. Remains <c>true</c> briefly after
+    /// <see cref="CloseAsync"/> so the closing animation can play.
+    /// </summary>
     public bool ShouldRenderContent { get; private set; }
     
     internal DropdownMenuTrigger Trigger { get; set; }
@@ -16,6 +29,9 @@
 
     private IDropdownMenuItem? FocusedItem;
 
+    /// <summary>
+    /// Opens the menu and starts rendering its content.
+    /// </summary>
     public async Task OpenAsync()
     {
         IsOpen = true;
@@ -24,6 +40,9 @@
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Closes the menu, then stops rendering its content once the closing animation has played.
+    /// </summary>
     public async Task CloseAsync()
     {
         IsOpen = false;
@@ -36,6 +55,10 @@
         });
     }
     
+    /// <summary>
+    /// Moves focus between menu items, unfocusing the previously focused item.
+    /// </summary>
+    /// <param name="item">The item that received focus.</param>
     public async Task ChangeFocusAsync(IDropdownMenuItem item)
     {
         if (FocusedItem != null && FocusedItem != item)
@@ -44,5 +67,9 @@
         FocusedItem = item;
     }
 
+    /// <summary>
+    /// Closes the menu. Alias of <see cref="CloseAsync"/> used by items through
+    /// <see cref="IDropdownMenuParent"/>.
+    /// </summary>
     public Task CloseMenuAsync() => CloseAsync();
 }

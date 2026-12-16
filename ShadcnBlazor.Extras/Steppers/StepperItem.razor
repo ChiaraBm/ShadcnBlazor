@@ -13,10 +13,31 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Stepper</c> instance, cascaded by the surrounding stepper. Used to register
+    /// this step and to read the stepper's orientation and state.
+    /// </summary>
     [CascadingParameter] public Stepper Stepper { get; set; }
+
+    /// <summary>
+    /// The step's content: a <c>StepperTrigger</c> and a <c>StepperSeparator</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The unique identifier of this step, used by the parent <c>Stepper</c> for state and by
+    /// <c>StepperContent</c>/<c>StepperTrigger</c> for matching.
+    /// </summary>
     [Parameter] public string Value { get; set; } = "";
+
+    /// <summary>
+    /// Marks this step as completed, rendering its indicator in the <c>Completed</c> state.
+    /// </summary>
     [Parameter] public bool Completed { get; set; }
+
+    /// <summary>
+    /// Disables this step's trigger.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
 
     private string? Classes;

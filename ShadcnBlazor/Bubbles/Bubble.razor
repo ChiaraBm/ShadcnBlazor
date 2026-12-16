@@ -10,8 +10,20 @@
 
 @code
 {
+    /// <summary>
+    /// The inner content of the bubble: place a <see cref="BubbleContent"/> and, optionally, a
+    /// <see cref="BubbleReactions"/> inside.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Visual style of the bubble.
+    /// </summary>
     [Parameter] public BubbleVariant Variant { get; set; } = BubbleVariant.Default;
+
+    /// <summary>
+    /// Alignment of the bubble within its container.
+    /// </summary>
     [Parameter] public BubbleAlign Align { get; set; } = BubbleAlign.Start;
 
     private string? Classes;

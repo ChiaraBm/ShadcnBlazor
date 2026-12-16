@@ -35,6 +35,11 @@ public partial class FileManager
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Closes the currently open window (such as <c>EditorWindow</c>) and returns to the file
+    /// table. The window itself confirms unsaved changes before invoking this method.
+    /// </summary>
+    /// <returns>The task that completes once the open window has been closed.</returns>
     public async Task CloseOpenWindowAsync()
     {
         ShowOpenScreen = false;

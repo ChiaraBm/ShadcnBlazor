@@ -8,7 +8,14 @@
 
 @code
 {
+    /// <summary>
+    /// The keyboard-shortcut text, rendered right-aligned next to the item text (e.g. <c>Ctrl+C</c>).
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Indents the shortcut with extra left padding.
+    /// </summary>
     [Parameter] public bool Inset { get; set; }
     
     private string? Classes;

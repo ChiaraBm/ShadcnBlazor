@@ -12,7 +12,7 @@ internal class Debouncer
     private CancellationTokenSource Cts = new();
 
     /// <summary>
-    /// Initializes a debouncer with <see cref="delayMs"/> amount of delay in miliseconds
+    /// Initializes a debouncer with <c>delayMs</c> amount of delay in miliseconds
     /// </summary>
     /// <param name="delayMs">Delay in milliseconds</param>
     internal Debouncer(int delayMs = 300)

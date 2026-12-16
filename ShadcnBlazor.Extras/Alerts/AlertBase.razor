@@ -2,6 +2,11 @@
 
 @code
 {
+    /// <summary>
+    /// The alert model carrying <c>ComponentType</c> and <c>Attributes</c> used to render the alert.
+    /// Set when the alert is launched; the built-in dismiss button closes the alert through
+    /// <c>AlertService.CloseAsync(Model)</c>.
+    /// </summary>
     [Parameter] public AlertModel Model { get; set; }
 
     protected Task CloseAsync()

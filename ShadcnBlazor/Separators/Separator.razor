@@ -14,7 +14,20 @@
 
 @code
 {
+    /// <summary>
+    /// Content rendered inside the separator element.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Rendered as the <c>decorative</c> attribute; when <c>true</c>, assistive technologies skip the
+    /// line.
+    /// </summary>
     [Parameter] public bool Decorative { get; set; } = true;
+
+    /// <summary>
+    /// Orientation of the line: <c>SeparatorOrientation.Horizontal</c> renders a full-width
+    /// 1px-tall rule, <c>SeparatorOrientation.Vertical</c> renders a full-height 1px-wide bar.
+    /// </summary>
     [Parameter] public SeparatorOrientation Orientation { get; set; } = SeparatorOrientation.Horizontal;
 }

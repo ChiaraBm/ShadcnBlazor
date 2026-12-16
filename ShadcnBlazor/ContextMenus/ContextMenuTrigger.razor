@@ -13,10 +13,27 @@ else
 
 @code
 {
+    /// <summary>
+    /// The root menu cascaded by the parent <c>ContextMenu</c> component. Its <c>OpenAsync</c> method
+    /// is called with the click coordinates when the right-click event is captured.
+    /// </summary>
     [CascadingParameter] public ContextMenu ContextMenu { get; set; }
 
+    /// <summary>
+    /// The inner content of the default <c>&lt;div&gt;</c> trigger element that captures right-clicks.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, the <c>contextmenu</c> event is attached to a <c>&lt;span&gt;</c> wrapping this
+    /// template instead of the default <c>&lt;div&gt;</c>. Render your own element inside the
+    /// template and apply the template attributes with <c>@attributes="context"</c>.
+    /// </summary>
     [Parameter] public RenderFragment? Slot { get; set; }
+
+    /// <summary>
+    /// Classes applied to the trigger's default <c>&lt;div&gt;</c> element.
+    /// </summary>
     [Parameter] public string? ClassName { get; set; }
 
     private Dictionary<string, object?> Attributes;

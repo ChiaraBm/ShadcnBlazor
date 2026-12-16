@@ -13,9 +13,21 @@ else
 
 @code
 {
+    /// <summary>
+    /// The parent dialog cascaded by the surrounding <see cref="Dialog"/> component. Used to reflect
+    /// the open state through the overlay's <c>data-state</c> attribute.
+    /// </summary>
     [CascadingParameter] public Dialog Parent { get; set; }
-    
+
+    /// <summary>
+    /// Content rendered inside the full-screen overlay <c>div</c> (<c>data-slot="dialog-overlay"</c>).
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Renders a custom element instead of the default overlay <c>div</c>; the template receives the
+    /// computed attributes (<c>data-slot</c>, <c>data-state</c>, <c>class</c>).
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
 
     private Dictionary<string, object?> Attributes = new();

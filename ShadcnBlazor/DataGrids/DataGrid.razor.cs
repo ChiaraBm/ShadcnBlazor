@@ -7,7 +7,16 @@ namespace ShadcnBlazor.DataGrids;
 [CascadingTypeParameter(nameof(TGridItem))]
 public partial class DataGrid<TGridItem>
 {
+    /// <summary>
+    /// When <c>true</c>, shows a <c>Columns</c> dropdown in the toolbar that lets the user toggle the
+    /// visibility of each titled column.
+    /// </summary>
     [Parameter] public bool ColumnVisibility { get; set; } = true;
+
+    /// <summary>
+    /// Extra content rendered on the right side of the toolbar, next to the search, filter and
+    /// column-visibility controls.
+    /// </summary>
     [Parameter] public RenderFragment? ToolbarSlot { get; set; }
     
     private readonly List<ColumnBase<TGridItem>> Columns = new();
@@ -77,5 +86,10 @@ public partial class DataGrid<TGridItem>
     }
 
     // Call for columns and rows to rerender the whole table
+    /// <summary>
+    /// Rerenders the whole table, including every registered column and row. Call this when a column's or
+    /// row's state changed outside the grid's own render flow.
+    /// </summary>
+    /// <returns>A task that completes once the table has been re-rendered.</returns>
     public async Task RenderAsync() => await InvokeAsync(StateHasChanged);
 }

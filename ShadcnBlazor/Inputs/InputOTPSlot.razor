@@ -21,8 +21,14 @@
 
 @code
 {
+    /// <summary>
+    /// The enclosing <see cref="InputOTP"/>, cascaded automatically. A <c>NullReferenceException</c> is thrown when this component is used outside one.
+    /// </summary>
     [CascadingParameter] public InputOTP Parent { get; set; }
     
+    /// <summary>
+    /// Zero-based position of the slot within the group. The slot shows <c>Parent.Value[Index]</c> and a blinking caret while that position is active.
+    /// </summary>
     [Parameter] public int Index { get; set; }
 
     private string? Classes;

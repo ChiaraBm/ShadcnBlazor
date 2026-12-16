@@ -8,11 +8,31 @@
 
 @code
 {
+    /// <summary>
+    /// The accordion items to render.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The value of the single item that is open initially. Ignored when <see cref="DefaultValues"/> is set.
+    /// </summary>
     [Parameter] public string? DefaultValue { get; set; }
+
+    /// <summary>
+    /// The values of the items that are open initially. Takes precedence over <see cref="DefaultValue"/>.
+    /// </summary>
     [Parameter] public string[]? DefaultValues { get; set; }
+
+    /// <summary>
+    /// Selects the accordion behavior. <see cref="AccordionType.Single"/> opens at most one item at a
+    /// time, while <see cref="AccordionType.Multiple"/> lets any number of items stay open.
+    /// </summary>
     [Parameter] public AccordionType Type { get; set; } = AccordionType.Single;
 
+    /// <summary>
+    /// The values of the items that are currently open, initialized from <see cref="DefaultValue"/> or
+    /// <see cref="DefaultValues"/> and updated whenever an item is triggered.
+    /// </summary>
     public List<string> Values { get; private set; }
 
     private List<AccordionItem> Items = new();
@@ -41,6 +61,14 @@
         await RefreshSelectionAsync();
     }
 
+    /// <summary>
+    /// Toggles the open state of the item with the given value and refreshes all registered items.
+    /// In <see cref="AccordionType.Single"/> mode, opening an item closes all the others and triggering
+    /// an open item closes it; in <see cref="AccordionType.Multiple"/> mode, the value is added to or
+    /// removed from <see cref="Values"/>.
+    /// </summary>
+    /// <param name="value">The value that identifies the item to toggle.</param>
+    /// <returns>A task that completes when every item has refreshed its open state.</returns>
     public async Task TriggerAsync(string value)
     {
         if (Type == AccordionType.Single)

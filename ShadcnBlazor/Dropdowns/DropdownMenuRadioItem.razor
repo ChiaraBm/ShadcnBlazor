@@ -23,10 +23,25 @@
 
 @code
 {
+    /// <summary>
+    /// The radio group this item belongs to. Selecting the item routes the selection through the group.
+    /// </summary>
     [CascadingParameter] public DropdownMenuRadioGroup RadioGroup { get; set; }
 
+    /// <summary>
+    /// The value this radio item represents. The item is highlighted with a dot icon while it
+    /// matches the enclosing group's value.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Makes the item unclickable and dims it.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// The item's text.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

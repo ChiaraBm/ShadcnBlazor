@@ -23,7 +23,7 @@ builder.Services.AddShadcnBlazor();
 
 ## Parameters
 
-`PortalOutlet` declares no `[Parameter]` properties. It renders a fixed set of `SectionOutlet` elements for the overlay sections `PortalNames` defines (`AlertDialog`, `ContextMenu`, `ContextMenuSub`, `Dialog`, `Drawer`, `DropdownMenu`, `DropdownMenuSub`, `HoverCard`, `Menubar`, `MenubarSub`, `NavigationMenu`, `Popover`, `Select`, `Sheet`, `Tooltip`). The only attribute it accepts is the standard unmatched-attribute capture of its base class; no named parameter is required or available.
+`PortalOutlet` declares no `[Parameter]` properties and does not inherit from `ShadcnBase`. It renders a fixed set of `SectionOutlet` elements for the overlay sections `PortalNames` defines (`AlertDialog`, `ContextMenu`, `ContextMenuSub`, `Dialog`, `Drawer`, `DropdownMenu`, `DropdownMenuSub`, `HoverCard`, `Menubar`, `MenubarSub`, `NavigationMenu`, `Popover`, `Select`, `Sheet`, `Tooltip`). No named parameter is required or available.
 
 ## Examples
 

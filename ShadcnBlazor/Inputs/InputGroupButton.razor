@@ -12,9 +12,24 @@
 
 @code
 {
+    /// <summary>
+    /// The button label or icon content.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Size variant of the button. Defaults to <see cref="InputGroupButtonSize.Xs"/>.
+    /// </summary>
     [Parameter] public InputGroupButtonSize Size { get; set; } = InputGroupButtonSize.Xs;
+
+    /// <summary>
+    /// Visual style of the button: <c>Default</c>, <c>Outline</c>, <c>Destructive</c>, <c>Secondary</c>, <c>Ghost</c> or <c>Link</c>. Defaults to <c>Ghost</c>.
+    /// </summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Ghost;
+
+    /// <summary>
+    /// The <c>type</c> attribute of the underlying <c>Button</c>. Defaults to <c>button</c>.
+    /// </summary>
     [Parameter] public string Type { get; set; } = "button";
 
     private string? Classes;

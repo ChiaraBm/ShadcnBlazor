@@ -12,21 +12,68 @@
 
 @code
 {
+    /// <summary>
+    /// The stepper's children: the <c>StepperList</c>, the per-step <c>StepperContent</c> panels,
+    /// and optionally <c>StepperPrev</c>/<c>StepperNext</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// Value of the currently active step. When not bound it falls back to <see cref="DefaultValue"/>,
+    /// then to the first registered step.
+    /// </summary>
     [Parameter] public string? Value { get; set; } = "";
+
+    /// <summary>
+    /// Value of the active step on the initial render, used when <see cref="Value"/> is not set.
+    /// </summary>
     [Parameter] public string? DefaultValue { get; set; } = "";
+
+    /// <summary>
+    /// Invoked whenever the active step changes.
+    /// </summary>
     [Parameter] public EventCallback<string> OnValueChanged { get; set; }
 
+    /// <summary>
+    /// Layout direction of the stepper: <c>Horizontal</c> or <c>Vertical</c>.
+    /// </summary>
     [Parameter] public StepperOrientation Orientation { get; set; } = StepperOrientation.Horizontal;
+
+    /// <summary>
+    /// Disables the whole stepper; every <c>StepperTrigger</c> becomes unclickable.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// When <c>false</c>, clicking a <c>StepperTrigger</c> does not change the active step.
+    /// </summary>
     [Parameter] public bool Interactive { get; set; } = true;
 
+    /// <summary>
+    /// Unique identifier of this stepper instance, used to build stable trigger element ids.
+    /// </summary>
     public string Id { get; } = Guid.NewGuid().ToString("N");
+
+    /// <summary>
+    /// Builds the id of the trigger element for the step with the given value.
+    /// </summary>
+    /// <param name="value">The value of the step whose trigger id is requested.</param>
+    /// <returns>The trigger element id for the given step value.</returns>
     public string GetTriggerId(string value) => $"{Id}-trigger-{GetPositionOf(value)}";
 
+    /// <summary>
+    /// Zero-based index of the active step in the registered step list.
+    /// </summary>
     public int Position => GetPositionOf(Value);
+
+    /// <summary>
+    /// <c>true</c> when there is a step before the active one.
+    /// </summary>
     public bool CanGoPrevious => Position > 0 && Position < Steps.Count;
+
+    /// <summary>
+    /// <c>true</c> when there is a step after the active one.
+    /// </summary>
     public bool CanGoNext => Position >= 0 && Position < Steps.Count - 1;
 
     private List<string> Steps { get; } = [];
@@ -64,6 +111,11 @@
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Switches to the step with the given value and raises <see cref="OnValueChanged"/>.
+    /// </summary>
+    /// <param name="value">The value of the step to switch to.</param>
+    /// <returns>A task that completes once the step has switched.</returns>
     public async Task SwitchAsync(string value)
     {
         Value = value;
@@ -72,6 +124,10 @@
         await OnValueChanged.InvokeAsync(value);
     }
 
+    /// <summary>
+    /// Switches to the next step when <see cref="CanGoNext"/> is <c>true</c>; does nothing otherwise.
+    /// </summary>
+    /// <returns>A task that completes once the step has switched.</returns>
     public async Task NextAsync()
     {
         if (!CanGoNext)
@@ -80,6 +136,10 @@
         await SwitchAsync(Steps[Position + 1]);
     }
 
+    /// <summary>
+    /// Switches to the previous step when <see cref="CanGoPrevious"/> is <c>true</c>; does nothing otherwise.
+    /// </summary>
+    /// <returns>A task that completes once the step has switched.</returns>
     public async Task PreviousAsync()
     {
         if (!CanGoPrevious)
@@ -88,6 +148,12 @@
         await SwitchAsync(Steps[Position - 1]);
     }
 
+    /// <summary>
+    /// Registers a step with the given value and completion state. Called by <c>StepperItem</c>
+    /// while building the registered step list.
+    /// </summary>
+    /// <param name="value">The unique value of the step.</param>
+    /// <param name="completed">Whether the step is marked as completed.</param>
     public void RegisterStep(string value, bool completed)
     {
         if (!Steps.Contains(value))
@@ -99,6 +165,17 @@
             CompletedSteps.Remove(value);
     }
 
+    /// <summary>
+    /// Computes the state of the step with the given value: <c>Completed</c> when the step is
+    /// completed, <c>Active</c> when it is the active step (unless <paramref name="asSeparator"/>
+    /// is set, in which case the separator reports <c>Inactive</c>), and <c>Inactive</c> otherwise.
+    /// </summary>
+    /// <param name="value">The value of the step whose state is requested.</param>
+    /// <param name="asSeparator">
+    /// <c>true</c> when the state is computed for a separator, which never reports the active state.
+    /// Defaults to <c>false</c>.
+    /// </param>
+    /// <returns>The state of the given step.</returns>
     public StepperState GetState(string value, bool asSeparator = false)
     {
         if (IsCompleted(value))
@@ -110,6 +187,11 @@
         return StepperState.Inactive;
     }
 
+    /// <summary>
+    /// Returns <c>true</c> when the step with the given value is the last registered step.
+    /// </summary>
+    /// <param name="value">The value of the step to check.</param>
+    /// <returns><c>true</c> when the value is the last registered step; <c>false</c> otherwise.</returns>
     public bool IsLastStep(string? value)
     {
         if(value is null)
@@ -118,12 +200,22 @@
         return Steps.IndexOf(value) == Steps.Count - 1;
     }
 
+    /// <summary>
+    /// Returns the zero-based index of the step with the given value in the registered step list.
+    /// </summary>
+    /// <param name="value">The value of the step whose position is requested.</param>
+    /// <returns>The position of the step, or <c>-1</c> when the value is <c>null</c> or not registered.</returns>
     public int GetPositionOf(string? value)
         => value is null ? -1 : Steps.IndexOf(value);
 
     private bool IsCompleted(string value)
         => CompletedSteps.Contains(value) || IsBeforeActiveStep(value);
 
+    /// <summary>
+    /// Returns <c>true</c> when the given value matches the active step, compared case-insensitively.
+    /// </summary>
+    /// <param name="value">The value to compare against the active step.</param>
+    /// <returns><c>true</c> when the value is the active step; <c>false</c> otherwise.</returns>
     public bool IsActive(string value)
         => Value is not null && Value.Equals(value, StringComparison.OrdinalIgnoreCase);
 

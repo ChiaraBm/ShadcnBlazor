@@ -7,10 +7,21 @@
 
 @code
 {
+    /// <summary>
+    /// The menu containing this submenu, usually a <see cref="MenubarMenu"/>. The submenu is only open
+    /// while this parent menu is open.
+    /// </summary>
     [CascadingParameter] public IMenubarParent Parent { get; set; }
     
+    /// <summary>
+    /// Normally one <see cref="MenubarSubTrigger"/> and one <see cref="MenubarSubContent"/>. The submenu
+    /// opens on hover/focus of the trigger.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// Whether this submenu is currently open.
+    /// </summary>
     public bool IsOpen => Parent.IsOpen && IsFocused;
     internal bool ShouldRenderContent { get; private set; }
     
@@ -28,6 +39,10 @@
         await InvokeAsync(StateHasChanged);
     }
     
+    /// <summary>
+    /// Closes this submenu; its content stays mounted briefly before being unmounted.
+    /// </summary>
+    /// <returns>A task that completes when the submenu has been closed.</returns>
     public async Task OnUnfocusAsync()
     {
         IsFocused = false;
@@ -40,6 +55,11 @@
         });
     }
     
+    /// <summary>
+    /// Moves focus to the given item inside the submenu, unfocusing the previously focused item.
+    /// </summary>
+    /// <param name="item">The item that receives focus.</param>
+    /// <returns>A task that completes when focus has moved.</returns>
     public async Task ChangeFocusAsync(IMenubarItem item)
     {
         if (FocusedItem != null && FocusedItem != item)
@@ -48,5 +68,9 @@
         FocusedItem = item;
     }
 
+    /// <summary>
+    /// Closes the menu containing this submenu.
+    /// </summary>
+    /// <returns>A task that completes when the menu has been closed.</returns>
     public Task CloseMenuAsync() => Parent.CloseMenuAsync();
 }
