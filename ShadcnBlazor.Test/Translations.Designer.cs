@@ -2732,5 +2732,23 @@ namespace ShadcnBlazor.Test {
                 return ResourceManager.GetString("Views.Components.NavigationMenuDemo.Description", resourceCulture);
             }
         }
+        
+        internal static string Views_Extras_TreeDemo_Category {
+            get {
+                return ResourceManager.GetString("Views.Extras.TreeDemo.Category", resourceCulture);
+            }
+        }
+        
+        internal static string Views_Extras_TreeDemo_Title {
+            get {
+                return ResourceManager.GetString("Views.Extras.TreeDemo.Title", resourceCulture);
+            }
+        }
+        
+        internal static string Views_Extras_TreeDemo_Description {
+            get {
+                return ResourceManager.GetString("Views.Extras.TreeDemo.Description", resourceCulture);
+            }
+        }
     }
 }

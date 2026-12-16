@@ -1,0 +1,61 @@
+@inherits ShadcnBase
+
+<div role="treeitem"
+     aria-level="@(Node.Level + 1)"
+     aria-expanded="@(Node.HasChildren ? (IsExpanded ? "true" : "false") : null)"
+     aria-selected="@(Tree.Selectable ? (IsSelected ? "true" : "false") : null)"
+     data-selected="@(IsSelected ? "true" : null)"
+     data-slot="tree-node-trigger"
+     class="@_classes"
+     style="padding-left: @(Node.Level * Tree.Indent + 8)px"
+     @onclick="HandleClickAsync"
+     @attributes="Props">
+    <TreeLines/>
+    @ChildContent
+</div>
+
+@code
+{
+    /// <summary>
+    /// The owning <see cref="Tree"/>, supplied through the cascading parameter chain.
+    /// </summary>
+    [CascadingParameter] public Tree Tree { get; set; }
+
+    /// <summary>
+    /// The <see cref="TreeNode"/> this trigger belongs to.
+    /// </summary>
+    [CascadingParameter] public TreeNode Node { get; set; }
+
+    /// <summary>
+    /// The row content, typically a <see cref="TreeExpander"/>, a <see cref="TreeIcon"/> and a <see cref="TreeLabel"/>.
+    /// </summary>
+    [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Invoked after the row has toggled its expansion (nodes with children only) and updated the selection.
+    /// </summary>
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    private bool IsSelected => Tree.IsSelected(Node.Id);
+    private bool IsExpanded => Tree.IsExpanded(Node.Id);
+    private string? _classes;
+
+    protected override void OnParametersSet()
+    {
+        _classes = Cn(
+            "group relative mx-1 flex cursor-pointer items-center rounded-md px-3 py-2 transition-all duration-200",
+            "hover:bg-accent/50 active:scale-[0.98]",
+            IsSelected ? "bg-accent/80" : null,
+            ClassName
+        );
+    }
+
+    private async Task HandleClickAsync(MouseEventArgs args)
+    {
+        if (Node.HasChildren)
+            await Tree.ToggleExpandedAsync(Node.Id);
+
+        await Tree.HandleSelectionAsync(Node.Id, args.CtrlKey || args.MetaKey);
+        await OnClick.InvokeAsync(args);
+    }
+}

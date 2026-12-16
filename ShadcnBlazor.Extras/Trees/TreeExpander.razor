@@ -1,0 +1,50 @@
+@using LucideBlazor
+@inherits ShadcnBase
+
+@if (Node.HasChildren)
+{
+    <div data-slot="tree-expander"
+         data-state="@(IsExpanded ? "open" : "closed")"
+         class="@_classes"
+         @onclick="HandleClickAsync"
+         @onclick:stopPropagation="true"
+         @attributes="Props">
+        <ChevronRightIcon ClassName="h-3 w-3 text-muted-foreground"/>
+    </div>
+}
+
+@code
+{
+    /// <summary>
+    /// The owning <see cref="Tree"/>, supplied through the cascading parameter chain.
+    /// </summary>
+    [CascadingParameter] public Tree Tree { get; set; }
+
+    /// <summary>
+    /// The <see cref="TreeNode"/> this expander toggles. Renders nothing when the node has no children, so leaf rows start where the connector line ends.
+    /// </summary>
+    [CascadingParameter] public TreeNode Node { get; set; }
+
+    /// <summary>
+    /// Invoked after the chevron has toggled the node.
+    /// </summary>
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    private bool IsExpanded => Tree.IsExpanded(Node.Id);
+    private string? _classes;
+
+    protected override void OnParametersSet()
+    {
+        _classes = Cn(
+            "mr-1 flex h-4 w-4 cursor-pointer items-center justify-center transition-transform duration-200 ease-in-out",
+            IsExpanded ? "rotate-90" : "rotate-0",
+            ClassName
+        );
+    }
+
+    private async Task HandleClickAsync(MouseEventArgs args)
+    {
+        await Tree.ToggleExpandedAsync(Node.Id);
+        await OnClick.InvokeAsync(args);
+    }
+}

@@ -1355,4 +1355,13 @@
     <data name="Views.Components.NavigationMenuDemo.Description" xml:space="preserve">
         <value>Eine Kollektion von Links um durch die Webseite zu navigieren</value>
     </data>
+    <data name="Views.Extras.TreeDemo.Category" xml:space="preserve">
+        <value>Extras</value>
+    </data>
+    <data name="Views.Extras.TreeDemo.Title" xml:space="preserve">
+        <value>Tree</value>
+    </data>
+    <data name="Views.Extras.TreeDemo.Description" xml:space="preserve">
+        <value>Eine hierarchische Liste aufklappbarer Knoten mit Verbindungslinien, Symbolen und Auswahl.</value>
+    </data>
 </root>

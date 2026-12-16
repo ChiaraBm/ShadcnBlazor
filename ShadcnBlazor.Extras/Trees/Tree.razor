@@ -1,0 +1,148 @@
+@inherits ShadcnBase
+
+<div role="tree"
+     aria-multiselectable="@(MultiSelect ? "true" : null)"
+     data-slot="tree"
+     class="@_classes"
+     @attributes="Props">
+    <CascadingValue TValue="Tree" Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>
+
+@code
+{
+    /// <summary>
+    /// The root <see cref="TreeNode"/>s.
+    /// </summary>
+    [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The ids of the nodes that are expanded initially. Read once during initialization into <see cref="Value"/>.
+    /// </summary>
+    [Parameter] public string[]? DefaultValue { get; set; }
+
+    /// <summary>
+    /// Invoked with the new <see cref="Value"/> whenever a node is expanded or collapsed.
+    /// </summary>
+    [Parameter] public EventCallback<string[]> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Whether the connector lines between parent and child nodes are drawn.
+    /// </summary>
+    [Parameter] public bool ShowLines { get; set; } = true;
+
+    /// <summary>
+    /// Whether <see cref="TreeIcon"/> components render their icon.
+    /// </summary>
+    [Parameter] public bool ShowIcons { get; set; } = true;
+
+    /// <summary>
+    /// Whether clicking a node selects it.
+    /// </summary>
+    [Parameter] public bool Selectable { get; set; } = true;
+
+    /// <summary>
+    /// Whether several nodes can be selected by holding Ctrl (or Cmd) while clicking.
+    /// </summary>
+    [Parameter] public bool MultiSelect { get; set; }
+
+    /// <summary>
+    /// The selected node ids. Use together with <see cref="SelectedIdsChanged"/> (or <c>@@bind-SelectedIds</c>)
+    /// to control the selection; otherwise it is only the initial selection.
+    /// </summary>
+    [Parameter] public IEnumerable<string>? SelectedIds { get; set; }
+
+    /// <summary>
+    /// Invoked with the new selection whenever it changes.
+    /// </summary>
+    [Parameter] public EventCallback<IEnumerable<string>> SelectedIdsChanged { get; set; }
+
+    /// <summary>
+    /// Horizontal indentation per level, in pixels.
+    /// </summary>
+    [Parameter] public int Indent { get; set; } = 20;
+
+    /// <summary>
+    /// Whether expanding and collapsing nodes is animated.
+    /// </summary>
+    [Parameter] public bool AnimateExpand { get; set; } = true;
+
+    /// <summary>
+    /// The ids of the nodes that are currently expanded. Initialized from <see cref="DefaultValue"/> and
+    /// updated by <see cref="ToggleExpandedAsync"/>.
+    /// </summary>
+    public string[] Value { get; private set; } = [];
+
+    private HashSet<string> _selectedIds = new();
+    private string? _classes;
+
+    private bool IsControlled => SelectedIds != null && SelectedIdsChanged.HasDelegate;
+
+    protected override void OnInitialized()
+    {
+        Value = DefaultValue ?? [];
+        _selectedIds = new HashSet<string>(SelectedIds ?? []);
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (IsControlled)
+            _selectedIds = new HashSet<string>(SelectedIds!);
+
+        _classes = Cn(
+            "w-full p-2 animate-in fade-in-0 slide-in-from-bottom-2 duration-300 ease-out",
+            ClassName
+        );
+    }
+
+    /// <summary>
+    /// Whether the node with the given id is expanded.
+    /// </summary>
+    public bool IsExpanded(string nodeId) => Value.Contains(nodeId);
+
+    /// <summary>
+    /// Whether the node with the given id is selected.
+    /// </summary>
+    public bool IsSelected(string nodeId) => _selectedIds.Contains(nodeId);
+
+    /// <summary>
+    /// Expands the node if it is collapsed, or collapses it if it is expanded, and raises <see cref="ValueChanged"/>.
+    /// </summary>
+    public async Task ToggleExpandedAsync(string nodeId)
+    {
+        Value = Value.Contains(nodeId)
+            ? Value.Where(id => id != nodeId).ToArray()
+            : [..Value, nodeId];
+
+        StateHasChanged();
+        await ValueChanged.InvokeAsync(Value);
+    }
+
+    /// <summary>
+    /// Applies a click selection to the node. With <see cref="MultiSelect"/> and a held modifier key the node
+    /// is added to or removed from the selection; otherwise it becomes the only selected node, or the selection
+    /// is cleared if it was already selected.
+    /// </summary>
+    public async Task HandleSelectionAsync(string nodeId, bool modifierKey)
+    {
+        if (!Selectable)
+            return;
+
+        var wasSelected = _selectedIds.Contains(nodeId);
+        var next = MultiSelect && modifierKey
+            ? new HashSet<string>(_selectedIds)
+            : new HashSet<string>();
+
+        if (wasSelected)
+            next.Remove(nodeId);
+        else
+            next.Add(nodeId);
+
+        if (!IsControlled)
+            _selectedIds = next;
+
+        await SelectedIdsChanged.InvokeAsync(next);
+        StateHasChanged();
+    }
+}
