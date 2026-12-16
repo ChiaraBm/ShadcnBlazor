@@ -4,7 +4,7 @@
 <h3 data-orientation="vertical" data-state="@(Item.IsOpen ? "open" : "closed")" class="flex">
     <button @onclick="TriggerAsync"
             type="button"
-            aria-expanded="false"
+            aria-expanded="@(Item.IsOpen ? "true" : "false")"
             data-state="@(Item.IsOpen ? "open" : "closed")"
             data-orientation="vertical"
             data-slot="accordion-trigger"
