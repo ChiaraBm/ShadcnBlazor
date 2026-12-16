@@ -20,15 +20,15 @@
                 @attributes="@(Props == null ? context : context.Concat(Props))">
                 @if (Value?.Equals(default(TItem)) ?? true)
                 {
-                    <span>
+                    <span class="min-w-0 truncate">
                         @FieldPlaceholder
                     </span>
                 }
                 else
                 {
-                    <span>@ValueSelector.Invoke(Value)</span>
+                    <span class="min-w-0 truncate">@ValueSelector.Invoke(Value)</span>
                 }
-                <ChevronsUpDownIcon ClassName="opacity-50"/>
+                <ChevronsUpDownIcon ClassName="ml-auto shrink-0 opacity-50"/>
             </Button>
         </Slot>
     </PopoverTrigger>
@@ -152,7 +152,7 @@
 
     protected override void OnParametersSet()
     {
-        _classes = Cn(ClassName);
+        _classes = Cn("w-full justify-between", ClassName);
     }
 
     private void OnSearchTermChanged(ChangeEventArgs changeEventArgs)
