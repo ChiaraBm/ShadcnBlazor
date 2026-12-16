@@ -16,8 +16,22 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Stepper</c> instance, cascaded by the surrounding stepper. Provides the state
+    /// rendered by the trigger and performs the step switch when it is clicked.
+    /// </summary>
     [CascadingParameter] public Stepper Stepper { get; set; }
+
+    /// <summary>
+    /// The <c>StepperItem</c> this trigger belongs to, cascaded by the enclosing step.
+    /// </summary>
     [CascadingParameter] public StepperItem Item { get; set; }
+
+    /// <summary>
+    /// The trigger content, typically a <c>StepperIndicator</c> plus a <c>StepperTitle</c> and/or
+    /// <c>StepperDescription</c>. Clicking it switches the stepper to this step's <c>Value</c>,
+    /// unless the trigger or the stepper is disabled, or the stepper is non-interactive.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private bool IsDisabled => Item.Disabled || Stepper.Disabled;

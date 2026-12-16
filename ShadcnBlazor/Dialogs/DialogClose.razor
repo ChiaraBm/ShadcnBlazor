@@ -13,9 +13,22 @@ else
 
 @code
 {
+    /// <summary>
+    /// The parent dialog cascaded by the surrounding <see cref="Dialog"/> component. Used to close
+    /// the dialog when the close button is clicked.
+    /// </summary>
     [CascadingParameter] public Dialog Parent { get; set; }
-    
+
+    /// <summary>
+    /// The close button content, rendered as a <c>button</c> with <c>type="button"</c>. Clicking it
+    /// calls <see cref="Dialog.CloseAsync"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Renders a custom element instead of the default <c>button</c>; the template receives the
+    /// computed attributes (including the <c>onclick</c> that closes the dialog).
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
 
     private Dictionary<string, object?> Attributes;

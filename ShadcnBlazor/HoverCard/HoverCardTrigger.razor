@@ -13,9 +13,23 @@ else
 
 @code
 {
+    /// <summary>
+    /// The parent <c>HoverCard</c> cascaded from the root, whose open state this trigger controls
+    /// through the captured hover events.
+    /// </summary>
     [CascadingParameter] public HoverCard HoverCard { get; set; }
 
+    /// <summary>
+    /// The inner content of the default <c>&lt;span&gt;</c> trigger element that captures the hover
+    /// events.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, the <c>mouseenter</c>/<c>mouseleave</c> handlers are attached to a <c>&lt;span&gt;</c>
+    /// wrapping this template instead of the default <c>&lt;span&gt;</c>. Render your own element
+    /// inside the template and apply the template attributes with <c>@attributes="context"</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
 
     internal ElementReference TriggerElement { get; private set; }

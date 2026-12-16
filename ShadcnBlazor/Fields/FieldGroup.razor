@@ -8,6 +8,10 @@
 
 @code
 {
+    /// <summary>
+    /// Fields and fieldsets to group together, rendered inside a <c>div</c> with
+    /// <c>data-slot="field-group"</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

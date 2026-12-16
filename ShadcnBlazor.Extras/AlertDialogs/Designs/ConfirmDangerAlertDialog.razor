@@ -21,8 +21,19 @@
 
 @code
 {
+    /// <summary>
+    /// The dialog title text.
+    /// </summary>
     [Parameter] public string Title { get; set; }
+
+    /// <summary>
+    /// The dialog description text.
+    /// </summary>
     [Parameter] public string Description { get; set; }
+
+    /// <summary>
+    /// Invoked when the destructive confirm button is clicked; the dialog closes after it completes.
+    /// </summary>
     [Parameter] public Func<Task> OnConfirm { get; set; }
 
     private async Task CallbackAsync()

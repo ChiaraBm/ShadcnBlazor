@@ -27,13 +27,40 @@
 
 @code
 {
+    /// <summary>
+    /// Minimum allowed value of the slider. Used together with <see cref="Max"/> to normalize
+    /// <see cref="Value"/> into the 0-100% fill width and thumb position.
+    /// </summary>
     [Parameter] public int Min { get; set; }
+
+    /// <summary>
+    /// Maximum allowed value of the slider. Used together with <see cref="Min"/> to normalize
+    /// <see cref="Value"/> into the 0-100% fill width and thumb position.
+    /// </summary>
     [Parameter] public int Max { get; set; } = 100;
     
+    /// <summary>
+    /// Current value of the slider. Two-way bindable via <c>@bind-Value</c>; the hidden range input
+    /// binds to it with <c>@bind</c> and <c>@bind:event="oninput"</c>.
+    /// </summary>
     [Parameter] public int Value { get; set; }
+
+    /// <summary>
+    /// Invoked with the new <see cref="Value"/> after the user changes the slider, via the range
+    /// input's <c>@bind:after</c> callback.
+    /// </summary>
     [Parameter] public EventCallback<int> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Optional initial value. When set, <see cref="Value"/> is initialized to it in
+    /// <c>OnInitialized</c>.
+    /// </summary>
     [Parameter] public int? DefaultValue { get; set; }
     
+    /// <summary>
+    /// Disables the slider: sets <c>data-disabled</c> on the wrapper and <c>disabled</c> on the
+    /// range input, dimming the control (opacity 50%) and disabling pointer events.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
 
     private double ValuePercent => (double)(Value - Min) / (Max - Min) * 100;

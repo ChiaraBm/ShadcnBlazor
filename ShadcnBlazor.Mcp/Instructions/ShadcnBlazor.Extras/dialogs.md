@@ -62,7 +62,7 @@ The page that opens it:
 - `Task<DialogModel> LaunchAsync<T>(Action<Dictionary<string, object?>>? parameters = null, Action<DialogModel>? onConfigure = null) where T : DialogBase` — creates a `DialogModel` for `T`, invokes `onConfigure` to adjust it, passes the `Model` to the component, invokes `parameters` to fill the remaining component parameters, and returns the model.
 - `Task CloseAsync(DialogModel model)` — closes a previously launched dialog.
 
-`DialogService` is a scoped service that proxies `LaunchAsync<T>` to the registered launcher.
+`DialogService` is a scoped service that proxies `LaunchAsync<T>` to the registered launcher. Note: `DialogService.LaunchAsync<T>` names the first parameter `callback` (not `parameters`), while `DialogLauncher.LaunchAsync<T>` names it `parameters`. Both accept the same `Action<Dictionary<string, object?>>?` type.
 
 ## Examples
 

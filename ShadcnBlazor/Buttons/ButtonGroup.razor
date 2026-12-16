@@ -10,7 +10,14 @@
 
 @code
 {
+    /// <summary>
+    /// The buttons or other controls arranged as a group.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Layout direction: <c>Horizontal</c> or <c>Vertical</c>.
+    /// </summary>
     [Parameter] public ButtonGroupOrientation Orientation { get; set; } = ButtonGroupOrientation.Horizontal;
 
     private string? Classes;

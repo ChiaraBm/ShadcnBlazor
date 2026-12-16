@@ -17,9 +17,22 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Select</c> component. Clicking the trigger opens it, and the trigger element
+    /// serves as the positioning anchor for the dropdown content.
+    /// </summary>
     [CascadingParameter] public Select Select { get; set; }
 
+    /// <summary>
+    /// The trigger button's content. Use a <c>SelectValue</c> to display the placeholder or the
+    /// selected item's content.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The trigger height: <c>SelectSize.Default</c> for the standard height or
+    /// <c>SelectSize.Sm</c> for the smaller variant.
+    /// </summary>
     [Parameter] public SelectSize Size { get; set; } = SelectSize.Default;
 
     internal ElementReference TriggerElement { get; private set; }

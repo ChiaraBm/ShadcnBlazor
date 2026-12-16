@@ -26,10 +26,26 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Select</c> component. The item registers its content in the select's item map
+    /// and updates the selected value when clicked.
+    /// </summary>
     [CascadingParameter] public Select Select { get; set; }
 
+    /// <summary>
+    /// The item's content. Registered in the select's item map and shown in the trigger when the
+    /// item's <see cref="Value"/> is selected; a check icon is rendered automatically while selected.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The value this item represents. Clicking the item sets this as the select's <c>Value</c>.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Makes the item unclickable and dims it.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
 
     private string? Classes;

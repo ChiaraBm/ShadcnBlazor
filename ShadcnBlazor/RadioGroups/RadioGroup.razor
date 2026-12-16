@@ -15,11 +15,32 @@
 
 @code
 {
+    /// <summary>
+    /// Content rendered inside a <c>CascadingValue</c> of type <c>RadioGroup</c>. Typically rows that
+    /// pair a <c>RadioGroupItem</c> with a <c>Label</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Disables the whole group. Every item is disabled and the group element gets <c>data-disabled</c>.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// Optional one-time seed value. If provided, it is copied into <see cref="Value"/> when the
+    /// component is initialized; later changes are driven by interaction.
+    /// </summary>
     [Parameter] public string DefaultValue { get; set; }
 
+    /// <summary>
+    /// The currently selected value of the group. An item is checked when its <c>Value</c> equals this.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Invoked with the new value every time an item is clicked, through <see cref="SetValueAsync"/>.
+    /// Pair it with <c>@bind-Value</c> for two-way binding.
+    /// </summary>
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
     
     private string? Classes;
@@ -34,6 +55,12 @@
         Classes = Cn("grid gap-3", ClassName);
     }
 
+    /// <summary>
+    /// Sets the selected value, raises <see cref="ValueChanged"/> and re-renders the group so every
+    /// item reflects the new selection. Called when a <c>RadioGroupItem</c> is clicked.
+    /// </summary>
+    /// <param name="value">The value to select.</param>
+    /// <returns>A task that completes once the value change callback has been invoked.</returns>
     public async Task SetValueAsync(string value)
     {
         Value = value;

@@ -17,6 +17,9 @@
 
 @code
 {
+    /// <summary>
+    /// Cascaded from the parent <c>Command</c>; typed input is routed to its filtering.
+    /// </summary>
     [CascadingParameter] public Command Command { get; set; }
 
     private string? Classes;

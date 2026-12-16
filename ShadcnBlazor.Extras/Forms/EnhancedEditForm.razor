@@ -18,16 +18,53 @@
 
 @code
 {
+    /// <summary>
+    /// Form body. Invoked once per render with the component's <c>EditContext</c> as its argument,
+    /// inside a <c>CascadingValue</c> whose value is this <c>EnhancedEditForm</c> instance.
+    /// </summary>
     [Parameter] public RenderFragment<EditContext> ChildContent { get; set; }
 
+    /// <summary>
+    /// The model object. An <c>EditContext</c> and <c>ValidationMessageStore</c> are created from
+    /// it during initialization.
+    /// </summary>
     [Parameter] public object Model { get; set; }
+
+    /// <summary>
+    /// Called only when the model passes validation. Receives the <c>EditContext</c> and the
+    /// <c>ValidationMessageStore</c>. Returning <c>false</c> re-notifies validation-state changes.
+    /// </summary>
     [Parameter] public Func<EditContext, ValidationMessageStore, Task<bool>>? OnValidSubmit { get; set; }
+
+    /// <summary>
+    /// Called only when the model fails validation. Receives the <c>EditContext</c> and the
+    /// <c>ValidationMessageStore</c>. Returning <c>false</c> re-notifies validation-state changes.
+    /// </summary>
     [Parameter] public Func<EditContext, ValidationMessageStore, Task<bool>>? OnInvalidSubmit { get; set; }
+
+    /// <summary>
+    /// Called on every submit, whether the model is valid or not. Receives the <c>EditContext</c>
+    /// and the <c>ValidationMessageStore</c>. Returning <c>false</c> re-notifies validation-state
+    /// changes.
+    /// </summary>
     [Parameter] public Func<EditContext, ValidationMessageStore, Task<bool>>? OnSubmit { get; set; }
 
+    /// <summary>
+    /// Indicates whether the form is currently processing a submission. <c>true</c> while the submit
+    /// callbacks run; used by <see cref="SubmitButton"/> to render a spinner instead of its label.
+    /// </summary>
     public bool IsProcessing { get; private set; }
 
+    /// <summary>
+    /// The edit context created from <see cref="Model"/> during initialization. Passed to the submit
+    /// callbacks and to <see cref="ChildContent"/>.
+    /// </summary>
     public EditContext EditContext { get; private set; }
+
+    /// <summary>
+    /// The validation message store attached to <c>EditContext</c>. Passed to the submit callbacks
+    /// so handlers can add or remove validation messages.
+    /// </summary>
     public ValidationMessageStore MessageStore { get; private set; }
 
     private string Id;
@@ -46,6 +83,10 @@
     }
 
     // js required for manual submission https://github.com/dotnet/aspnetcore/issues/39574
+    /// <summary>
+    /// Triggers submission programmatically, without a <c>&lt;button type="submit"&gt;</c>, by
+    /// invoking the <c>ShadcnBlazorExtras.submitForm</c> JavaScript helper.
+    /// </summary>
     public async Task SubmitAsync()
      => await JsRuntime.InvokeVoidAsync("ShadcnBlazorExtras.submitForm", Id);
 

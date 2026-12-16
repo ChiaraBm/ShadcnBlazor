@@ -21,9 +21,22 @@
 
 @code
 {
+    /// <summary>
+    /// The <c>RadioGroup</c> this item belongs to, supplied through its cascading value. Used to
+    /// read the current selection and to apply new selections via <c>SetValueAsync</c>.
+    /// </summary>
     [CascadingParameter] public RadioGroup RadioGroup { get; set; }
     
+    /// <summary>
+    /// The value this item represents. The item is checked when it equals the group's <c>Value</c>;
+
+    /// clicking it calls <c>RadioGroup.SetValueAsync</c> with this value.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Disables this item, which then ignores clicks. A disabled group disables its items as well.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
 
     private bool IsChecked => Value == RadioGroup.Value;

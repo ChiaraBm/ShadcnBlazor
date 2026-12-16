@@ -12,13 +12,45 @@
 
 @code
 {
+    /// <summary>
+    /// The current on/off state of the toggle. When <c>true</c>, the button renders with
+    /// <c>data-state="on"</c> and the pressed styling.
+    /// </summary>
     [Parameter] public bool Value { get; set; }
+
+    /// <summary>
+    /// Invoked with the new state every time the toggle is clicked. Pair it with
+    /// <c>@bind-Value</c> or supply a <c>ValueChanged="handler"</c> callback.
+    /// </summary>
     [Parameter] public EventCallback<bool> ValueChanged { get; set; }
     
+    /// <summary>
+    /// The content rendered inside the button, typically an icon or a short label.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The visual style of the button. <c>ToggleVariant.Default</c> renders a flat, borderless button;
+
+    /// <c>ToggleVariant.Outline</c> adds a visible border and input-style background.
+    /// </summary>
     [Parameter] public ToggleVariant Variant { get; set; } = ToggleVariant.Default;
+
+    /// <summary>
+    /// The height and minimum width of the button. <c>ToggleSize.Default</c> renders <c>h-9</c> and
+    /// <c>ToggleSize.Sm</c>/<c>ToggleSize.Lg</c> render <c>h-8</c>/<c>h-10</c> respectively.
+    /// </summary>
     [Parameter] public ToggleSize Size { get; set; } = ToggleSize.Default;
+
+    /// <summary>
+    /// When <c>true</c>, the button is rendered with the <c>disabled</c> attribute and ignores clicks.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// A one-time seed value. <c>OnInitialized</c> copies it into <see cref="Value"/>; after that,
+    /// state changes are driven by user interaction.
+    /// </summary>
     [Parameter] public bool DefaultValue { get; set; }
 
     private string? Classes;

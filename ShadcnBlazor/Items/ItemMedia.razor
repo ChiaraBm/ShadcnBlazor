@@ -9,7 +9,15 @@
 
 @code
 {
+    /// <summary>
+    /// The media content (icon, image, or any leading element).
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Media style: <c>Default</c> (<c>bg-transparent</c>), <c>Icon</c> (<c>size-8 border rounded-sm bg-muted</c>),
+    /// <c>Image</c> (<c>size-10 rounded-sm overflow-hidden</c>). Sets the <c>data-variant</c> attribute.
+    /// </summary>
     [Parameter] public ItemMediaVariant Variant { get; set; } = ItemMediaVariant.Default;
 
     private string? Classes;

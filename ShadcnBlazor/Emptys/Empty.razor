@@ -8,6 +8,10 @@
 
 @code
 {
+    /// <summary>
+    /// The root's content. Wrap <see cref="EmptyHeader"/>, <see cref="EmptyContent"/>, and any other
+    /// primitives inside.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

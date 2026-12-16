@@ -9,7 +9,14 @@
 
 @code
 {
+    /// <summary>
+    /// The label text, rendered as a non-interactive section heading.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Indents the label with extra left padding.
+    /// </summary>
     [Parameter] public bool Inset { get; set; }
     
     private string? Classes;

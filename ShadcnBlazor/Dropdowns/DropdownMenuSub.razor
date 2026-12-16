@@ -7,11 +7,27 @@
 
 @code
 {
+    /// <summary>
+    /// The menu that owns this submenu. Focus changes inside the submenu are propagated to it.
+    /// </summary>
     [CascadingParameter] public IDropdownMenuParent Parent { get; set; }
     
+    /// <summary>
+    /// Normally one <see cref="DropdownMenuSubTrigger"/> and one <see cref="DropdownMenuSubContent"/>.
+    /// The submenu opens on hover/focus of the trigger.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// Whether the submenu is currently open; <c>true</c> while the parent menu is open and the
+    /// trigger is focused.
+    /// </summary>
     public bool IsOpen => Parent.IsOpen && IsFocused;
+
+    /// <summary>
+    /// Whether the submenu content should be rendered in its portal. Remains <c>true</c> briefly
+    /// after <see cref="OnUnfocusAsync"/> so the closing animation can play.
+    /// </summary>
     public bool ShouldRenderContent { get; private set; }
 
     internal DropdownMenuSubContent Content { get; set; }
@@ -20,6 +36,9 @@
     private bool IsFocused = false;
     private IDropdownMenuItem? FocusedItem;
 
+    /// <summary>
+    /// Called when the submenu trigger receives focus; opens the submenu.
+    /// </summary>
     public async Task OnFocusAsync()
     {
         await Parent.ChangeFocusAsync(this);
@@ -30,6 +49,10 @@
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Moves focus between the submenu's items, unfocusing the previously focused item.
+    /// </summary>
+    /// <param name="item">The item that received focus.</param>
     public async Task ChangeFocusAsync(IDropdownMenuItem item)
     {
         if (FocusedItem != null && FocusedItem != item)
@@ -38,6 +61,9 @@
         FocusedItem = item;
     }
     
+    /// <summary>
+    /// Closes the submenu, then stops rendering its content once the closing animation has played.
+    /// </summary>
     public async Task OnUnfocusAsync()
     {
         IsFocused = false;
@@ -50,5 +76,8 @@
         });
     }
 
+    /// <summary>
+    /// Closes the root menu by delegating to the parent menu.
+    /// </summary>
     public Task CloseMenuAsync() => Parent.CloseMenuAsync();
 }

@@ -17,7 +17,17 @@
 
 @code
 {
+    /// <summary>
+    /// Current progress value. It is rendered as the <c>data-value</c> attribute and drives the fill
+    /// position of the indicator via a <c>translateX</c> transform, so it is treated as a percentage
+    /// between 0 and 100.
+    /// </summary>
     [Parameter] public int Value { get; set; }
+
+    /// <summary>
+    /// Maximum value of the progress. It is rendered as the <c>data-max</c> attribute on the outer
+    /// element and on the indicator.
+    /// </summary>
     [Parameter] public int Max { get; set; }
 
     private string? Classes;

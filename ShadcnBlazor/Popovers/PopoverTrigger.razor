@@ -21,10 +21,23 @@ else
 
 @code
 {
+    /// <summary>
+    /// The parent popover cascaded by the <c>Popover</c> component. The trigger opens this popover when its
+    /// element is clicked.
+    /// </summary>
     [CascadingParameter(Name = "Popover")]
     public Popover Popover { get; set; }
     
+    /// <summary>
+    /// The inner content of the default <c>Button</c> trigger element that opens the popover on click.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, the click handler and <c>data-slot</c> attributes are attached to a <c>span</c> wrapping this
+    /// template instead of the default <c>Button</c>. Render your own element inside the template and apply the
+    /// template attributes with <c>@attributes="context"</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
     
     internal ElementReference TriggerElement { get; private set; }

@@ -13,7 +13,16 @@ else
 
 @code
 {
+    /// <summary>
+    /// The content displayed inside the rendered link element.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, this template is invoked with the computed attributes instead of rendering the
+    /// default <c>&lt;a&gt;</c>. Use it to render a different element (e.g. a <c>&lt;button&gt;</c>)
+    /// and apply the attributes with <c>@attributes="context"</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
 
     private Dictionary<string, object?> Attributes;

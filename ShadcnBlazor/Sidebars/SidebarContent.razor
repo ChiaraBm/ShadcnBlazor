@@ -10,6 +10,10 @@
 
 @code
 {
+    /// <summary>
+    /// The rendered content of the component, typically one or more <c>SidebarGroup</c> sections.
+    /// The content scrolls independently when it overflows.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

@@ -18,6 +18,10 @@
 </li>
 @code
 {
+    /// <summary>
+    /// Optional custom separator content. When <c>null</c>, the component renders a
+    /// <c>&lt;ChevronRightIcon /&gt;</c> by default.
+    /// </summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     private string? Classes;

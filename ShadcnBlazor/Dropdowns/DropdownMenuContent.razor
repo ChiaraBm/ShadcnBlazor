@@ -26,11 +26,33 @@
 
 @code
 {
+    /// <summary>
+    /// The dropdown menu this content belongs to. Provides the open state and the trigger element
+    /// the content is positioned near.
+    /// </summary>
     [CascadingParameter] public DropdownMenu DropdownMenu { get; set; }
 
+    /// <summary>
+    /// The menu items: items, labels, separators, checkbox/radio items and submenus. Rendered in a
+    /// portal near the trigger, with a full-viewport backdrop that closes the menu on click.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The side of the trigger the menu opens to: <c>PositionSide.Right</c>, <c>PositionSide.Left</c>,
+    /// <c>PositionSide.Bottom</c> or <c>PositionSide.Top</c>. Defaults to <c>PositionSide.Bottom</c>.
+    /// </summary>
     [Parameter] public PositionSide Side { get; set; } = PositionSide.Bottom;
+
+    /// <summary>
+    /// How the menu is aligned to the trigger: <c>PositionAlignment.Start</c>,
+    /// <c>PositionAlignment.Center</c> or <c>PositionAlignment.End</c>.
+    /// </summary>
     [Parameter] public PositionAlignment Align { get; set; } = PositionAlignment.Start;
+
+    /// <summary>
+    /// Distance in pixels between the menu and the trigger edge on <c>Side</c>. Defaults to <c>6</c>.
+    /// </summary>
     [Parameter] public double SideOffset { get; set; } = 6;
 
     private string? Classes;

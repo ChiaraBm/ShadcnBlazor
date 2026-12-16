@@ -4,25 +4,66 @@
 
 @code
 {
-    [Parameter] public bool DefaultOpen { get; set; }
-    [Parameter] public EventCallback<bool> OnOpenChange { get; set; }
-    [Parameter] public RenderFragment ChildContent { get; set; }
+    /// <summary>
+    /// Whether the popover is open on the first render.
+    /// </summary>
+    [Parameter]
+    public bool DefaultOpen { get; set; }
 
+    /// <summary>
+    /// Fired with the new open state whenever the popover is opened or closed, e.g. by a trigger click or a
+    /// backdrop click.
+    /// </summary>
+    [Parameter]
+    public EventCallback<bool> OnOpenChange { get; set; }
+
+    /// <summary>
+    /// The root content of the popover, normally one <see cref="PopoverTrigger"/> plus a <see cref="PopoverContent"/>
+    /// and optionally a <see cref="PopoverAnchor"/>. Cascades the popover state so the trigger can open it and the
+    /// content can be rendered.
+    /// </summary>
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Indicates whether the popover is currently open.
+    /// </summary>
     public bool IsOpen { get; private set; }
+
+    /// <summary>
+    /// Indicates whether the popover content is rendered. It is <c>true</c> while the popover is open and during
+    /// the short closing transition, after which the content is removed from the tree.
+    /// </summary>
     public bool ShouldRenderContent { get; private set; }
 
     internal PopoverTrigger Trigger { set; get; }
     internal PopoverAnchor? Anchor { set; get; }
-    
+
+    protected override void OnInitialized()
+    {
+        if (!DefaultOpen)
+            return;
+        
+        IsOpen = true;
+        ShouldRenderContent = true;
+    }
+
+    /// <summary>
+    /// Opens the popover, renders its content and reports the new state through <see cref="OnOpenChange"/>.
+    /// </summary>
     public async Task OpenAsync()
     {
         IsOpen = true;
         ShouldRenderContent = true;
-        
+
         await InvokeAsync(StateHasChanged);
         await OnOpenChange.InvokeAsync(IsOpen);
     }
 
+    /// <summary>
+    /// Closes the popover and reports the new state through <see cref="OnOpenChange"/>. The content stays
+    /// rendered briefly so the closing animation can play before it is removed.
+    /// </summary>
     public async Task CloseAsync()
     {
         IsOpen = false;
@@ -34,7 +75,7 @@
             ShouldRenderContent = false;
             await InvokeAsync(StateHasChanged);
         });
-        
+
         await OnOpenChange.InvokeAsync(IsOpen);
     }
 }

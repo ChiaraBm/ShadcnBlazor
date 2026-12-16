@@ -13,8 +13,25 @@ else
 
 @code
 {
+    /// <summary>
+    /// The link label, rendered inside the default <c>&lt;a&gt;</c>. Clicking the link closes the
+    /// open item.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When set, this template is invoked with the link's attributes (classes,
+    /// <c>data-slot="navigation-menu-link"</c>, the close-on-click <c>onclick</c> handler and
+    /// <c>data-active</c> while the item is open) instead of rendering the default <c>&lt;a&gt;</c>.
+    /// Render your own element, e.g. a Blazor <c>NavLink</c>, and apply them with
+    /// <c>@attributes="context"</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
+
+    /// <summary>
+    /// The item the link belongs to, cascaded by the surrounding <see cref="NavigationMenuItem"/>.
+    /// <c>null</c> for bare top-level links placed outside an item.
+    /// </summary>
     [CascadingParameter] public NavigationMenuItem? Parent { get; set; }
 
     private Dictionary<string, object?> _attributes;

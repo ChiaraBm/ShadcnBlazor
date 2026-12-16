@@ -8,6 +8,10 @@
 
 @code
 {
+    /// <summary>
+    /// The avatar's content. Wrap <see cref="AvatarImage"/> and <see cref="AvatarFallback"/> inside.
+    /// Rendered within a <c>CascadingValue</c> that exposes the <c>Avatar</c> instance to its children.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     internal bool IsLoaded { get; set; } = false;
@@ -22,6 +26,12 @@
         );
     }
 
+    /// <summary>
+    /// Marks the avatar image as loaded and re-renders the component, revealing the image and hiding
+    /// the <see cref="AvatarFallback"/>. Invoked by <see cref="AvatarImage"/> when the image's
+    /// <c>onload</c> event fires.
+    /// </summary>
+    /// <returns>A task that completes once the component has re-rendered.</returns>
     public async Task OnLoadedAsync()
     {
         IsLoaded = true;

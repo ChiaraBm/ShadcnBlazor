@@ -8,6 +8,10 @@
 
 @code
 {
+    /// <summary>
+    /// Cascading reference to the parent <c>Avatar</c>, used to report that the image has loaded.
+    /// Resolved internally — do not set it.
+    /// </summary>
     [CascadingParameter] public Avatar Avatar { get; set; }
 
     private string? Classes;

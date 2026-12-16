@@ -26,12 +26,38 @@
 
 @code
 {
+    /// <summary>
+    /// The <see cref="MenubarMenu"/> whose dropdown this content belongs to.
+    /// </summary>
     [CascadingParameter] public MenubarMenu Menu { get; set; }
+
+    /// <summary>
+    /// The top-level <c>Menubar</c> hosting this menu.
+    /// </summary>
     [CascadingParameter] public Menubar Menubar { get; set; }
     
+    /// <summary>
+    /// The menu items (items, labels, separators, checkbox/radio items, submenus). Rendered in the
+    /// <c>Menubar</c> portal below the trigger; while a menu is open, the bar renders a full-viewport
+    /// backdrop that closes everything when clicked.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// How the dropdown is aligned to the trigger: <c>PositionAlignment.Start</c>,
+    /// <c>PositionAlignment.Center</c> or <c>PositionAlignment.End</c>.
+    /// </summary>
     [Parameter] public PositionAlignment Align { get; set; } = PositionAlignment.Start;
+
+    /// <summary>
+    /// The side of the trigger the dropdown opens to: <c>PositionSide.Right</c>, <c>PositionSide.Left</c>,
+    /// <c>PositionSide.Bottom</c> or <c>PositionSide.Top</c>.
+    /// </summary>
     [Parameter] public PositionSide Side { get; set; } = PositionSide.Bottom;
+
+    /// <summary>
+    /// Distance in pixels between the dropdown and the trigger edge on <see cref="Side"/>.
+    /// </summary>
     [Parameter] public double SideOffset { get; set; } = 8;
 
     private ElementReference PositionElement;

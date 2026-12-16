@@ -3,6 +3,10 @@ using Microsoft.JSInterop;
 
 namespace ShadcnBlazor.ScrollArea;
 
+/// <summary>
+/// Bridges the scroll area components and the <c>shadcnBlazor.scrollBar.*</c> JavaScript interop
+/// functions that drive the custom scrollbars.
+/// </summary>
 public class InteropService
 {
     private readonly IJSRuntime JsRuntime;

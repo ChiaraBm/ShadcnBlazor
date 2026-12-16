@@ -18,12 +18,21 @@
 
 @code
 {
+    /// <summary>
+    /// The parent item that this trigger belongs to and toggles when clicked.
+    /// </summary>
     [CascadingParameter(Name = "AccordionItem")]
     public AccordionItem Item { get; set; }
 
+    /// <summary>
+    /// The parent accordion that receives the toggle request and applies its selection behavior.
+    /// </summary>
     [CascadingParameter(Name = "Accordion")]
     public Accordion Accordion { get; set; }
 
+    /// <summary>
+    /// The content of the trigger button, typically the item's heading.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

@@ -8,7 +8,17 @@
 
 @code
 {
+    /// <summary>
+    /// The collection holding the currently selected items. The grid adds or removes items from it as the
+    /// user toggles the row checkboxes, and the header checkbox selects or deselects every row on the
+    /// current page. The selection is cleared on every grid refresh.
+    /// </summary>
     [Parameter] public List<TGridItem> Items { get; set; } = new();
+
+    /// <summary>
+    /// Invoked whenever the selection changes, so the owning component can react to it. Also raised when
+    /// a grid refresh clears the selection.
+    /// </summary>
     [Parameter] public EventCallback OnChanged { get; set; }
     
     private async Task ToggleAllAsync(bool value)
@@ -33,6 +43,11 @@
         await Grid.RenderAsync(); // We need to rerender here cause values might got updated outside the current scope (select all handling)
     }
     
+    /// <summary>
+    /// Clears the selection and raises <see cref="OnChanged"/>. Invoked by the grid's refresh after each
+    /// load.
+    /// </summary>
+    /// <returns>A task that completes once the selection has been cleared.</returns>
     public override async Task ResetAsync()
     {
         Items.Clear();
@@ -41,6 +56,10 @@
         // No manual rerender as this is called within the refresh function and will trigger a rerender anyway
     }
     
+    /// <summary>
+    /// Renders the column header with a checkbox that selects or deselects every row on the current page.
+    /// </summary>
+    /// <param name="__builder">The render tree builder receiving the header cell.</param>
     public override void RenderHead(RenderTreeBuilder __builder)
     {
         <TableHead>
@@ -48,6 +67,12 @@
         </TableHead>
     }
 
+    /// <summary>
+    /// Renders the data cell with a checkbox reflecting whether the row is selected. Toggling it updates
+    /// <see cref="Items"/> and raises <see cref="OnChanged"/>.
+    /// </summary>
+    /// <param name="__builder">The render tree builder receiving the cell.</param>
+    /// <param name="item">The record rendered by the cell.</param>
     public override void RenderCell(RenderTreeBuilder __builder, TGridItem item)
     {
         var isSelected = Items.Contains(item);

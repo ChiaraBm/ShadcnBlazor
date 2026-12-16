@@ -6,9 +6,23 @@
 
 @code
 {
+    /// <summary>
+    /// Optional custom header. When <c>null</c>, falls back to the standard <c>Title</c>-based
+    /// header.
+    /// </summary>
     [Parameter] public RenderFragment? HeadTemplate { get; set; }
+
+    /// <summary>
+    /// The content rendered for each data row; it receives the current <c>TGridItem</c> as its argument.
+    /// Required.
+    /// </summary>
     [Parameter] public required RenderFragment<TGridItem> CellTemplate { get; set; }
 
+    /// <summary>
+    /// Renders the column header using <see cref="HeadTemplate"/> when set, otherwise falling back to the
+    /// base <c>Title</c>-based header.
+    /// </summary>
+    /// <param name="__builder">The render tree builder receiving the header cell.</param>
     public override void RenderHead(RenderTreeBuilder __builder)
     {
         if (HeadTemplate != null)
@@ -17,6 +31,11 @@
             base.RenderHead(__builder);
     }
 
+    /// <summary>
+    /// Renders the data cell by invoking <see cref="CellTemplate"/> with the row item.
+    /// </summary>
+    /// <param name="__builder">The render tree builder receiving the cell.</param>
+    /// <param name="item">The record rendered by the cell.</param>
     public override void RenderCell(RenderTreeBuilder __builder, TGridItem item)
     {
         CellTemplate.Invoke(item).Invoke(__builder);

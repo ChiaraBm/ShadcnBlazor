@@ -18,15 +18,39 @@
 
 @code
 {
+    /// <summary>
+    /// The command palette content rendered inside the dialog.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
+    /// <summary>
+    /// The screen-reader-only dialog title.
+    /// </summary>
     [Parameter] public string Title { get; set; } = "Command Palette";
+
+    /// <summary>
+    /// The screen-reader-only dialog description.
+    /// </summary>
     [Parameter] public string Description { get; set; } = "Search for a command to run...";
+
+    /// <summary>
+    /// Shows a close button in the dialog content when <c>true</c>.
+    /// </summary>
     [Parameter] public bool ShowCloseButton { get; set; } = true;
 
+    /// <summary>
+    /// Invoked when the dialog open state changes (<c>true</c> = opened, <c>false</c> = closed).
+    /// </summary>
     [Parameter] public EventCallback<bool> OnOpenChange { get; set; }
+
+    /// <summary>
+    /// Opens the dialog on the first render when <c>true</c>.
+    /// </summary>
     [Parameter] public bool DefaultOpen { get; set; }
 
+    /// <summary>
+    /// Indicates whether the dialog is currently open.
+    /// </summary>
     public bool IsOpen => Dialog.IsOpen;
 
     private Dialog Dialog;

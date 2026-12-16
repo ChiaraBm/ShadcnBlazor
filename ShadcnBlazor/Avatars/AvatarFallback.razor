@@ -9,8 +9,15 @@
 
 @code
 {
+    /// <summary>
+    /// Cascading reference to the parent <c>Avatar</c>, used to hide the fallback once the image
+    /// loads. Resolved internally — do not set it.
+    /// </summary>
     [CascadingParameter] public Avatar Avatar { get; set; }
     
+    /// <summary>
+    /// The fallback content (e.g. initials), shown until <c>Avatar.IsLoaded</c> is true.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

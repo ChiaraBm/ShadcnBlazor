@@ -22,6 +22,10 @@
 
 @code
 {
+    /// <summary>
+    /// Also renders a square icon placeholder before the text placeholder. Together they mimic a real
+    /// menu item while content is loading; the text placeholder width is a random value between 50% and 90%.
+    /// </summary>
     [Parameter] public bool ShowIcon { get; set; }
 
     private int Width;

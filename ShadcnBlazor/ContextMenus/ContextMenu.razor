@@ -6,8 +6,17 @@
 
 @code
 {
+    /// <summary>
+    /// The root content of the menu, normally one <see cref="ContextMenuTrigger"/> and one
+    /// <see cref="ContextMenuContent"/>. Cascades the menu state so the trigger can open it and the
+    /// items can close it.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
+    /// <summary>
+    /// Whether the menu is currently open. Set by <see cref="OpenAsync"/> and cleared by
+    /// <see cref="CloseAsync"/>.
+    /// </summary>
     public bool IsOpen { get; private set; }
     internal bool ShouldRenderContent { get; private set; }
 
@@ -16,6 +25,13 @@
 
     private IContextMenuItem? FocusedItem;
     
+    /// <summary>
+    /// Opens the menu at the given client coordinates. Invoked by <see cref="ContextMenuTrigger"/>
+    /// when the right-click event is captured.
+    /// </summary>
+    /// <param name="x">The horizontal client coordinate, in pixels, where the menu is positioned.</param>
+    /// <param name="y">The vertical client coordinate, in pixels, where the menu is positioned.</param>
+    /// <returns>A task that completes once the menu is marked open and re-rendered.</returns>
     public async Task OpenAsync(double x, double y)
     {
         ClientX = x;
@@ -27,6 +43,11 @@
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Closes the menu. The content stays rendered briefly so the closing animation can play before
+    /// it is removed from the tree.
+    /// </summary>
+    /// <returns>A task that completes once the menu is closed.</returns>
     public async Task CloseAsync()
     {
         IsOpen = false;
@@ -40,6 +61,11 @@
         });
     }
 
+    /// <summary>
+    /// Moves the focus tracking to the given item, unfocusing the previously focused one.
+    /// </summary>
+    /// <param name="item">The item that gains focus.</param>
+    /// <returns>A task that completes once the previous item has been unfocused.</returns>
     public async Task ChangeFocusAsync(IContextMenuItem item)
     {
         if (FocusedItem != null && FocusedItem != item)
@@ -48,5 +74,9 @@
         FocusedItem = item;
     }
 
+    /// <summary>
+    /// Closes the menu. Part of <see cref="IContextMenuParent"/>, delegated to <see cref="CloseAsync"/>.
+    /// </summary>
+    /// <returns>A task that completes once the menu is closed.</returns>
     public Task CloseMenuAsync() => CloseAsync();
 }

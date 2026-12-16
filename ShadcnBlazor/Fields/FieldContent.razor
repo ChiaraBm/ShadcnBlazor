@@ -8,6 +8,10 @@
 
 @code
 {
+    /// <summary>
+    /// Content rendered inside the <c>field-content</c> wrapper; combine with
+    /// <see cref="FieldTitle"/> and <see cref="FieldDescription"/> to build rich field bodies.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

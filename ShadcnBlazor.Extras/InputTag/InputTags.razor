@@ -12,7 +12,16 @@
 
 @code
 {
+    /// <summary>
+    /// The tags to render. Each entry is displayed as a pill that is removed when clicked, and
+    /// new tags typed into the inner <c>input</c> are appended to this same list.
+    /// </summary>
     [Parameter] public List<string> Value { get; set; } = new();
+
+    /// <summary>
+    /// Invoked after a tag is added (by pressing <c>Enter</c> or <c>Space</c> in the inner <c>input</c>)
+    /// or removed (by clicking a pill), with the mutated <see cref="Value"/> list.
+    /// </summary>
     [Parameter] public EventCallback<List<string>> ValueChanged { get; set; }
     
     private string? Classes;

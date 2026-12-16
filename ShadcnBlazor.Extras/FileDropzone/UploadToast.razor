@@ -22,6 +22,10 @@
 
 @code
 {
+    /// <summary>
+    /// Invoked on the toast's first render with the toast instance. The toast stays open (launched with
+    /// <c>hideDelay: -1</c>) until the callback completes, after which it closes itself.
+    /// </summary>
     [Parameter] public Func<UploadToast, Task> Callback { get; set; }
 
     private string File;
@@ -42,6 +46,14 @@
         return Task.CompletedTask;
     }
 
+    /// <summary>
+    /// Updates the file name and transfer progress shown by the toast, then re-renders it. Called by
+    /// <see cref="FileDropzone"/> while its <c>UploadCallback</c> reads the file stream.
+    /// </summary>
+    /// <param name="file">Name of the file currently being transferred.</param>
+    /// <param name="position">Number of bytes transferred so far.</param>
+    /// <param name="length">Total size of the file in bytes.</param>
+    /// <returns>A task that completes once the toast has re-rendered.</returns>
     public async Task UpdateAsync(string file, long position, long length)
     {
         File = file;

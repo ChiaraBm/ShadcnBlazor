@@ -11,7 +11,17 @@
 
 @code
 {
+    /// <summary>
+    /// The content of the field: typically a <see cref="FieldLabel"/>, an input component and
+    /// optionally a <see cref="FieldDescription"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Layout orientation of the field and its children. Sets the <c>data-orientation</c>
+    /// attribute on the rendered <c>div</c>. See <see cref="FieldOrientation"/> for the available
+    /// orientations.
+    /// </summary>
     [Parameter] public FieldOrientation Orientation { get; set; } = FieldOrientation.Vertical;
 
     private string? Classes;

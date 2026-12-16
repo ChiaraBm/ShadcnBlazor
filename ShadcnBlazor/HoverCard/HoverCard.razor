@@ -4,11 +4,32 @@
 
 @code
 {
+    /// <summary>
+    /// The root content of the card, normally one <see cref="HoverCardTrigger"/> and one
+    /// <see cref="HoverCardContent"/>. Cascades the card state so the trigger can open it and the
+    /// content can keep it open while hovered.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Whether the card is open on the first render.
+    /// </summary>
     [Parameter] public bool DefaultOpen { get; set; } = false;
+
+    /// <summary>
+    /// Delay in milliseconds after the pointer enters before the card opens. Defaults to <c>300</c>.
+    /// </summary>
     [Parameter] public int OpenDelay { get; set; } = 300;
+
+    /// <summary>
+    /// Delay in milliseconds after the pointer has left both the trigger and the content before the
+    /// card closes. Defaults to <c>700</c>.
+    /// </summary>
     [Parameter] public int CloseDelay { get; set; } = 700;
 
+    /// <summary>
+    /// Whether the card is currently open.
+    /// </summary>
     public bool IsOpen { get; private set; } = false;
     internal bool ShouldRenderContent { get; private set; }
     
@@ -26,6 +47,12 @@
         CloseDebouncer = new(TimeSpan.FromMilliseconds(CloseDelay));
     }
 
+    /// <summary>
+    /// Opens the card and renders its content.
+    /// </summary>
+    /// <returns>
+    /// A task that completes when the component has re-rendered in the open state.
+    /// </returns>
     public async Task OpenAsync()
     {
         IsOpen = true;
@@ -34,6 +61,12 @@
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Closes the card. The content is unmounted shortly after, so the closing animation can play.
+    /// </summary>
+    /// <returns>
+    /// A task that completes when the component has re-rendered and the content has been unmounted.
+    /// </returns>
     public async Task CloseAsync()
     {
         IsOpen = false;

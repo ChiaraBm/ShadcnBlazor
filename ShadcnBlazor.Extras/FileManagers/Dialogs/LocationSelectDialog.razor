@@ -156,12 +156,35 @@
 
 @code
 {
+    /// <summary>
+    /// The initial folder to display. <c>null</c> starts at <c>/</c>.
+    /// </summary>
     [Parameter] public string? DefaultPath { get; set; }
+
+    /// <summary>
+    /// The dialog title.
+    /// </summary>
     [Parameter] public string Title { get; set; }
+
+    /// <summary>
+    /// The dialog description.
+    /// </summary>
     [Parameter] public string Description { get; set; }
+
+    /// <summary>
+    /// Returns <c>false</c> for rows that should be dimmed and unclickable, for example the
+    /// original location of moved entries. Invoked with the current path and each entry.
+    /// </summary>
     [Parameter] public Func<string, FsEntry, bool>? Filter { get; set; }
+
+    /// <summary>
+    /// Invoked with the selected path when the user confirms. The dialog closes afterwards.
+    /// </summary>
     [Parameter] public Func<string, Task> OnSubmit { get; set; }
 
+    /// <summary>
+    /// The storage backend listing the folder contents.
+    /// </summary>
     [Parameter] public IFsAccess FsAccess { get; set; }
 
     private bool HasLoaded;

@@ -27,6 +27,12 @@
 
 @code
 {
+    /// <summary>
+    /// The cascading <c>EditContext</c> supplied by the enclosing <c>EditForm</c>. When present and
+    /// non-empty, renders a destructive <c>Alert</c> titled "Following issues were found:" listing
+    /// each message from <c>GetValidationMessages()</c>. Throws <c>InvalidOperationException</c>
+    /// if not provided.
+    /// </summary>
     [CascadingParameter] public EditContext? CurrentEditContext { get; set; }
 
     private EventHandler<ValidationStateChangedEventArgs> ValidationStateChangedHandler;
@@ -43,8 +49,7 @@
         {
             throw new InvalidOperationException(
                 $"{nameof(ValidationSummary)} requires a cascading parameter " +
-                $"of type {nameof(EditContext)}. For example, you can use {nameof(ValidationSummary)} inside " +
-                $"an {nameof(EditForm)}."
+                $"of type {nameof(EditContext)}"
             );
         }
 

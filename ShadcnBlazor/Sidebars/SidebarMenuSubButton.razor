@@ -1,12 +1,40 @@
 ﻿@inherits ShadcnBase
 
+@if (Slot != null)
+{
+    @Slot.Invoke(Attributes)
+}
+else
+{
+    <button type="button" @attributes="Attributes">
+        @ChildContent
+    </button>
+}
 
 
 @code
 {
+    /// <summary>
+    /// The rendered content of the component, typically the sub-item's label.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
-    [Parameter] public RenderFragment<Dictionary<string, object>>? Slot { get; set; }
+
+    /// <summary>
+    /// A render fragment that receives the button attributes as a <c>context</c> dictionary, so the
+    /// default button can be swapped for e.g. an <c>&lt;a href&gt;</c> element.
+    /// </summary>
+    [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
+
+    /// <summary>
+    /// Highlights the button in the active accent style, e.g. for the currently selected sub-item.
+    /// Also exposed to CSS through the <c>data-active</c> attribute.
+    /// </summary>
     [Parameter] public bool IsActive { get; set; }
+
+    /// <summary>
+    /// The text size of the button: <c>SidebarMenuSubButtonSize.Sm</c> or
+    /// <c>SidebarMenuSubButtonSize.Md</c> (default).
+    /// </summary>
     [Parameter] public SidebarMenuSubButtonSize Size { get; set; } = SidebarMenuSubButtonSize.Md;
 
     private Dictionary<string, object?> Attributes;

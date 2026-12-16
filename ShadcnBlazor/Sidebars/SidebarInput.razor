@@ -15,7 +15,15 @@
 
 @code
 {
+    /// <summary>
+    /// Extra Tailwind classes merged into the input element. Declared directly on this component
+    /// because it derives from <c>InputBase&lt;string&gt;</c> instead of <c>ShadcnBase</c>.
+    /// </summary>
     [Parameter] public string? ClassName { get; set; }
+
+    /// <summary>
+    /// The DOM event the text input binds to, e.g. <c>onchange</c> (default) or <c>oninput</c>.
+    /// </summary>
     [Parameter] public string BindEvent { get; set; } = "onchange";
 
     private string? Classes;

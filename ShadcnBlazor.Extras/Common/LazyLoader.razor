@@ -21,7 +21,16 @@ else
 
 @code
 {
+    /// <summary>
+    /// The content rendered once loading has completed.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The async delegate invoked on first render (and by <see cref="ReloadAsync"/>) to fetch the data
+    /// displayed by <see cref="ChildContent"/>. It receives the <c>LazyLoader</c> instance so the callback
+    /// can call <see cref="SetTextAsync"/> while loading.
+    /// </summary>
     [Parameter] public Func<LazyLoader, Task> Load { get; set; }
     
     private bool IsLoading = true;
@@ -41,12 +50,23 @@ else
         await LoadAsync();
     }
 
+    /// <summary>
+    /// Displays <c>text</c> under the spinner until loading finishes. Typically called from inside
+    /// <see cref="Load"/> to surface a progress message.
+    /// </summary>
+    /// <param name="text">The progress message to display under the spinner.</param>
+    /// <returns>A task that completes when the component has re-rendered with the new text.</returns>
     public async Task SetTextAsync(string text)
     {
         Text = text;
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Re-runs <see cref="Load"/>, replacing the child content with the spinner until the delegate
+    /// completes. This is a no-op while a load is already in progress.
+    /// </summary>
+    /// <returns>A task that completes when the load has finished.</returns>
     public async Task ReloadAsync()
     {
         // Prevent reload before the previous reload is done

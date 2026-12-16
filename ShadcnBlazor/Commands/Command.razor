@@ -8,10 +8,27 @@
 
 @code
 {
+    /// <summary>
+    /// The inner content of the palette, typically a <see cref="CommandInput"/> and a
+    /// <see cref="CommandList"/> containing groups and items.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Invoked when a <see cref="CommandItem"/> is clicked; the clicked item is passed to the callback.
+    /// <see cref="CommandDialog"/> wires this internally to close the dialog.
+    /// </summary>
     [Parameter] public EventCallback<CommandItem> OnItemClicked { get; set; }
 
+    /// <summary>
+    /// Indicates whether a search is currently active (a non-empty search term has been entered).
+    /// </summary>
     public bool IsSearching { get; private set; }
+
+    /// <summary>
+    /// Indicates whether no items are visible under the current search. Used by
+    /// <see cref="CommandEmpty"/> to decide when its fallback content is shown.
+    /// </summary>
     public bool IsEmpty { get; private set; }
     
     private readonly List<CommandItem> Items = new();
@@ -35,6 +52,12 @@
         await UpdateAsync(string.Empty);
     }
 
+    /// <summary>
+    /// Updates the filtering of the registered items and groups using the search term of the given
+    /// change event.
+    /// </summary>
+    /// <param name="eventArgs">The input change event carrying the current search term.</param>
+    /// <returns>A task that completes when the filtering and re-render have finished.</returns>
     public async Task UpdateFilteredItemsAsync(ChangeEventArgs eventArgs)
         => await UpdateAsync(eventArgs.Value?.ToString() ?? "");
 

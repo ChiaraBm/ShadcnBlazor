@@ -19,8 +19,22 @@
 
 @code
 {
+    /// <summary>
+    /// The current checked/unchecked state of the checkbox. When <c>true</c>, the box renders a
+    /// checkmark and <c>data-state="checked"</c>.
+    /// </summary>
     [Parameter] public bool Value { get; set; }
+
+    /// <summary>
+    /// Invoked with the new state every time the checkbox is toggled. Pair it with <c>@bind-Value</c>
+    /// or supply a <c>ValueChanged="handler"</c> callback.
+    /// </summary>
     [Parameter] public EventCallback<bool> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Optional one-time seed value copied into <see cref="Value"/> when the component is initialized.
+    /// Subsequent changes are driven by interaction, not by re-setting this parameter.
+    /// </summary>
     [Parameter] public bool? DefaultValue { get; set; }
 
     private string? Classes;

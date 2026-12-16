@@ -6,10 +6,20 @@
 
 @code
 {
+    /// <summary>
+    /// The top-level <c>Menubar</c> this menu belongs to.
+    /// </summary>
     [CascadingParameter] public Menubar Menubar { get; set; }
     
+    /// <summary>
+    /// Normally one <see cref="MenubarTrigger"/> and one <see cref="MenubarContent"/>. Represents a single
+    /// top-level menu and manages its open/focus state.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// Whether this menu is currently open.
+    /// </summary>
     public bool IsOpen => Menubar.IsOpen && isOpen;
     internal bool ShouldRenderContent => Menubar.ShouldRenderContent && shouldRenderContent;
 
@@ -20,6 +30,10 @@
 
     private IMenubarItem? FocusedItem;
 
+    /// <summary>
+    /// Opens this menu, letting the bar close any other menu that was open.
+    /// </summary>
+    /// <returns>A task that completes when the menu has been opened.</returns>
     public async Task OpenAsync()
     {
         await Menubar.OnOpenAsync(this);
@@ -30,6 +44,10 @@
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Closes this menu; its content stays mounted briefly before being unmounted.
+    /// </summary>
+    /// <returns>A task that completes when the menu has been closed.</returns>
     public async Task CloseAsync()
     {
         isOpen = false;
@@ -43,6 +61,11 @@
         });
     }
 
+    /// <summary>
+    /// Moves focus to the given item inside this menu, unfocusing the previously focused item.
+    /// </summary>
+    /// <param name="item">The item that receives focus.</param>
+    /// <returns>A task that completes when focus has moved.</returns>
     public async Task ChangeFocusAsync(IMenubarItem item)
     {
         if (FocusedItem != null && FocusedItem != item)
@@ -51,6 +74,10 @@
         FocusedItem = item;
     }
 
+    /// <summary>
+    /// Closes this menu and the entire bar.
+    /// </summary>
+    /// <returns>A task that completes when the menu bar has been closed.</returns>
     public async Task CloseMenuAsync()
     {
         await CloseAsync();

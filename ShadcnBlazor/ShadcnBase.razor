@@ -4,8 +4,17 @@
 
 @code
 {
+    /// <summary>
+    /// Extra Tailwind classes merged into the component's root element through <see cref="Cn"/>.
+    /// Inherited by every ShadcnBlazor component.
+    /// </summary>
     [Parameter] public string ClassName { get; set; }
 
+    /// <summary>
+    /// Catch-all for attributes that do not match a declared parameter. They are applied to the
+    /// component's element — the root element for most components, but an inner element for a few
+    /// (e.g. <c>Slider</c>, <c>InputTags</c>). Inherited by every ShadcnBlazor component.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public Dictionary<string, object>? Props { get; set; }
 

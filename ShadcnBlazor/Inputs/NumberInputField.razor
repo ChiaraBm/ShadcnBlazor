@@ -18,9 +18,19 @@
 
 @code
 {
+    /// <summary>
+    /// Extra CSS classes merged into the base input styling via tailwind-merge.
+    /// </summary>
     [Parameter] public string? ClassName { get; set; }
+
+    /// <summary>
+    /// DOM event that triggers the <c>Value</c> change. Defaults to <c>onchange</c>; use <c>oninput</c> to update on every keystroke.
+    /// </summary>
     [Parameter] public string BindEvent { get; set; } = "onchange";
 
+    /// <summary>
+    /// Validation message used when the entered text cannot be parsed into <c>TValue</c>. <c>{0}</c> is replaced by the <c>DisplayName</c> or the field name.
+    /// </summary>
     [Parameter] public string ParsingErrorMessage { get; set; } = "The {0} field must be a number.";
 
     private string? Classes;

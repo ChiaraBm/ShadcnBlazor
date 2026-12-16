@@ -11,8 +11,15 @@
 
 @code
 {
+    /// <summary>
+    /// Cascaded from the parent <c>Command</c>; exposes its <c>IsEmpty</c> state so the empty
+    /// content is hidden while items match the search.
+    /// </summary>
     [CascadingParameter] public Command Command { get; set; }
     
+    /// <summary>
+    /// The content shown when no items match the search.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

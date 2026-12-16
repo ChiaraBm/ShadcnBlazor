@@ -2,6 +2,11 @@
 
 @code
 {
+    /// <summary>
+    /// The <see cref="ToastModel"/> holding <c>ComponentType</c>, <c>Attributes</c> and <c>IsOpen</c>.
+    /// Inherited by every toast design; the launcher sets it on each toast and <c>CloseAsync</c>
+    /// forwards it to <c>ToastService.CloseAsync</c>.
+    /// </summary>
     [Parameter] public ToastModel Model { get; set; }
 
     protected async Task CloseAsync()

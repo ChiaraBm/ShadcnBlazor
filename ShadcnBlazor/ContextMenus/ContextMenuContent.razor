@@ -27,8 +27,17 @@
 
 @code
 {
+    /// <summary>
+    /// The root menu cascaded by the parent <c>ContextMenu</c> component. Drives when this content
+    /// is rendered, where it is positioned and whether it is open.
+    /// </summary>
     [CascadingParameter] public ContextMenu ContextMenu { get; set; }
 
+    /// <summary>
+    /// The menu items: items, labels, separators, checkbox/radio items and submenus. Rendered in the
+    /// <c>ContextMenu</c> portal at the click coordinates, with a full-viewport backdrop that closes
+    /// the menu on click.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private ElementReference PositionElement;

@@ -9,7 +9,17 @@
 
 @code
 {
+    /// <summary>
+    /// The media content — typically an icon when <see cref="Variant"/> is
+    /// <see cref="EmptyMediaVariant.Icon"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The visual variant of the media element. <see cref="EmptyMediaVariant.Default"/> renders a
+    /// transparent, size-agnostic container; <see cref="EmptyMediaVariant.Icon"/> renders a muted
+    /// rounded <c>size-10</c> square that sizes any nested <c>svg</c> element to <c>size-6</c>.
+    /// </summary>
     [Parameter] public EmptyMediaVariant Variant { get; set; } = EmptyMediaVariant.Default;
 
     private string? Classes;

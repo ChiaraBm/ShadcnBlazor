@@ -2,8 +2,17 @@
 
 @code
 {
+    /// <summary>
+    /// The core <c>Dialog</c> cascaded to the dialog content by <c>DialogLauncher</c>. The component
+    /// closes itself by calling <c>CloseAsync</c> on this dialog.
+    /// </summary>
     [CascadingParameter] public Dialog Dialog { get; set; }
     
+    /// <summary>
+    /// The dialog model set up by <c>DialogLauncher</c> for this component. It holds the launched
+    /// <c>ComponentType</c>, the rendered core <c>Dialog</c>, and the dialog settings
+    /// (<c>ClassName</c>, <c>ShowCloseButton</c>, <c>CloseOnBackdropClick</c>).
+    /// </summary>
     [Parameter] public DialogModel Model { get; set; }
     
     protected async Task CloseAsync()

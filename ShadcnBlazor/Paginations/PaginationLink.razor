@@ -14,7 +14,20 @@
 
 @code
 {
+    /// <summary>
+    /// Content rendered inside the link: the page number, a label, or icons.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Marks the link as the current page. Renders it with the <c>Outline</c> button variant and
+    /// sets <c>aria-current="page"</c>. Defaults to <c>false</c>.
+    /// </summary>
     [Parameter] public bool IsActive { get; set; }
+
+    /// <summary>
+    /// Size of the underlying <c>Button</c>: <c>Sm</c>, <c>Default</c>, <c>Lg</c>, <c>IconSm</c>,
+    /// <c>Icon</c>, or <c>IconLg</c>. Defaults to <c>ButtonSize.Icon</c>.
+    /// </summary>
     [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Icon;
 }

@@ -14,8 +14,22 @@
 
 @code
 {
+    /// <summary>
+    /// The initial title text. The rendered title is held internally and can be changed later via
+    /// <see cref="UpdateAsync"/>.
+    /// </summary>
     [Parameter] public string Title { get; set; }
+
+    /// <summary>
+    /// The initial body text; the rendered description can be changed later via <see cref="UpdateAsync"/>.
+    /// </summary>
     [Parameter] public string Description { get; set; }
+
+    /// <summary>
+    /// A callback invoked with the toast instance on the first render, allowing you to call
+    /// <see cref="UpdateAsync"/> to change the title and description while work is in progress.
+    /// The toast closes itself once the callback completes.
+    /// </summary>
     [Parameter] public Func<ProgressToast, Task> Callback { get; set; }
 
     private string InternalTitle;
@@ -36,6 +50,13 @@
         await CloseAsync();
     }
 
+    /// <summary>
+    /// Updates the rendered title and description and re-renders the toast. Intended to be called
+    /// from <see cref="Callback"/> while the progress toast is displayed.
+    /// </summary>
+    /// <param name="title">The new title text.</param>
+    /// <param name="description">The new body text.</param>
+    /// <returns>A task that completes once the toast has been re-rendered.</returns>
     public async Task UpdateAsync(string title, string description)
     {
         InternalTitle = title;

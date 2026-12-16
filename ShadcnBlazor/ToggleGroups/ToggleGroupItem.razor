@@ -16,12 +16,39 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <see cref="ToggleGroup"/> received through the fixed cascading value provided
+    /// by the group's <c>ChildContent</c> wrapper. Supplies the shared look-and-feel
+    /// (<c>Variant</c>, <c>Size</c>, <c>Spacing</c>) and the selection state (<c>Values</c>).
+    /// </summary>
     [CascadingParameter] public ToggleGroup ToggleGroup { get; set; }
-    
+
+    /// <summary>
+    /// The button label — text and/or an icon — rendered inside the <c>button</c> element.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Disables this item. A disabled item ignores clicks and is rendered with reduced opacity
+    /// and no pointer events.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// The value this item represents. The item is pressed (<c>data-state="on"</c>) when the
+    /// group's <c>Values</c> list contains this value; clicking it toggles the value through
+    /// the parent group.
+    /// </summary>
     [Parameter] public string Value { get; set; }
+
+    /// <summary>
+    /// Optional per-item variant override. Falls back to the group's <c>Variant</c> when null.
+    /// </summary>
     [Parameter] public ToggleVariant? Variant { get; set; }
+
+    /// <summary>
+    /// Optional per-item size override. Falls back to the group's <c>Size</c> when null.
+    /// </summary>
     [Parameter] public ToggleSize? Size { get; set; }
 
     private string? Classes;

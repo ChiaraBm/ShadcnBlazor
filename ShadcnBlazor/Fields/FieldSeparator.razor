@@ -20,6 +20,10 @@
 
 @code
 {
+    /// <summary>
+    /// Optional separator text (e.g. "or"); when omitted, the separator renders a bare
+    /// <see cref="Separator"/> line.
+    /// </summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     private string? Classes;

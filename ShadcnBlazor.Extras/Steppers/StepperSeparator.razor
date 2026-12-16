@@ -15,7 +15,16 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Stepper</c> instance, cascaded by the surrounding stepper. Its orientation and
+    /// the step's state determine the separator's layout and color.
+    /// </summary>
     [CascadingParameter] public Stepper Stepper { get; set; }
+
+    /// <summary>
+    /// The <c>StepperItem</c> this separator belongs to, cascaded by the enclosing step. The
+    /// separator is omitted entirely for the last step.
+    /// </summary>
     [CascadingParameter] public StepperItem Item { get; set; }
 
     private string? Classes;

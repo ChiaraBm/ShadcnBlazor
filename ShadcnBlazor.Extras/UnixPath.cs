@@ -102,7 +102,7 @@ internal static class UnixPath
     /// </summary>
     /// <param name="path">Regular path to process</param>
     /// <param name="basePath">Base aka. root path</param>
-    /// <returns>Full path of the <see cref="path"/></returns>
+    /// <returns>Full path of the <c>path</c></returns>
     internal static string GetFullPath(string path, string basePath = "/")
     {
         if (IsPathRooted(path))

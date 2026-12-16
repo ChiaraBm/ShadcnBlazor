@@ -10,6 +10,10 @@
 
 @code
 {
+    /// <summary>
+    /// The rendered content of the component, typically a <c>SidebarGroupLabel</c>, a
+    /// <c>SidebarGroupAction</c> and a <c>SidebarGroupContent</c> holding a <c>SidebarMenu</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

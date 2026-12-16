@@ -8,6 +8,12 @@
 
 @code
 {
+    /// <summary>
+    /// The header's content. Wrap <see cref="CardTitle"/>, <see cref="CardDescription"/>, and any
+    /// <see cref="CardAction"/> inside. A <see cref="CardAction"/> inside switches the header to a
+    /// two-column grid that pins the action to the top-right while the title and description stack
+    /// in the left column.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     private string? Classes;

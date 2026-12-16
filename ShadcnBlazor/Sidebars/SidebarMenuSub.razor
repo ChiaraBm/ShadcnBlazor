@@ -10,6 +10,10 @@
 
 @code
 {
+    /// <summary>
+    /// The rendered content of the component, a list of <c>SidebarMenuSubItem</c> elements.
+    /// Hidden when the sidebar is collapsed to icons.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

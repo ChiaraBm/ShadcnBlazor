@@ -28,9 +28,29 @@ else
 
 @code
 {
+    /// <summary>
+    /// The content rendered inside the <c>Button</c> while the button is not working.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Size of the button when not working (and when working with text set). Valid values:
+    /// <c>ButtonSize.Sm</c>, <c>ButtonSize.Default</c>, <c>ButtonSize.Lg</c>, <c>ButtonSize.IconSm</c>,
+    /// <c>ButtonSize.Icon</c>, <c>ButtonSize.IconLg</c>.
+    /// </summary>
     [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Default;
+
+    /// <summary>
+    /// Variant of the button. Valid values: <c>ButtonVariant.Default</c>, <c>ButtonVariant.Outline</c>,
+    /// <c>ButtonVariant.Destructive</c>, <c>ButtonVariant.Secondary</c>, <c>ButtonVariant.Ghost</c>,
+    /// <c>ButtonVariant.Link</c>.
+    /// </summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
+
+    /// <summary>
+    /// Invoked when the button is clicked. While it runs, the button is disabled and shows a
+    /// <c>Spinner</c> (icon-sized when no text, otherwise spinner plus <c>Text</c>).
+    /// </summary>
     [Parameter] public EventCallback<WButton> OnClick { get; set; }
 
     private bool IsWorking;
@@ -48,6 +68,13 @@ else
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Sets the text displayed next to the spinner while the button is working. Typically called from
+    /// inside <see cref="OnClick"/>; when set, the working state renders at <c>Size</c> with the spinner
+    /// plus the text instead of collapsing to an icon-sized spinner button.
+    /// </summary>
+    /// <param name="text">The text to display next to the spinner, e.g. <c>"Saving…"</c>.</param>
+    /// <returns>A task that completes when the component has re-rendered with the new text.</returns>
     public async Task SetTextAsync(string text)
     {
         Text = text;

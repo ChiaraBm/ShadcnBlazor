@@ -15,9 +15,25 @@
 
 @code
 {
+    /// <summary>
+    /// The inner content: place the <see cref="CarouselPrevious"/>, <see cref="CarouselContent"/> and
+    /// <see cref="CarouselNext"/> components inside. The content is rendered inside a region element
+    /// (<c>role="region"</c>, <c>aria-roledescription="carousel"</c>, <c>data-slot="carousel"</c>)
+    /// wrapped in an <c>overflow-hidden</c> container.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// The index of the slide currently shown. Moved by <see cref="NavigateAsync"/> and clamped between
+    /// <c>0</c> and <c>NextItemIndex - 1</c>. Read by <see cref="CarouselContent"/> to translate the
+    /// slide track.
+    /// </summary>
     public int CurrentIndex { get; private set; }
+
+    /// <summary>
+    /// The total number of registered slides. Incremented by each <see cref="CarouselItem"/> when it
+    /// initializes, and used as the upper bound when navigating.
+    /// </summary>
     public int NextItemIndex { get; private set; }
 
     private string? Classes;
@@ -27,6 +43,12 @@
         Classes = Cn("relative", ClassName);
     }
 
+    /// <summary>
+    /// Moves the current index by the given difference and re-renders the carousel. The resulting index
+    /// is clamped between <c>0</c> and <c>NextItemIndex - 1</c>.
+    /// </summary>
+    /// <param name="diff">The number of slides to move; positive to go forward, negative to go backward.</param>
+    /// <returns>A task that completes once the carousel has been re-rendered.</returns>
     public async Task NavigateAsync(int diff)
     {
         CurrentIndex += diff;

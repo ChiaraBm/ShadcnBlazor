@@ -9,7 +9,17 @@
 
 @code
 {
+    /// <summary>
+    /// The inner content of the row: typically a <see cref="MessageAvatar"/>, a
+    /// <see cref="MessageContent"/>, and optionally a <see cref="MessageHeader"/> or
+    /// <see cref="MessageFooter"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Alignment of the row within its container. <see cref="MessageAlign.End"/> flips the whole
+    /// row so the avatar moves to the right side. Defaults to <see cref="MessageAlign.Start"/>.
+    /// </summary>
     [Parameter] public MessageAlign Align { get; set; } = MessageAlign.Start;
 
     private string? Classes;

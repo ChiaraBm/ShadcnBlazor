@@ -4,7 +4,15 @@
 
 @code
 {
+    /// <summary>
+    /// The parent popover cascaded by the <c>Popover</c> component. The content is positioned around the element
+    /// wrapped by this anchor instead of around the trigger.
+    /// </summary>
     [CascadingParameter(Name = "Popover")] public Popover Popover { get; set; }
+
+    /// <summary>
+    /// The element that <see cref="PopoverContent"/> is positioned around instead of the trigger.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     internal ElementReference AnchorReference { get; private set; }

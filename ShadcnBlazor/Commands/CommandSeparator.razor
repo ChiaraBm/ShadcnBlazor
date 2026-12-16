@@ -10,6 +10,9 @@
 
 @code
 {
+    /// <summary>
+    /// Cascaded from the parent <c>Command</c>; the separator is hidden while a search is active.
+    /// </summary>
     [CascadingParameter] public Command Command { get; set; }
 
     private string? Classes;

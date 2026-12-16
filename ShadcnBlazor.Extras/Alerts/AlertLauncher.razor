@@ -31,6 +31,21 @@
         );
     }
 
+    /// <summary>
+    /// Stacks an alert of the given design above the launcher. The <c>callback</c> can set additional
+    /// parameters through the attribute dictionary, which already contains the <c>Model</c> entry used
+    /// by the design's dismiss button. When <c>hideDelay</c> is set to a number of milliseconds, the
+    /// alert closes itself after that delay; <c>-1</c> keeps it open until dismissed.
+    /// </summary>
+    /// <typeparam name="T">The alert design to launch, a type inheriting from <c>AlertBase</c>.</typeparam>
+    /// <param name="callback">
+    /// Optional callback invoked with the attribute dictionary used to configure the design component.
+    /// </param>
+    /// <param name="hideDelay">
+    /// Number of milliseconds after which the alert closes itself, or <c>-1</c> to keep it open until
+    /// dismissed. Defaults to <c>-1</c>.
+    /// </param>
+    /// <returns>The created <c>AlertModel</c>, which can be closed later via <see cref="CloseAsync"/>.</returns>
     public async Task<AlertModel> LaunchAsync<T>(Action<Dictionary<string, object?>>? callback = null, int hideDelay = -1) where T : AlertBase
     {
         var model = new AlertModel()
@@ -60,6 +75,11 @@
         return model;
     }
 
+    /// <summary>
+    /// Removes the given alert from the stack rendered above the launcher.
+    /// </summary>
+    /// <param name="model">The alert model returned when the alert was launched.</param>
+    /// <returns>A task that completes once the alert has been removed and the UI updated.</returns>
     public async Task CloseAsync(AlertModel model)
     {
         Alerts.Remove(model);

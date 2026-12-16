@@ -19,8 +19,21 @@
 
 @code
 {
+    /// <summary>
+    /// The parent dialog cascaded by the surrounding <see cref="AlertDialog"/> component. Used to
+    /// reflect the open state and dismiss the dialog.
+    /// </summary>
     [CascadingParameter] public AlertDialog Parent { get; set; }
+
+    /// <summary>
+    /// The dialog body, rendered inside a portal (section <c>PortalNames.AlertDialog</c>) together
+    /// with <see cref="AlertDialogOverlay"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When <c>true</c>, clicking the overlay backdrop calls <see cref="AlertDialog.CloseAsync"/>.
+    /// </summary>
     [Parameter] public bool CloseOnBackdropClick { get; set; }
 
     private string? Classes;

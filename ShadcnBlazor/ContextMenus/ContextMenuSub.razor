@@ -7,9 +7,22 @@
 
 @code
 {
+    /// <summary>
+    /// The parent menu cascaded by the surrounding <c>ContextMenu</c> component. Used to track focus
+    /// and to close the whole menu.
+    /// </summary>
     [CascadingParameter] public IContextMenuParent Parent { get; set; }
+
+    /// <summary>
+    /// Normally one <see cref="ContextMenuSubTrigger"/> and one <see cref="ContextMenuSubContent"/>.
+    /// The submenu opens on hover or focus of the trigger.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// Whether the submenu is open. True while the parent menu is open and this submenu holds the
+    /// focus.
+    /// </summary>
     public bool IsOpen => Parent.IsOpen && IsFocused;
     internal bool ShouldRenderContent { get; set; }
     
@@ -18,6 +31,11 @@
     private bool IsFocused;
     private IContextMenuItem? FocusedItem;
     
+    /// <summary>
+    /// Takes the focus of the parent menu and renders the submenu content. Called when the trigger
+    /// gains focus or is hovered.
+    /// </summary>
+    /// <returns>A task that completes once the submenu content is rendered.</returns>
     public async Task OnFocusAsync()
     {
         await Parent.ChangeFocusAsync(this);
@@ -28,6 +46,12 @@
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Moves the focus tracking inside the submenu to the given item, unfocusing the previously
+    /// focused one.
+    /// </summary>
+    /// <param name="item">The item that gains focus.</param>
+    /// <returns>A task that completes once the previous item has been unfocused.</returns>
     public async Task ChangeFocusAsync(IContextMenuItem item)
     {
         if (FocusedItem != null && FocusedItem != item)
@@ -36,8 +60,17 @@
         FocusedItem = item;
     }
 
+    /// <summary>
+    /// Closes the menu by delegating to the parent menu. Part of <see cref="IContextMenuParent"/>.
+    /// </summary>
+    /// <returns>A task that completes once the menu is closed.</returns>
     public Task CloseMenuAsync() => Parent.CloseMenuAsync();
     
+    /// <summary>
+    /// Called when the submenu loses focus. Hides the submenu; the content stays rendered briefly so
+    /// the closing animation can play before it is removed from the tree.
+    /// </summary>
+    /// <returns>A task that completes once the submenu content is removed.</returns>
     public async Task OnUnfocusAsync()
     {
         IsFocused = false;

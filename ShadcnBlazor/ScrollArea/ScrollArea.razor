@@ -40,9 +40,30 @@
 
 @code
 {
+    /// <summary>
+    /// The scrollable inner content rendered inside the <c>overflow: scroll</c> viewport.
+    /// </summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// When the scrollbar is shown: <see cref="ScrollAreaType.Auto"/> (only when the content
+    /// overflows), <see cref="ScrollAreaType.Always"/> (always visible),
+    /// <see cref="ScrollAreaType.Hover"/> (visible while the pointer is over the area) or
+    /// <see cref="ScrollAreaType.Scroll"/> (visible only while scrolling, then hidden after
+    /// <see cref="ScrollHideDelay"/> milliseconds).
+    /// </summary>
     [Parameter] public ScrollAreaType? Type { get; set; } = ScrollAreaType.Hover;
+
+    /// <summary>
+    /// Layout direction for the scrollbar placement: <see cref="ScrollAreaDirection.Ltr"/> or
+    /// <see cref="ScrollAreaDirection.Rtl"/>, flipping the layout for right-to-left content.
+    /// </summary>
     [Parameter] public ScrollAreaDirection? Direction { get; set; } = ScrollAreaDirection.Ltr;
+
+    /// <summary>
+    /// Delay in milliseconds before the scrollbar fades out, used by both the hover and scroll
+    /// visibility modes.
+    /// </summary>
     [Parameter] public int ScrollHideDelay { get; set; } = 600;
 
     internal ScrollBar? ScrollBar = null;

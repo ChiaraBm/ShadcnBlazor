@@ -6,8 +6,16 @@
 
 @code
 {
+    /// <summary>
+    /// The parent carousel cascaded by the <c>Carousel</c> component. The slide uses it to increment
+    /// the carousel's item count when it initializes.
+    /// </summary>
     [CascadingParameter] public Carousel Carousel { get; set; }
 
+    /// <summary>
+    /// The content of a single slide, rendered in a <c>w-full shrink-0 pl-4</c> block. Each item
+    /// increments the carousel's item count when it initializes.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

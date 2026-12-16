@@ -10,7 +10,16 @@
 
 @code
 {
+    /// <summary>
+    /// Legend text for a <see cref="FieldSet"/>, rendered as a <c>&lt;legend&gt;</c> with
+    /// <c>data-slot="field-legend"</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Legend variant. Sets the <c>data-variant</c> attribute on the rendered
+    /// <c>&lt;legend&gt;</c>. See <see cref="FieldLegendVariant"/> for the available variants.
+    /// </summary>
     [Parameter] public FieldLegendVariant Variant { get; set; } = FieldLegendVariant.Legend;
 
     private string? Classes;

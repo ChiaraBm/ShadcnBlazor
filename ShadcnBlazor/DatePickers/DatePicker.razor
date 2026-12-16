@@ -35,14 +35,38 @@
 
 @code
 {
+    /// <summary>
+    /// Month to show on first load. Passed through to the inner <see cref="Calendar"/>, which jumps to
+    /// the first day of that month. When unset, the calendar shows the current month.
+    /// </summary>
     [Parameter] public DateOnly? StartDate { get; set; }
+
+    /// <summary>
+    /// Earliest selectable day, forwarded to the <see cref="Calendar"/>. Days before it render disabled.
+    /// </summary>
     [Parameter] public DateOnly ViewStart { get; set; }
+
+    /// <summary>
+    /// Latest selectable day, forwarded to the <see cref="Calendar"/>. Days after it render disabled.
+    /// </summary>
     [Parameter] public DateOnly ViewEnd { get; set; }
 
     private CalendarEntry[] Entries;
     
+    /// <summary>
+    /// Currently selected date. Supports two-way binding via <c>@bind-Value</c>. The trigger button
+    /// renders its short date string, or <c>Select date</c> when the value is the default.
+    /// </summary>
     [Parameter] public DateOnly Value { get; set; }
+
+    /// <summary>
+    /// Fired with the chosen date when a day is clicked. The popover closes after the callback.
+    /// </summary>
     [Parameter] public EventCallback<DateOnly> ValueChanged { get; set; }
+
+    /// <summary>
+    /// Initial value applied to <see cref="Value"/> on init, used when <see cref="Value"/> is not bound.
+    /// </summary>
     [Parameter] public DateOnly DefaultValue { get; set; }
 
     private Popover Popover;

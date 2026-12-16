@@ -16,7 +16,14 @@
 
 @code
 {
+    /// <summary>
+    /// Extra CSS classes merged into the group textarea styling via tailwind-merge.
+    /// </summary>
     [Parameter] public string? ClassName { get; set; }
+
+    /// <summary>
+    /// DOM event that triggers the <c>Value</c> change. Defaults to <c>onchange</c>; use <c>oninput</c> to update on every keystroke.
+    /// </summary>
     [Parameter] public string BindEvent { get; set; } = "onchange";
 
     private string? Classes;

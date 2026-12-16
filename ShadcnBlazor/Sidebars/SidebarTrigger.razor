@@ -15,6 +15,10 @@
 
 @code
 {
+    /// <summary>
+    /// The sidebar provider cascaded from the enclosing <c>SidebarProvider</c>. Clicking the trigger
+    /// invokes its <c>ToggleSidebarAsync</c> method.
+    /// </summary>
     [CascadingParameter] public SidebarProvider SidebarProvider { get; set; }
     
     private string? Classes;

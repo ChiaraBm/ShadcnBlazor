@@ -4,11 +4,30 @@
 
 @code
 {
+    /// <summary>
+    /// The <see cref="DrawerTrigger"/>, <see cref="DrawerContent"/>, and other parts composed inside
+    /// the drawer. The drawer instance is cascaded to all children.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// When <c>true</c>, the drawer is opened automatically on first render.
+    /// </summary>
     [Parameter] public bool DefaultOpen { get; set; }
+
+    /// <summary>
+    /// Invoked with the new <see cref="IsOpen"/> value whenever the drawer opens or closes.
+    /// </summary>
     [Parameter] public EventCallback OnOpenChanged { get; set; }
+
+    /// <summary>
+    /// Which screen edge the drawer slides in from. Defaults to <see cref="DrawerDirection.Bottom"/>.
+    /// </summary>
     [Parameter] public DrawerDirection Direction { get; set; } = DrawerDirection.Bottom;
     
+    /// <summary>
+    /// Whether the drawer is currently open.
+    /// </summary>
     public bool IsOpen { get; private set; }
     internal bool ShouldRenderContent { get; private set; }
 
@@ -18,6 +37,9 @@
         ShouldRenderContent = DefaultOpen;
     }
 
+    /// <summary>
+    /// Opens the drawer and invokes <see cref="OnOpenChanged"/> with the new <see cref="IsOpen"/> value.
+    /// </summary>
     public async Task OpenAsync()
     {
         IsOpen = true;
@@ -28,6 +50,9 @@
         await OnOpenChanged.InvokeAsync(IsOpen);
     }
 
+    /// <summary>
+    /// Closes the drawer and invokes <see cref="OnOpenChanged"/> with the new <see cref="IsOpen"/> value.
+    /// </summary>
     public async Task CloseAsync()
     {
         IsOpen = false;

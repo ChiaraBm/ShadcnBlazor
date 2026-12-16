@@ -14,7 +14,16 @@
 
 @code
 {
+    /// <summary>
+    /// The owning <c>Collapsible</c> instance supplied through the cascading parameter chain. Assigned
+    /// automatically by the parent collapsible; not authored directly. Used to determine whether the
+    /// content is rendered and to expose <c>data-state</c>.
+    /// </summary>
     [CascadingParameter] public Collapsible Collapsible { get; set; }
+
+    /// <summary>
+    /// The content of the panel. Rendered only while the panel is open, and hidden otherwise.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private string? Classes;

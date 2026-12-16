@@ -10,11 +10,33 @@
 
 @code
 {
+    /// <summary>
+    /// The child components rendered inside the collapsible, typically a <see cref="CollapsibleTrigger"/>
+    /// and a <see cref="CollapsibleContent"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Invoked after each toggle with the new open state of the panel.
+    /// </summary>
     [Parameter] public EventCallback<bool> OnOpenChange { get; set; }
+
+    /// <summary>
+    /// Whether the panel starts open. Read once during initialization into the open state exposed by
+    /// <see cref="IsOpen"/>.
+    /// </summary>
     [Parameter] public bool DefaultOpen { get; set; }
+
+    /// <summary>
+    /// Locks the trigger: while set, clicks are ignored and the <c>data-disabled</c> attribute is
+    /// exposed.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
 
+    /// <summary>
+    /// Whether the panel is currently open. Initialized from <see cref="DefaultOpen"/> and updated by
+    /// <see cref="ToggleAsync"/>.
+    /// </summary>
     public bool IsOpen { get; private set; }
     
     internal bool ShouldRenderContent { get; private set; }
@@ -31,6 +53,10 @@
         Classes = Cn(ClassName);
     }
 
+    /// <summary>
+    /// Toggles the open state of the panel and raises <see cref="OnOpenChange"/> with the new state.
+    /// Invoked by <see cref="CollapsibleTrigger"/> when the trigger is clicked.
+    /// </summary>
     public async Task ToggleAsync()
     {
         if (IsOpen)

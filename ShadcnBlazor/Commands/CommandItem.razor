@@ -21,14 +21,40 @@
 
 @code
 {
+    /// <summary>
+    /// Cascaded from the parent <c>Command</c>.
+    /// </summary>
     [CascadingParameter] public Command Command { get; set; }
+
+    /// <summary>
+    /// Cascaded from the enclosing <c>CommandGroup</c>.
+    /// </summary>
     [CascadingParameter] public CommandGroup CommandGroup { get; set; }
-    
+
+    /// <summary>
+    /// The content of the item (icon, label, shortcut).
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The searchable name of the item; typing in the input filters on this value.
+    /// </summary>
     [Parameter] public required string Name { get; set; }
+
+    /// <summary>
+    /// Makes the item non-interactive when <c>true</c>.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// Invoked when the item is clicked.
+    /// </summary>
     [Parameter] public EventCallback OnClicked { get; set; }
 
+    /// <summary>
+    /// Indicates whether the item is visible under the current search: <c>true</c> when no search
+    /// is active or when the item's <c>Name</c> contains the search term.
+    /// </summary>
     public bool IsVisible { get; private set; } = true;
 
     private string? Classes;

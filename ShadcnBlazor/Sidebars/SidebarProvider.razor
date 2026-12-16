@@ -13,13 +13,45 @@
 
 @code
 {
+    /// <summary>
+    /// The rendered content of the component: a <c>Sidebar</c> and a sibling <c>SidebarInset</c>
+    /// holding the page content. The provider cascades itself to its descendants.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Whether the sidebar is open on first render. Defaults to <c>true</c>.
+    /// </summary>
     [Parameter] public bool DefaultOpen { get; set; } = true;
+
+    /// <summary>
+    /// Invoked whenever the open state changes, receiving the new open state on desktop, or the
+    /// mobile sheet open/closed state.
+    /// </summary>
     [Parameter] public EventCallback<bool> OnOpenChange { get; set; }
 
+    /// <summary>
+    /// Whether the viewport is smaller than Tailwind's <c>md</c> breakpoint, in which case the
+    /// sidebar is rendered as a <c>Sheet</c>-based off-canvas drawer. Determined after the first render.
+    /// </summary>
     public bool IsMobile { get; private set; }
+
+    /// <summary>
+    /// Whether the mobile off-canvas sheet is open. Flipped by <see cref="ToggleSidebarAsync"/> when
+    /// toggling on mobile, and reset when the sheet is closed.
+    /// </summary>
     public bool OpenMobile { get; set; }
+
+    /// <summary>
+    /// Whether the sidebar is open on desktop. Initialized from <see cref="DefaultOpen"/> and
+    /// toggled by <see cref="ToggleSidebarAsync"/>.
+    /// </summary>
     public bool IsOpen { get; private set; }
+
+    /// <summary>
+    /// Whether the sidebar renders in the expanded state rather than collapsed. Mirrors
+    /// <see cref="IsOpen"/> after each toggle.
+    /// </summary>
     public bool IsExpanded { get; private set; }
     
     internal Sidebar Sidebar { get; set; }
@@ -55,6 +87,11 @@
         );
     }
 
+    /// <summary>
+    /// Toggles the sidebar. On desktop this flips <see cref="IsOpen"/>; on mobile it toggles the
+    /// off-canvas sheet. Invokes <see cref="OnOpenChange"/> with the new state in both cases.
+    /// </summary>
+    /// <returns>A task that completes once the toggle has been applied.</returns>
     public async Task ToggleSidebarAsync()
     {
         if (IsMobile)

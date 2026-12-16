@@ -23,9 +23,15 @@
 
 @code
 {
+    /// <summary>
+    /// The parent item whose open state controls this content.
+    /// </summary>
     [CascadingParameter(Name = "AccordionItem")]
     public AccordionItem Item { get; set; }
 
+    /// <summary>
+    /// The content revealed when the item is open.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private ElementReference ContentContainer;

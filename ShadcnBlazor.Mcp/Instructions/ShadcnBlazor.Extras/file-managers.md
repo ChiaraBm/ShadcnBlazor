@@ -93,8 +93,6 @@ Built-in operations in `ShadcnBlazor.Extras.FileManagers.Operations`: `NewDirect
 | `FsAccess` | `IFsAccess` | — (required) | The storage backend receiving uploaded files. |
 | `FileManager` | `IFileManager` | — (required) | The owning file manager; `RefreshAsync()` is called after upload, and its `Options.WriteLimit` / `Options.UploadLimit` are enforced. |
 | `WorkingDirectory` | `string` | — (required) | The folder files are uploaded into. |
-| `WriteLimit` | `long` | `-1` | Declared but the dialog reads `FileManager.Options.WriteLimit`; when `FsAccess` is not an `ICombineAccess`, values over the limit are rejected. |
-| `UploadLimit` | `long` | `-1` | Declared but the dialog reads `FileManager.Options.UploadLimit`; larger files are rejected with an error toast. |
 
 `EditorWindow` (rendered instead of the file table by `EditorOpenOperation`)
 

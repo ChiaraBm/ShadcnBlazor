@@ -10,8 +10,19 @@
 
 @code
 {
+    /// <summary>
+    /// The reaction content, typically a set of <c>span</c> emojis or icons.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Horizontal alignment of the reactions pill.
+    /// </summary>
     [Parameter] public BubbleAlign Align { get; set; } = BubbleAlign.End;
+
+    /// <summary>
+    /// Vertical side the reactions pill floats on.
+    /// </summary>
     [Parameter] public BubbleReactionsSide Side { get; set; } = BubbleReactionsSide.Bottom;
 
     private string? Classes;

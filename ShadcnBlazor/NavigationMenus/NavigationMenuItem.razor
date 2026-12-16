@@ -13,7 +13,18 @@
 
 @code
 {
+    /// <summary>
+    /// The item content: a <see cref="NavigationMenuTrigger"/> plus an optional
+    /// <see cref="NavigationMenuContent"/>. Cascades the item so the trigger and content can talk to
+    /// it; while the item is open, a <see cref="NavigationMenuIndicator"/> is rendered with
+    /// <c>DataState="visible"</c>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The menu this item belongs to, cascaded by the surrounding <see cref="NavigationMenu"/>. Used
+    /// to register the item and to open and close it.
+    /// </summary>
     [CascadingParameter] public NavigationMenu Parent { get; set; }
 
     internal NavigationMenuContent? Content { get; set; }
@@ -22,6 +33,9 @@
     internal int Index { get; set; }
     internal string? Motion { get; set; }
 
+    /// <summary>
+    /// Whether the item is currently open. Set by the menu when the trigger is hovered or clicked.
+    /// </summary>
     public bool IsOpen { get; private set; }
     internal bool ShouldRenderContent { get; private set; }
 

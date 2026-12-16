@@ -10,8 +10,16 @@
 
 @code
 {
+    /// <summary>
+    /// The parent dialog cascaded by the surrounding <see cref="AlertDialog"/> component. Used to
+    /// close the dialog when the cancel button is clicked.
+    /// </summary>
     [CascadingParameter] public AlertDialog Dialog { get; set; }
     
+    /// <summary>
+    /// The cancel button content, rendered as an outlined <c>Button</c>. Clicking it calls
+    /// <see cref="AlertDialog.CloseAsync"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     private Task OnClickAsync() => Dialog.CloseAsync();

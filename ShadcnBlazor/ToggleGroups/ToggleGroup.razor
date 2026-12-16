@@ -16,13 +16,50 @@
 
 @code
 {
+    /// <summary>
+    /// Content rendered inside the group, typically one or more <c>ToggleGroupItem</c> elements.
+    /// Supplied as the <c>Value</c> of a fixed cascading <see cref="ToggleGroup"/>, so items
+    /// automatically receive their parent group.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Default size applied to items that do not override it with their own <c>Size</c>.
+    /// Drives the <c>data-size</c> attribute and the rendered height/padding of the items.
+    /// </summary>
     [Parameter] public ToggleSize Size { get; set; }
+
+    /// <summary>
+    /// Default variant applied to items that do not override it with their own <c>Variant</c>.
+    /// <c>ToggleVariant.Default</c> is transparent; <c>ToggleVariant.Outline</c> is bordered.
+    /// Drives the <c>data-variant</c> attribute.
+    /// </summary>
     [Parameter] public ToggleVariant Variant { get; set; }
+
+    /// <summary>
+    /// Selection mode of the group. <c>ToggleGroupType.Single</c> selects at most one value
+    /// (radio-group behavior: picking one item clears the others, and tapping a pressed item
+    /// turns it off); <c>ToggleGroupType.Multiple</c> allows any combination of selections.
+    /// </summary>
     [Parameter] public ToggleGroupType Type { get; set; }
+
+    /// <summary>
+    /// Gap between items in pixels, exposed as the <c>--gap</c> custom property and the
+    /// <c>data-spacing</c> attribute. <c>0</c> fuses the items into a segmented control with
+    /// square inner corners and merged borders.
+    /// </summary>
     [Parameter] public int Spacing { get; set; }
 
+    /// <summary>
+    /// The values that are currently pressed. An item is considered on when its <c>Value</c>
+    /// is contained in this list. The group edits this list in place when items are clicked.
+    /// </summary>
     [Parameter] public List<string> Values { get; set; } = new();
+
+    /// <summary>
+    /// Non-generic callback invoked when the selection changes. The handler reads the updated
+    /// <see cref="Values"/> list directly; the list is not passed as an argument.
+    /// </summary>
     [Parameter] public EventCallback OnValuesChanged { get; set; }
 
     private string? Classes;

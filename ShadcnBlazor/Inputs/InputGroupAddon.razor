@@ -10,7 +10,14 @@
 
 @code
 {
+    /// <summary>
+    /// The addon content, e.g. an <see cref="InputGroupText"/> or an <see cref="InputGroupButton"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Position of the addon relative to the group input. Defaults to <see cref="InputGroupAddonAlign.InlineStart"/>.
+    /// </summary>
     [Parameter] public InputGroupAddonAlign Align { get; set; } = InputGroupAddonAlign.InlineStart;
     
     private string? Classes;

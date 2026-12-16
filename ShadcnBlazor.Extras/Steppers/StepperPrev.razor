@@ -18,9 +18,27 @@ else
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Stepper</c> instance, cascaded by the surrounding stepper. Provides the
+    /// previous-step availability (<c>CanGoPrevious</c>) and performs the switch when clicked.
+    /// </summary>
     [CascadingParameter] public Stepper Stepper { get; set; }
+
+    /// <summary>
+    /// Label for the previous-step button when no <c>Slot</c> is given.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Renders a custom button element carrying the computed attributes
+    /// (<c>data-slot="stepper-prev"</c>, <c>disabled</c>, <c>onclick</c>).
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
+
+    /// <summary>
+    /// Disables the previous button. The button is additionally disabled when there is no previous
+    /// step (<c>!Stepper.CanGoPrevious</c>).
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
 
     private bool IsDisabled => Disabled || !Stepper.CanGoPrevious;

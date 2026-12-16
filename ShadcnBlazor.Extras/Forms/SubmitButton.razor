@@ -19,10 +19,32 @@ else
 
 @code
 {
+    /// <summary>
+    /// The enclosing form, supplied as a cascading parameter by <see cref="EnhancedEditForm"/>.
+    /// When its <see cref="EnhancedEditForm.IsProcessing"/> is <c>true</c> the button renders
+    /// disabled with a spinner and <see cref="ProgressText"/>; otherwise it renders
+    /// <see cref="ChildContent"/>.
+    /// </summary>
     [CascadingParameter] public EnhancedEditForm Form { get; set; }
     
+    /// <summary>
+    /// Label shown inside the submit <c>Button</c> while the form is not processing.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Size of the rendered <c>Button</c>.
+    /// </summary>
     [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Default;
+
+    /// <summary>
+    /// Variant of the rendered <c>Button</c>.
+    /// </summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
+
+    /// <summary>
+    /// Label shown next to the <c>Spinner</c> while the cascaded form is processing.
+    /// Defaults to <c>Submitting</c>.
+    /// </summary>
     [Parameter] public string ProgressText { get; set; } = Translations.Forms_SubmitButton_ProgressText;
 }

@@ -30,11 +30,35 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>HoverCard</c> cascaded from the root, which positions this content relative to
+    /// the trigger and keeps it open while hovered.
+    /// </summary>
     [CascadingParameter] public HoverCard HoverCard { get; set; }
-    
+
+    /// <summary>
+    /// The card's inner content. Rendered in the <c>HoverCard</c> portal next to the trigger, at the
+    /// coordinates computed from <see cref="Side"/>, <see cref="Align"/> and <see cref="SideOffset"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Which side of the trigger the card appears on: <c>PositionSide.Right</c>,
+    /// <c>PositionSide.Left</c>, <c>PositionSide.Bottom</c> or <c>PositionSide.Top</c>.
+    /// Defaults to <c>PositionSide.Bottom</c>.
+    /// </summary>
     [Parameter] public PositionSide Side { get; set; } = PositionSide.Bottom;
+
+    /// <summary>
+    /// Alignment along the trigger's axis: <c>PositionAlignment.Start</c>,
+    /// <c>PositionAlignment.Center</c> or <c>PositionAlignment.End</c>.
+    /// Defaults to <c>PositionAlignment.Center</c>.
+    /// </summary>
     [Parameter] public PositionAlignment Align { get; set; } = PositionAlignment.Center;
+
+    /// <summary>
+    /// Distance in pixels between the trigger and the card. Defaults to <c>8</c>.
+    /// </summary>
     [Parameter] public int SideOffset { get; set; } = 8;
     
     internal bool IsInHover { get; private set; }

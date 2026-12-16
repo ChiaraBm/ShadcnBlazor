@@ -20,6 +20,13 @@
         AlertService.SetLauncher(this);
     }
 
+    /// <summary>
+    /// Launches the given <see cref="AlertDialogBase"/> design and returns the
+    /// <see cref="AlertDialogModel"/> representing the opened dialog.
+    /// </summary>
+    /// <typeparam name="T">The design type to render. Must inherit <see cref="AlertDialogBase"/>.</typeparam>
+    /// <param name="callback">Optional callback used to set the design component's parameters through the model's attribute dictionary.</param>
+    /// <returns>The <see cref="AlertDialogModel"/> for the opened dialog.</returns>
     public async Task<AlertDialogModel> LaunchAsync<T>(Action<Dictionary<string, object?>>? callback = null) where T : AlertDialogBase
     {
         var model = new AlertDialogModel()
@@ -41,6 +48,10 @@
         return model;
     }
 
+    /// <summary>
+    /// Closes the dialog represented by the given <see cref="AlertDialogModel"/>.
+    /// </summary>
+    /// <param name="model">The model returned when the dialog was launched.</param>
     public async Task CloseAsync(AlertDialogModel model)
     {
         if(!Models.Contains(model))

@@ -11,11 +11,29 @@ else
 
 @code
 {
+    /// <summary>
+    /// The owning <c>Collapsible</c> instance supplied through the cascading parameter chain. Assigned
+    /// automatically by the parent collapsible; not authored directly. Used to toggle the panel state
+    /// and to expose <c>data-state</c> and <c>data-disabled</c> on the trigger.
+    /// </summary>
     [CascadingParameter] public Collapsible Collapsible { get; set; }
     
+    /// <summary>
+    /// The content of the trigger, rendered inside the trigger element or inside the custom element
+    /// rendered by <see cref="Slot"/> when set.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Template that renders the trigger as a custom element instead of a <c>span</c>. Receives an
+    /// attributes dictionary containing <c>data-state</c>, <c>data-disabled</c> and <c>onclick</c>.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
     
+    /// <summary>
+    /// Catch-all for attributes not matching a declared parameter, applied to the trigger element
+    /// together with <c>data-state</c>, <c>data-disabled</c> and the click handler.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public Dictionary<string, object>? Props { get; set; }
 

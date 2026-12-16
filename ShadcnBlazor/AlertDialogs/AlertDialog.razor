@@ -6,10 +6,24 @@
 
 @code
 {
+    /// <summary>
+    /// The trigger, overlay and content composed inside the dialog.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// Fired with the new open/closed state whenever the dialog opens or closes.
+    /// </summary>
     [Parameter] public EventCallback<bool> OnOpenChange { get; set; }
+
+    /// <summary>
+    /// When <c>true</c>, the dialog is opened automatically on first render.
+    /// </summary>
     [Parameter] public bool DefaultOpen { get; set; }
 
+    /// <summary>
+    /// Indicates whether the dialog is currently open.
+    /// </summary>
     public bool IsOpen { get; private set; }
     internal bool ShouldRenderContent { get; set; }
 
@@ -22,6 +36,9 @@
             await OpenAsync();
     }
 
+    /// <summary>
+    /// Opens the dialog and reports the new state through <see cref="OnOpenChange"/>.
+    /// </summary>
     public async Task OpenAsync()
     {
         IsOpen = true;
@@ -31,6 +48,9 @@
         await OnOpenChange.InvokeAsync(IsOpen);
     }
 
+    /// <summary>
+    /// Closes the dialog and reports the new state through <see cref="OnOpenChange"/>.
+    /// </summary>
     public async Task CloseAsync()
     {
         IsOpen = false;

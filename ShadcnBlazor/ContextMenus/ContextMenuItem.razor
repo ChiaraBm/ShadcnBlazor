@@ -17,12 +17,38 @@
 
 @code
 {
+    /// <summary>
+    /// The parent menu cascaded by the surrounding <c>ContextMenu</c> or <c>ContextMenuSub</c>
+    /// component. Used to close the menu and to move focus between items.
+    /// </summary>
     [CascadingParameter] public IContextMenuParent Parent { get; set; }
     
+    /// <summary>
+    /// The item's inner content, typically an icon, a label and optionally a
+    /// <see cref="ContextMenuShortcut"/>.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The visual variant of the item. <see cref="ContextMenuItemVariant.Default"/> for a normal
+    /// item, <see cref="ContextMenuItemVariant.Destructive"/> for a red-styled destructive action.
+    /// </summary>
     [Parameter] public ContextMenuItemVariant Variant { get; set; } = ContextMenuItemVariant.Default;
+
+    /// <summary>
+    /// Indents the item with extra left padding.
+    /// </summary>
     [Parameter] public bool Inset { get; set; }
+
+    /// <summary>
+    /// Makes the item unclickable and dims it.
+    /// </summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// Invoked when the item is clicked. The menu closes automatically after the callback; disabled
+    /// items do not raise it.
+    /// </summary>
     [Parameter] public EventCallback OnClick { get; set; }
 
     private string? Classes;
@@ -53,6 +79,10 @@
         await Parent.ChangeFocusAsync(this);
     }
 
+    /// <summary>
+    /// Called when focus moves to another item. Plain items keep no focus state, so nothing happens.
+    /// </summary>
+    /// <returns>A completed task.</returns>
     public Task OnUnfocusAsync()
     {
         return Task.CompletedTask;

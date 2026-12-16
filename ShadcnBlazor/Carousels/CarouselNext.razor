@@ -18,9 +18,20 @@
 
 @code
 {
+    /// <summary>
+    /// The parent carousel cascaded by the <c>Carousel</c> component. Clicking the button navigates the
+    /// carousel forward by one slide, and the button is disabled when the last slide is shown.
+    /// </summary>
     [CascadingParameter] public Carousel Carousel { get; set; }
     
+    /// <summary>
+    /// Button variant of the next-slide icon button. Defaults to <c>ButtonVariant.Outline</c>.
+    /// </summary>
     [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Outline;
+
+    /// <summary>
+    /// Button size of the next-slide icon button. Defaults to <c>ButtonSize.Icon</c>.
+    /// </summary>
     [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Icon;
 
     private string? Classes;

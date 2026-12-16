@@ -13,7 +13,15 @@ else
 
 @code
 {
+    /// <summary>
+    /// The rendered content of the component, typically an icon.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// A render fragment that receives the button attributes as a <c>context</c> dictionary, so the
+    /// default button can be swapped for e.g. an <c>&lt;a href&gt;</c> element.
+    /// </summary>
     [Parameter] public RenderFragment<Dictionary<string, object?>>? Slot { get; set; }
 
     private Dictionary<string, object?> Attributes;

@@ -10,8 +10,23 @@
 
 @code
 {
+    /// <summary>
+    /// The parent <c>Tabs</c> container, cascaded to every panel. The panel is visible only while
+    /// the parent's active value matches <see cref="Value"/>.
+    /// </summary>
     [CascadingParameter] public Tabs Tabs { get; set; }
+
+    /// <summary>
+    /// The body content shown when the panel is active.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
+
+    /// <summary>
+    /// The identifier that links this panel to the <c>Value</c> of a <c>TabsTrigger</c>. The panel
+    /// is shown only when this value matches the active value of the parent <c>Tabs</c>; otherwise
+    /// it is hidden through the <c>hidden</c> attribute and its <c>data-state</c> is set to
+    /// <c>inactive</c>.
+    /// </summary>
     [Parameter] public string Value { get; set; } = "";
     
     private string? Classes;

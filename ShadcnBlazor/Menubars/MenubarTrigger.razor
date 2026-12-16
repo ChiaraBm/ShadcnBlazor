@@ -14,9 +14,19 @@
 
 @code
 {
+    /// <summary>
+    /// The top-level <c>Menubar</c> this trigger belongs to.
+    /// </summary>
     [CascadingParameter] public Menubar Menubar { get; set; }
+
+    /// <summary>
+    /// The <see cref="MenubarMenu"/> this trigger opens.
+    /// </summary>
     [CascadingParameter] public MenubarMenu Menu { get; set; }
     
+    /// <summary>
+    /// The top-level label (e.g. <c>File</c>, <c>Edit</c>). Clicking, hovering or focusing it opens the menu.
+    /// </summary>
     [Parameter] public RenderFragment ChildContent { get; set; }
     
     internal ElementReference TriggerElement { get; private set; }
