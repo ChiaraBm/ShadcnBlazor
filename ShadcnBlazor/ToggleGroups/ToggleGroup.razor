@@ -3,7 +3,7 @@
 @inherits ShadcnBase
 
 <div data-slot="toggle-group"
-     data-variant="@Size.ToString().ToLower()"
+     data-variant="@Variant.ToString().ToLower()"
      data-size="@Size.ToString().ToLower()"
      data-spacing="@Spacing.ToString()"
      style="--gap: @Spacing"
@@ -57,6 +57,7 @@
                 Values.Add(value);
         }
 
+        await OnValuesChanged.InvokeAsync();
         await InvokeAsync(StateHasChanged);
     }
 }

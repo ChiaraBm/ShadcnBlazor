@@ -50,8 +50,6 @@
     [Parameter] public IFsAccess FsAccess { get; set; }
     [Parameter] public IFileManager FileManager { get; set; }
     [Parameter] public string WorkingDirectory { get; set; }
-    [Parameter] public long WriteLimit { get; set; }
-    [Parameter] public long UploadLimit { get; set; }
 
     private FileDropzone Dropzone;
     private bool IsDragging;

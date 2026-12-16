@@ -43,21 +43,21 @@
     
     private string GetSizeClasses()
     {
-        return (Variant ?? ToggleGroup.Variant) switch
+        return (Size ?? ToggleGroup.Size) switch
         {
-            ToggleVariant.Default => "bg-transparent",
-            ToggleVariant.Outline => "border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground",
+            ToggleSize.Default => "h-9 px-2 min-w-9",
+            ToggleSize.Sm => "h-8 px-1.5 min-w-8",
+            ToggleSize.Lg => "h-10 px-2.5 min-w-10",
             _ => throw new ArgumentOutOfRangeException()
         };
     }
 
     private string GetVariantClasses()
     {
-        return (Size ?? ToggleGroup.Size) switch
+        return (Variant ?? ToggleGroup.Variant) switch
         {
-            ToggleSize.Default => "h-9 px-2 min-w-9",
-            ToggleSize.Sm => "h-8 px-1.5 min-w-8",
-            ToggleSize.Lg => "h-10 px-2.5 min-w-10",
+            ToggleVariant.Default => "bg-transparent",
+            ToggleVariant.Outline => "border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground",
             _ => throw new ArgumentOutOfRangeException()
         };
     }

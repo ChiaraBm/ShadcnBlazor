@@ -41,8 +41,8 @@ public class AlertDialogService
     {
         return await Launcher.LaunchAsync<SuccessAlertDialog>(attributes =>
         {
-            attributes[nameof(InfoAlertDialog.Title)] = title;
-            attributes[nameof(InfoAlertDialog.Description)] = description;
+            attributes[nameof(SuccessAlertDialog.Title)] = title;
+            attributes[nameof(SuccessAlertDialog.Description)] = description;
         });
     }
     
@@ -50,8 +50,8 @@ public class AlertDialogService
     {
         return await Launcher.LaunchAsync<WarningAlertDialog>(attributes =>
         {
-            attributes[nameof(InfoAlertDialog.Title)] = title;
-            attributes[nameof(InfoAlertDialog.Description)] = description;
+            attributes[nameof(WarningAlertDialog.Title)] = title;
+            attributes[nameof(WarningAlertDialog.Description)] = description;
         });
     }
     
@@ -59,8 +59,8 @@ public class AlertDialogService
     {
         return await Launcher.LaunchAsync<ErrorAlertDialog>(attributes =>
         {
-            attributes[nameof(InfoAlertDialog.Title)] = title;
-            attributes[nameof(InfoAlertDialog.Description)] = description;
+            attributes[nameof(ErrorAlertDialog.Title)] = title;
+            attributes[nameof(ErrorAlertDialog.Description)] = description;
         });
     }
 

@@ -12,7 +12,7 @@
             data-input-otp-placeholder-shown="true"
             inputmode="numeric"
             class="absolute inset-0 w-full w-full fkex text-left opacity-100 text-transparent pointer-events-auto bg-transparent caret-transparent border-0 outline-0 shadow-none leading-none tracking-[-0.5em] font-mono tabular-nums"
-            maxlength="@MaxLenght"
+            maxlength="@MaxLength"
             data-input-otp-mss="0"
             data-input-otp-mse="0"
             autocomplete="off"
@@ -32,7 +32,7 @@
 {
     [Parameter] public RenderFragment ChildContent { get; set; }
 
-    [Parameter] public int MaxLenght { get; set; }
+    [Parameter] public int MaxLength { get; set; }
     [Parameter] public EventCallback<string> OnInputValid { get; set; }
     [Parameter] public bool Disabled { get; set; }
 
@@ -65,7 +65,7 @@
     {
         await InvokeAsync(StateHasChanged);
 
-        if (Value.Length == MaxLenght)
+        if (Value.Length == MaxLength)
             await OnInputValid.InvokeAsync(Value);
     }
 }
