@@ -32,7 +32,7 @@ public sealed class UnarchiveOperation : FsSingleOperationBase
     /// </summary>
     public override RenderFragment Content { get; } = builder =>
     {
-        builder.OpenComponent<ArchiveRestoreIcon>(0);
+        builder.OpenComponent<ArchiveArrowDownIcon>(0);
         builder.CloseComponent();
         builder.AddContent(1, Translations.FileManagers_UnarchiveOperation_Label);
     };

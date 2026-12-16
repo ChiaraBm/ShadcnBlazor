@@ -26,9 +26,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="LucideBlazor" Version="1.0.6" />
+        <PackageReference Include="LucideBlazor" Version="1.0.8" />
         <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="9.0.19" />
-        <PackageReference Include="TailwindMerge.NET" Version="1.4.0" />
+        <PackageReference Include="TailwindMerge.NET" Version="1.5.0" />
     </ItemGroup>
 
     <ItemGroup>
